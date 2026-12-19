@@ -1,0 +1,25 @@
+{
+ "id": "mohawksin",
+ "name": "Lake Mohawksin",
+ "county": "Lincoln",
+ "wbic": 1515400,
+ "dnrAcres": 1515.0,
+ "dnrMaxFt": 25.0,
+ "surveyYear": 1969,
+ "grid": {
+  "file": "mohawksin.png",
+  "w": 840,
+  "h": 664,
+  "x0": -9994924.0,
+  "y0": 5698639.075,
+  "px": 11.175,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.464390569483456,
+  "lon": -89.7437675002701
+ },
+ "modelMaxFt": 23.206178547469527,
+ "modelAcres": 1685.5288930245094,
+ "unsurveyedAcres": 0
+}

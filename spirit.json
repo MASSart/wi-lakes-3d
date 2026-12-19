@@ -1,0 +1,25 @@
+{
+ "id": "spirit",
+ "name": "Spirit River Flowage",
+ "county": "Lincoln",
+ "wbic": 1506800,
+ "dnrAcres": 1220.0,
+ "dnrMaxFt": 25.0,
+ "surveyYear": 1982,
+ "grid": {
+  "file": "spirit.png",
+  "w": 1002,
+  "h": 340,
+  "x0": -10000869.1,
+  "y0": 5693945.575,
+  "px": 11.175,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.44622277171177,
+  "lon": -89.78904191685324
+ },
+ "modelMaxFt": 23.66100154013289,
+ "modelAcres": 1221.2393743414586,
+ "unsurveyedAcres": 0
+}

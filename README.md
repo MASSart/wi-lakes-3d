@@ -1,1 +1,26 @@
-# wi-lakes-3d
+# WI Lakes 3D
+
+An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wisconsin lakes:
+
+- **3D Bottom**: spin and zoom a 3D model of the lake bottom.
+- **Depth Map**: color depth map with 5 ft lines; tap to read the depth, GPS dot shows where you are.
+- **Ice**: estimated ice thickness from recent weather (modified Stefan equation, USACE coefficients), caution zones for current, and a way to calibrate with your own drilled measurement. **An estimate only — always drill and check.**
+- Works offline after the first load.
+
+## Lakes
+| Lake | DNR survey | Acres (DNR / model) | Max depth (DNR / model) |
+|---|---|---|---|
+| Lake Nokomis | 1974, 5 sheets | 2,274 / 2,286 | 33 / 31 ft |
+| Lake Mohawksin | 1969, 3 sheets | 1,515 / 1,686* | 25 / 23 ft |
+| Spirit River Flowage | 1982, 6 sheets | 1,220 / 1,221 | 25 / 24 ft |
+
+\*Model includes connected backwaters mapped on the DNR sheets.
+
+## How the depths were made
+DNR scanned lake survey maps were lined up to the DNR 1:24,000 hydrography shoreline (true size and position), the depth lines were traced and read at their printed values, and the bottom between lines was interpolated. Expect ±2–3 ft between lines. About 290 acres of Nokomis weren't on the sheets that lined up and are hatched as rough estimates. Not for navigation.
+
+## Hosting
+Serve the folder with GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`). Location, offline mode and the live weather need a real https address like GitHub Pages.
+
+## Data files
+`<lake>.png` – depth grid (grayscale value / 5 = feet, 255 = land); `data/<lake>.json` – georeferencing (EPSG:3857 origin + pixel size) and facts; `_c.png` caution zones; `_u.png` areas not covered by the DNR sheets.

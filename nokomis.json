@@ -1,0 +1,25 @@
+{
+ "id": "nokomis",
+ "name": "Lake Nokomis",
+ "county": "Lincoln/Oneida",
+ "wbic": 1516500,
+ "dnrAcres": 2274.0,
+ "dnrMaxFt": 33.0,
+ "surveyYear": 1974,
+ "grid": {
+  "file": "nokomis.png",
+  "w": 644,
+  "h": 697,
+  "x0": -9991574.675,
+  "y0": 5714102.4,
+  "px": 11.175,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.56057112852434,
+  "lon": -89.7235179017143
+ },
+ "modelMaxFt": 31.395257490079764,
+ "modelAcres": 2286.0289010705997,
+ "unsurveyedAcres": 292
+}

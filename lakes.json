@@ -1,0 +1,20 @@
+[
+ {
+  "id": "nokomis",
+  "name": "Lake Nokomis",
+  "county": "Lincoln/Oneida",
+  "ready": true
+ },
+ {
+  "id": "mohawksin",
+  "name": "Lake Mohawksin",
+  "county": "Lincoln",
+  "ready": true
+ },
+ {
+  "id": "spirit",
+  "name": "Spirit River Flowage",
+  "county": "Lincoln",
+  "ready": true
+ }
+]

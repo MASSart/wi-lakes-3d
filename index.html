@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WI Lakes 3D">
+<meta name="theme-color" content="#0b1a26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>WI Lakes 3D</title>
+<meta name="claude:search" content="A phone app for ice fishing that shows Wisconsin lake bottoms in 3D and as colored depth maps traced from DNR lake survey maps. Spin and zoom the lake bottom, tap the map to read depth, see your GPS spot, and get a weather-based ice thickness estimate with caution zones. Similar to a fish-finder lake chart.">
+<style>
+:root{--bg:#0b1a26;--panel:#12283a;--ink:#e8f1f7;--muted:#8fb0c4;--accent:#5cc8ff;--warn:#ffb020;--danger:#ff5a4f;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Segoe UI,Roboto,sans-serif;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:linear-gradient(var(--bg) 70%,transparent);z-index:5;display:flex;gap:8px;align-items:center}
+select{flex:1;font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid #23445c;border-radius:10px;padding:8px 10px;appearance:none}
+#gpsBtn{font:inherit;border:1px solid #23445c;background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;white-space:nowrap}
+#gpsBtn.on{background:#0f4a2f;border-color:#2b8a5a}
+main{position:fixed;inset:0;padding-top:calc(env(safe-area-inset-top) + 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 58px)}
+.view{position:absolute;inset:calc(env(safe-area-inset-top) + 54px) 0 calc(env(safe-area-inset-bottom) + 58px);display:none}
+.view.active{display:block}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#081520;border-top:1px solid #1b3346;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:8px 0 10px}
+nav button b{display:block;font-size:19px;line-height:1.1}
+nav button.active{color:var(--accent)}
+.hud{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.chip{pointer-events:auto;background:rgba(10,24,36,.88);border:1px solid #23445c;border-radius:12px;padding:6px 10px;font-size:13px}
+.chip big{font-size:20px;font-weight:700}
+.legend{position:absolute;right:10px;top:10px;background:rgba(10,24,36,.88);border:1px solid #23445c;border-radius:10px;padding:6px 8px;font-size:12px}
+.legend div{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:10px;display:inline-block;border-radius:2px}
+input[type=range]{width:110px;vertical-align:middle}
+#ice{overflow:auto;padding:12px 14px 30px}
+.card{background:var(--panel);border:1px solid #1e3c52;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:15px;color:var(--muted);font-weight:600}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.warn{border-color:#6b4a10;background:#2a1f0a}
+.danger{border-color:#6b1f1a;background:#2a0f0d}
+.muted{color:var(--muted);font-size:13px}
+button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-radius:10px;padding:9px 14px;font-weight:700}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);background:#1d3a50;border:1px solid #2f5a78;padding:8px 14px;border-radius:12px;font-size:13px;display:none;z-index:9;max-width:90%}
+#info{overflow:auto;padding:12px 14px 30px}
+</style>
+</head>
+<body>
+<header>
+  <select id="lakeSel"></select>
+  <button id="gpsBtn">📍 Me</button>
+</header>
+
+<section id="v3d" class="view active">
+  <canvas id="gl"></canvas>
+  <div class="legend" id="legend3d"></div>
+  <div class="hud">
+    <div class="chip">Height ×<span id="exv">30</span> <input id="ex" type="range" min="5" max="80" value="30"></div>
+    <div class="chip" id="me3d" style="display:none"></div>
+  </div>
+</section>
+
+<section id="vmap" class="view">
+  <canvas id="map"></canvas>
+  <div class="legend" id="legend2d"></div>
+  <div class="hud">
+    <div class="chip" id="tapInfo">Tap the map to read depth</div>
+    <div class="chip"><label><input type="checkbox" id="showCaution" checked> Caution zones</label></div>
+  </div>
+</section>
+
+<section id="vice" class="view"><div id="ice"></div></section>
+<section id="vinfo" class="view"><div id="info"></div></section>
+
+<nav>
+  <button data-v="v3d" class="active"><b>⛰︎</b>3D Bottom</button>
+  <button data-v="vmap"><b>🗺︎</b>Depth Map</button>
+  <button data-v="vice"><b>❄︎</b>Ice</button>
+  <button data-v="vinfo"><b>ⓘ</b>About</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+"use strict";
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const R=6378137;
+const toMerc=(lat,lon)=>[R*lon*Math.PI/180, R*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))];
+function toast(t,ms=2600){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms);}
+const STOPS=[[0,[250,245,235]],[5,[140,200,220]],[10,[60,160,210]],[15,[30,110,180]],[20,[20,70,140]],[25,[15,40,100]],[35,[10,20,60]]];
+function depthColor(d){if(d<=0)return STOPS[0][1];for(let i=0;i<STOPS.length-1;i++){const[a,ca]=STOPS[i],[b,cb]=STOPS[i+1];if(d<b){const t=(d-a)/(b-a);return [0,1,2].map(k=>ca[k]+(cb[k]-ca[k])*t);}}return STOPS[STOPS.length-1][1];}
+function legendHTML(max){let h='';for(const[d,c]of STOPS){if(d>max+5)break;h+=`<div><i style="background:rgb(${c})"></i>${d} ft</div>`;}return h;}
+
+// ---------- state ----------
+let LAKES=[], lake=null, grid=null, caution=null, me=null, watchId=null;
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+async function loadImageData(url){
+  const img=new Image(); img.src=url; await img.decode();
+  const c=document.createElement('canvas'); c.width=img.width; c.height=img.height;
+  const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0);
+  return x.getImageData(0,0,img.width,img.height);
+}
+async function loadLake(id){
+  const meta=await (await fetch(`${id}.json`)).json();
+  const id1=await loadImageData(meta.grid.file);
+  const W=meta.grid.w,H=meta.grid.h, d=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++){const v=id1.data[i*4];d[i]=v===255?NaN:v/meta.grid.scale;}
+  let c=null;try{const id2=await loadImageData(`${id}_c.png`);c=new Uint8Array(W*H);for(let i=0;i<W*H;i++)c[i]=id2.data[i*4]>127?1:0;}catch(e){}
+  let u=null;if(meta.unsurveyedAcres){try{const id3=await loadImageData(`${id}_u.png`);u=new Uint8Array(W*H);for(let i=0;i<W*H;i++)u[i]=id3.data[i*4]>127?1:0;}catch(e){}}
+  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c;
+  store.set('lastLake',id);
+  build3D(); buildMap(); renderIce(); renderInfo(); updateMe();
+}
+function depthAtMerc(X,Y){ if(!grid)return null; const g=lake.grid;
+  const gx=(X-g.x0)/g.px, gy=(g.y0-Y)/g.px; const ix=Math.floor(gx), iy=Math.floor(gy);
+  if(ix<0||iy<0||ix>=grid.W||iy>=grid.H) return {out:true};
+  const v=grid.d[iy*grid.W+ix]; return {gx,gy,depth:isNaN(v)?null:v,caution:caution?caution[iy*grid.W+ix]:0,unsurveyed:grid.u?grid.u[iy*grid.W+ix]:0};
+}
+
+// ---------- 3D (raw WebGL2) ----------
+const gl3={};
+function initGL(){
+  const cv=$('#gl'); const gl=cv.getContext('webgl2',{antialias:true});
+  if(!gl){toast('3D needs WebGL2 (iOS 15+)');return false;}
+  gl3.gl=gl; gl3.cv=cv;
+  const vs=`#version 300 es
+  in vec3 p; in vec3 n; in vec3 c; uniform mat4 M; out vec3 vn; out vec3 vc; out float vz;
+  void main(){gl_Position=M*vec4(p,1.);vn=n;vc=c;vz=p.z;}`;
+  const fs=`#version 300 es
+  precision highp float; in vec3 vn; in vec3 vc; in float vz; out vec4 o; uniform vec3 L;
+  void main(){float d=max(dot(normalize(vn),normalize(L)),0.);o=vec4(vc*(.45+.65*d),1.);}`;
+  const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  gl3.pr=pr; gl3.loc={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),c:gl.getAttribLocation(pr,'c'),M:gl.getUniformLocation(pr,'M'),L:gl.getUniformLocation(pr,'L')};
+  gl3.cam={yaw:-0.6,pitch:0.85,dist:1.6,tx:0,ty:0};
+  // touch controls
+  const pts=new Map(); let last=null;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=null;});
+  cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);last=null;});
+  cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);last=null;});
+  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    const a=[...pts.values()]; const c=gl3.cam;
+    if(a.length===1){const[x,y]=a[0]; if(last&&last.n===1){c.yaw-=(x-last.x)*0.008;c.pitch=Math.min(1.5,Math.max(0.15,c.pitch+(y-last.y)*0.006));} last={n:1,x,y};}
+    else if(a.length>=2){const[x1,y1]=a[0],[x2,y2]=a[1];const mx=(x1+x2)/2,my=(y1+y2)/2,dd=Math.hypot(x2-x1,y2-y1);
+      if(last&&last.n===2){c.dist=Math.min(4,Math.max(0.08,c.dist*last.d/dd));
+        const k=c.dist*0.0025, dx=mx-last.x, dy=my-last.y, cy=Math.cos(c.yaw), sy=Math.sin(c.yaw);
+        // screen-right in world = (cos yaw, sin yaw); screen-forward = (-sin yaw, cos yaw)
+        c.tx+=(-dx*cy - dy*sy)*k; c.ty+=(-dx*sy + dy*cy)*k;}
+      last={n:2,x:mx,y:my,d:dd};}
+    draw3D();});
+  cv.addEventListener('wheel',e=>{e.preventDefault();gl3.cam.dist=Math.min(4,Math.max(0.08,gl3.cam.dist*Math.exp(e.deltaY*0.001)));draw3D();},{passive:false});
+  $('#ex').addEventListener('input',e=>{$('#exv').textContent=e.target.value;build3D(true);});
+  new ResizeObserver(()=>draw3D()).observe(cv);
+  return true;
+}
+function build3D(keepCam){
+  if(!gl3.gl&&!initGL())return; if(!grid)return;
+  const gl=gl3.gl, {W,H,d}=grid;
+  const step=Math.max(1,Math.ceil(Math.sqrt(W*H/160000)));
+  const w=Math.floor((W-1)/step)+1, h=Math.floor((H-1)/step)+1;
+  const pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180);           // true metres per grid px
+  const span=Math.max(W,H)*pxm, ex=+$('#ex').value;
+  const sc=1/span; // world units: lake max dimension = 1
+  const P=new Float32Array(w*h*3),C=new Float32Array(w*h*3),N=new Float32Array(w*h*3);
+  const isW=new Uint8Array(w*h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i, v=d[(j*step)*W+i*step];
+    const dep=isNaN(v)?0:v; isW[k]=isNaN(v)?0:1;
+    P[k*3]=(i*step-W/2)*pxm*sc; P[k*3+1]=-(j*step-H/2)*pxm*sc; P[k*3+2]=-dep*0.3048*ex*sc;
+    let col=isNaN(v)?[150,140,110]:depthColor(dep);
+    if(grid.u&&grid.u[(j*step)*W+i*step]) col=col.map(x=>x*0.45+150*0.55);
+    if(!isNaN(v)&&dep>0.2){const f=dep/5, fr=f-Math.floor(f); if(fr<0.06||fr>0.94) col=col.map(x=>x*0.55+255*0.45);} // 5-ft contour bands
+    C[k*3]=col[0]/255;C[k*3+1]=col[1]/255;C[k*3+2]=col[2]/255;}
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;
+    const l=P[(j*w+Math.max(0,i-1))*3+2], r=P[(j*w+Math.min(w-1,i+1))*3+2], u=P[(Math.max(0,j-1)*w+i)*3+2], dn=P[(Math.min(h-1,j+1)*w+i)*3+2];
+    const sx=2*step*pxm*sc, nx=(l-r)/sx, ny=(dn-u)/sx*-1, nz=1, L=Math.hypot(nx,ny,nz); N[k*3]=nx/L;N[k*3+1]=ny/L;N[k*3+2]=nz/L;}
+  const idx=[];
+  for(let j=0;j<h-1;j++)for(let i=0;i<w-1;i++){const a=j*w+i,b=a+1,c=a+w,e=c+1; if(isW[a]+isW[b]+isW[c]+isW[e]===0)continue; idx.push(a,c,b,b,c,e);}
+  const I=new Uint32Array(idx);
+  const vao=gl3.vao||gl.createVertexArray(); gl3.vao=vao; gl.bindVertexArray(vao);
+  const buf=(arr,loc,n)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0);};
+  buf(P,gl3.loc.p,3);buf(N,gl3.loc.n,3);buf(C,gl3.loc.c,3);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
+  gl3.count=I.length; gl3.sc=sc; gl3.pxm=pxm; gl3.ex=ex;
+  // GPS pin
+  if(!gl3.pin){gl3.pin={vao:gl.createVertexArray()};}
+  if(!keepCam){const a=(gl3.cv.clientWidth||390)/(gl3.cv.clientHeight||700);gl3.cam={yaw:-0.35,pitch:1.05,dist:Math.max(1.2,0.62/a+0.25),tx:0,ty:0};}
+  $('#legend3d').innerHTML=legendHTML(grid.max);
+  draw3D();
+}
+function mat4mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
+function persp(f,a,n,fa){const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]);}
+function lookAt(e,c,u){const z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];let l=Math.hypot(...z);z.forEach((v,i)=>z[i]=v/l);
+  const x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x.forEach((v,i)=>x[i]=v/l);
+  const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+  return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]);}
+function draw3D(){
+  const gl=gl3.gl; if(!gl||!gl3.count)return; const cv=gl3.cv;
+  const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth*dpr|0, H=cv.clientHeight*dpr|0;
+  if(!W||!H)return; if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+  gl.viewport(0,0,W,H); gl.clearColor(0.043,0.102,0.149,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+  const c=gl3.cam, e=[c.tx+c.dist*Math.cos(c.pitch)*Math.sin(c.yaw), c.ty-c.dist*Math.cos(c.pitch)*Math.cos(c.yaw), c.dist*Math.sin(c.pitch)];
+  const M=mat4mul(persp(0.9,W/H,0.005,20),lookAt(e,[c.tx,c.ty,-0.01],[0,0,1]));
+  gl.useProgram(gl3.pr); gl.uniformMatrix4fv(gl3.loc.M,false,M); gl.uniform3f(gl3.loc.L,0.4,-0.5,1.0);
+  gl.bindVertexArray(gl3.vao); gl.drawElements(gl.TRIANGLES,gl3.count,gl.UNSIGNED_INT,0);
+  // GPS pin as thick vertical line
+  if(me&&me.at&&!me.at.out&&gl3.sc){const sc=gl3.sc,pxm=gl3.pxm,{W:GW,H:GH}=grid;
+    const x=(me.at.gx-GW/2)*pxm*sc, y=-(me.at.gy-GH/2)*pxm*sc, zb=-(me.at.depth||0)*0.3048*gl3.ex*sc;
+    const r=0.004*gl3.cam.dist, top=0.05*gl3.cam.dist+0.01, P=[],N=[],C=[];
+    for(let a=0;a<8;a++){const a0=a/8*6.283,a1=(a+1)/8*6.283,c0=[Math.cos(a0),Math.sin(a0)],c1=[Math.cos(a1),Math.sin(a1)];
+      const q=[[x+r*c0[0],y+r*c0[1],zb],[x+r*c1[0],y+r*c1[1],zb],[x+r*c1[0],y+r*c1[1],top],[x+r*c0[0],y+r*c0[1],top]];
+      for(const t of [0,1,2,0,2,3]){P.push(...q[t]);N.push(c0[0],c0[1],0.3);C.push(1,0.25,0.2);} 
+      for(const t of [[x,y,top+3*r],[x+3*r*c0[0],y+3*r*c0[1],top],[x+3*r*c1[0],y+3*r*c1[1],top]]){P.push(...t);N.push(0,0,1);C.push(1,0.35,0.3);} }
+    const nv=P.length/3;
+    gl.bindVertexArray(gl3.pin.vao);
+    for(const[arr,loc]of[[new Float32Array(P),gl3.loc.p],[new Float32Array(N),gl3.loc.n],[new Float32Array(C),gl3.loc.c]]){const b=gl3.pin[loc]||(gl3.pin[loc]=gl.createBuffer());gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.DYNAMIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);}
+    gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.TRIANGLES,0,nv); gl.enable(gl.DEPTH_TEST);}
+}
+
+// ---------- 2D depth map ----------
+const mp={};
+function buildMap(){
+  if(!grid)return; const{W,H,d}=grid;
+  const off=document.createElement('canvas');off.width=W;off.height=H;const x=off.getContext('2d');const im=x.createImageData(W,H);
+  const off2=document.createElement('canvas');off2.width=W;off2.height=H;const x2=off2.getContext('2d');const im2=x2.createImageData(W,H);
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i,v=d[k];
+    let c=isNaN(v)?[44,52,48]:depthColor(v);
+    if(!isNaN(v)){const b=Math.floor(v/5);const nb=[i>0?d[k-1]:v,i<W-1?d[k+1]:v,j>0?d[k-W]:v,j<H-1?d[k+W]:v];
+      if(nb.some(q=>!isNaN(q)&&Math.floor(q/5)!==b&&b>0)) c=[255,255,255];
+      if(nb.some(q=>isNaN(q))) c=[20,20,20];}
+    im.data.set([c[0],c[1],c[2],255],k*4);
+    if(grid.u&&grid.u[k]&&!isNaN(v)){c=c.map(x=>x*0.5+150*0.5); if((i-j)%5===0)c=[90,90,90]; im.data.set([c[0],c[1],c[2],255],k*4);}
+    if(caution&&caution[k]){const s=((i+j)%6<3);im2.data.set(s?[255,140,0,150]:[255,140,0,40],k*4);}}
+  x.putImageData(im,0,0); x2.putImageData(im2,0,0); mp.img=off; mp.cimg=off2;
+  const cv=$('#map'); mp.cv=cv;
+  if(!mp.init){mp.init=1;
+    const pts=new Map(); let last=null, moved=0;
+    cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=null;moved=0;});
+    cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pts.size===0&&moved<8)tapMap(e);last=null;});
+    cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);last=null;});
+    cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const a=[...pts.values()];
+      if(a.length===1){const[x,y]=a[0];if(last&&last.n===1){mp.ox+=x-last.x;mp.oy+=y-last.y;moved+=Math.abs(x-last.x)+Math.abs(y-last.y);}last={n:1,x,y};}
+      else{const[x1,y1]=a[0],[x2,y2]=a[1];const mx=(x1+x2)/2,my=(y1+y2)/2,dd=Math.hypot(x2-x1,y2-y1);
+        if(last&&last.n===2){const r=cv.getBoundingClientRect(),cx=mx-r.left,cy=my-r.top,f=dd/last.d;
+          mp.ox=cx-(cx-mp.ox)*f+(mx-last.x);mp.oy=cy-(cy-mp.oy)*f+(my-last.y);mp.s*=f;moved+=99;}last={n:2,x:mx,y:my,d:dd};}
+      drawMap();});
+    cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,f=Math.exp(-e.deltaY*0.0015);mp.ox=cx-(cx-mp.ox)*f;mp.oy=cy-(cy-mp.oy)*f;mp.s*=f;drawMap();},{passive:false});
+    $('#showCaution').addEventListener('change',drawMap);
+    new ResizeObserver(()=>{fitMap();drawMap();}).observe(cv);
+  }
+  fitMap(); $('#legend2d').innerHTML=legendHTML(grid.max); drawMap();
+}
+function fitMap(){const cv=mp.cv;if(!cv||!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;mp.s=Math.min(w/grid.W,h/grid.H)*0.95;mp.ox=(w-grid.W*mp.s)/2;mp.oy=(h-grid.H*mp.s)/2;}
+function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr;}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  x.fillStyle='#2c3430';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=mp.s<2;
+  x.drawImage(mp.img,mp.ox,mp.oy,grid.W*mp.s,grid.H*mp.s);
+  if($('#showCaution').checked&&mp.cimg)x.drawImage(mp.cimg,mp.ox,mp.oy,grid.W*mp.s,grid.H*mp.s);
+  // scale bar
+  const mPerPx=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180)/mp.s; let ft=[100,250,500,1000,2000,5280,10560].find(f=>f*0.3048/mPerPx>70)||10560;
+  const L=ft*0.3048/mPerPx; x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,L+16,26);x.fillStyle='#fff';x.fillRect(16,24,L,3);x.font='12px -apple-system,sans-serif';x.fillText(ft>=5280?(ft/5280)+' mi':ft+' ft',16,20);
+  if(mp.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(mp.ox+mp.tap[0]*mp.s,mp.oy+mp.tap[1]*mp.s,7,0,7);x.stroke();}
+  if(me&&me.at&&!me.at.out){const px=mp.ox+me.at.gx*mp.s,py=mp.oy+me.at.gy*mp.s;
+    const accPx=me.acc/(lake.grid.px*Math.cos(lake.center.lat*Math.PI/180))*mp.s;
+    x.fillStyle='rgba(80,160,255,.18)';x.beginPath();x.arc(px,py,Math.max(8,accPx),0,7);x.fill();
+    x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
+}
+function tapMap(e){const r=mp.cv.getBoundingClientRect();const gx=(e.clientX-r.left-mp.ox)/mp.s,gy=(e.clientY-r.top-mp.oy)/mp.s;
+  const ix=gx|0,iy=gy|0; if(ix<0||iy<0||ix>=grid.W||iy>=grid.H)return; const v=grid.d[iy*grid.W+ix]; mp.tap=[gx,gy];
+  const c=caution&&caution[iy*grid.W+ix];
+  const u=grid.u&&grid.u[iy*grid.W+ix];
+  $('#tapInfo').innerHTML=isNaN(v)?'Land / not mapped':`<big>${u?'~':''}${v.toFixed(0)} ft</big> deep${u?' · <span style="color:var(--muted)">not on DNR survey, rough guess</span>':''}${c?' · <span style="color:var(--warn)">caution: current</span>':''}`; drawMap();}
+
+// ---------- GPS ----------
+$('#gpsBtn').onclick=()=>{
+  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;me=null;$('#gpsBtn').classList.remove('on');updateMe();return;}
+  if(!navigator.geolocation){toast('Location not available on this device');return;}
+  watchId=navigator.geolocation.watchPosition(p=>{me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};$('#gpsBtn').classList.add('on');updateMe();},
+    err=>{toast(err.code===1?'Location permission was declined. You can allow it in Settings › Safari › Location.':'Could not get your location yet');},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+};
+function updateMe(){
+  if(me&&lake){const[X,Y]=toMerc(me.lat,me.lon);me.at=depthAtMerc(X,Y);}
+  const el=$('#me3d');
+  if(!me||!me.at){el.style.display='none';}
+  else{el.style.display='block';
+    el.innerHTML=me.at.out?'You are outside this lake map':(me.at.depth==null?'You are on land / unmapped spot':`Under you: <big>${me.at.unsurveyed?'~':''}${me.at.depth.toFixed(0)} ft</big> ±${Math.round(me.acc)} m${me.at.unsurveyed?' · rough guess':''}${me.at.caution?' · <span style="color:var(--warn)">caution zone</span>':''}`);}
+  draw3D(); drawMap();
+}
+
+// ---------- Ice estimate ----------
+async function renderIce(){
+  const box=$('#ice'); if(!lake)return;
+  const key='wx_'+lake.id; let wx=store.get(key,null);
+  box.innerHTML=`<div class="card danger"><h3>⚠️ Read this first</h3>This is an <b>estimate from air temperatures</b>, not a measurement. It can't see springs, pressure cracks, snow-insulated soft spots, or current eating ice from below. <b>Drill and measure before you walk out, and keep checking as you go.</b> Ask a local bait shop about current conditions.</div><div id="iceBody" class="muted">Loading weather…</div>`;
+  const fresh=wx&&(Date.now()-wx.t<3*3600e3);
+  if(!fresh&&navigator.onLine!==false){
+    try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lake.center.lat.toFixed(4)}&longitude=${lake.center.lon.toFixed(4)}&daily=temperature_2m_mean,temperature_2m_min,temperature_2m_max,snowfall_sum&past_days=92&forecast_days=7&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FChicago`;
+      const j=await (await fetch(u)).json(); if(j.daily){wx={t:Date.now(),d:j.daily};store.set(key,wx);}}catch(e){}
+  }
+  const body=$('#iceBody');
+  if(!wx){body.innerHTML='<div class="card warn">No weather data yet. Open this tab once with signal and it will be saved for offline use.</div>';return;}
+  const D=wx.d, today=new Date().toISOString().slice(0,10);
+  const opts=store.get('ice_'+lake.id,{});
+  const mean=i=>D.temperature_2m_mean[i]??(D.temperature_2m_min[i]+D.temperature_2m_max[i])/2;
+  // Freeze-up: user's date if given; otherwise the first day after a sustained cold spell
+  // (net cooling of 150 °F-days below 32 °F with no reset) — a cautious stand-in for the weeks a lake takes to cool and skim over.
+  let iceStart=opts.iceOn||null;
+  if(!iceStart){let acc=0;for(let i=0;i<D.time.length&&D.time[i]<=today;i++){acc=Math.max(0,acc+32-mean(i));if(acc>=150){iceStart=D.time[i];break;}}}
+  let afdd=0, snowSince=0;
+  const cal=opts.meas&&opts.measDate? opts:null; let calA=0;
+  for(let i=0;i<D.time.length;i++){ if(D.time[i]>today)break; if(!iceStart||D.time[i]<iceStart)continue;
+    afdd=Math.max(0,afdd+32-mean(i)); snowSince+=D.snowfall_sum[i]||0;
+    if(cal&&D.time[i]<=cal.measDate) calA=afdd; }
+  const snowy=snowSince>=4;
+  const Clake=snowy?[0.5,0.7]:[0.6,0.8], Criver=[0.3,0.5];
+  // modified Stefan equation: inches = C * sqrt(AFDD °F-days). With a measurement h0 at AFDD a0: h = sqrt(h0^2 + C^2 (AFDD - a0))
+  const th=(C,A=afdd)=>{if(cal){const dA=Math.max(0,A-calA);return Math.sqrt(cal.meas*cal.meas+C*C*dA);}return C*Math.sqrt(A);};
+  const lo=iceStart?th(Clake[0]):0, hi=iceStart?th(Clake[1]):0, rlo=iceStart?(cal?th(Criver[0])*Criver[0]/Clake[0]:th(Criver[0])):0, rhi=iceStart?(cal?th(Criver[1])*Criver[1]/Clake[1]:th(Criver[1])):0;
+  const fmt=v=>v<0.5?'0':v.toFixed(0);
+  let fA=afdd; for(let i=0;i<D.time.length;i++){if(D.time[i]<=today)continue;fA=Math.max(0,fA+32-mean(i));}
+  const flo=iceStart?th(Clake[0],fA):0;
+  const age=Math.round((Date.now()-wx.t)/3600e3);
+  body.innerHTML=`
+  <div class="card"><h3>Estimated ice — open water of ${lake.name}</h3>${iceStart?`<div class="big">${fmt(lo)}–${fmt(hi)} in</div>
+  <div class="muted">Plan around the <b>low</b> number. ${afdd.toFixed(0)} freezing degree-days (°F) since freeze-up on ${iceStart}${opts.iceOn?' (your date)':' (estimated)'}; ${snowSince.toFixed(1)}" snow since${snowy?' — snow slows growth, lower coefficient used':''}.${cal?` Calibrated to your ${cal.meas}" measurement on ${cal.measDate}.`:''}</div>`:`<div class="big">No safe ice yet</div><div class="muted">The weather record doesn't show a long enough cold spell for this lake to have frozen over.</div>`}</div>
+  <div class="card warn"><h3>Caution zones (orange stripes on the Depth Map)</h3><div class="big">${fmt(rlo)}–${fmt(rhi)} in</div>
+  <div class="muted">Marked from the map: narrows, river inlets and outlets, the dam outlet, and around bridges and causeways — places with current under the ice. Also be wary along the old river channel (the deep line on the 3D view). These are often far thinner than the estimate — or open. Stay well clear of the dams.</div></div>
+  <div class="card"><h3>Make it more accurate</h3>
+   <label class="muted">Date the lake froze over (if you know it)<br><input type="date" id="iceOn" value="${opts.iceOn||''}" style="font:inherit;margin:4px 0 10px;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)"></label><br>
+   <label class="muted">Ice you drilled and measured (inches) and the date<br>
+   <input type="number" id="meas" min="0" max="60" step="0.5" value="${opts.meas||''}" placeholder="in" style="width:80px;font:inherit;margin:4px 6px 0 0;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)">
+   <input type="date" id="measDate" value="${opts.measDate||''}" style="font:inherit;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)"></label><br>
+   <button class="act" id="saveIce" style="margin-top:10px">Update estimate</button> <button class="act" id="clearIce" style="margin-top:10px;background:#23445c;color:var(--ink)">Clear</button></div>
+  <div class="card"><h3>Next 7 days</h3>Low-end estimate moves to about <b>${fmt(flo)} in</b> by ${D.time[D.time.length-1]} if the forecast holds.</div>
+  <div class="card"><h3>How this is worked out</h3><div class="muted">Modified Stefan equation used by the U.S. Army Corps of Engineers: thickness (in) = C × √(accumulated freezing degree-days, °F). C ≈ 0.6–0.8 for a lake with little snow, 0.5–0.7 with snow, and 0.3–0.5 for rivers/current. Daily temperatures from Open-Meteo for the lake's location, saved ${age<1?'just now':age+' h ago'}. Freeze-up is estimated as the day after a sustained cold spell unless you enter it. Early-season ice, ice after a thaw, and slushy snow-ice are usually weaker than the number suggests.</div></div>`;
+  $('#saveIce').onclick=()=>{const o={iceOn:$('#iceOn').value||null,meas:parseFloat($('#meas').value)||null,measDate:$('#measDate').value||null};store.set('ice_'+lake.id,o);renderIce();toast('Saved');};
+  $('#clearIce').onclick=()=>{store.set('ice_'+lake.id,{});renderIce();};
+}
+
+// ---------- Info ----------
+function renderInfo(){
+  if(!lake)return; const l=lake;
+  $('#info').innerHTML=`<div class="card"><h3>${l.name} · ${l.county} County</h3>
+  DNR water body ID ${l.wbic}. DNR lists ${l.dnrAcres} acres, max depth ${l.dnrMaxFt} ft.</div>
+  <div class="card"><h3>Where the depths come from</h3><div class="muted">Traced from the Wisconsin DNR's ${l.surveyYear} sonar lake survey map (scanned paper sheets), lined up to the DNR's current 1:24,000 shoreline so sizes and positions are true to scale. Depth lines were read at their printed values (5 ft steps); the bottom between lines is interpolated, so expect ±2–3 ft between lines and more where the old map had no lines. Model max depth ${l.modelMaxFt.toFixed(0)} ft (DNR: ${l.dnrMaxFt} ft) — the very deepest holes and the steepest drop-offs come out a little softened, and shallow flats near shore read a bit shallower than the DNR's survey stats.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the sheets I could line up, so depths there are a rough guess from nearby lines.`:''} The lake bottom can have shifted since ${l.surveyYear}. Not for navigation.</div></div>
+  <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate needs signal once to fetch weather; it then keeps the last copy.</div></div>
+  <div class="card"><h3>Add to Home Screen</h3><div class="muted">In Safari tap Share → Add to Home Screen. It opens full-screen like an app.</div></div>`;
+}
+
+// ---------- tabs / boot ----------
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.v));
+  if(b.dataset.v==='vmap'){fitMap();drawMap();} if(b.dataset.v==='v3d')draw3D(); if(b.dataset.v==='vice')renderIce();});
+(async()=>{
+  LAKES=await (await fetch('lakes.json')).json();
+  const sel=$('#lakeSel'); sel.innerHTML=LAKES.map(l=>`<option value="${l.id}" ${l.ready?'':'disabled'}>${l.name}${l.ready?'':' (coming soon)'}</option>`).join('');
+  const last=store.get('lastLake',null); const first=(LAKES.find(l=>l.id===last&&l.ready)||LAKES.find(l=>l.ready)).id; sel.value=first;
+  sel.onchange=()=>loadLake(sel.value);
+  await loadLake(first);
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>{},()=>{});}
+})();
+</script>
+</body>
+</html>
