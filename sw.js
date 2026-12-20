@@ -1,8 +1,8 @@
 // Offline cache for WISice. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v19';
+const VERSION = 'wi-lakes-v20';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
-  'lakes.json', 'fish.json', 'landmarks.json', 'lakestats.json', 'regs.json',
+  'lakes.json', 'fish.json', 'landmarks.json', 'lakestats.json', 'regs.json', 'stocking.json',
   'mohawksin.json', 'mohawksin.png', 'mohawksin_c.png',
   'spirit.json', 'spirit.png', 'spirit_c.png',
   'nokomis.json', 'nokomis.png', 'nokomis_c.png', 'nokomis_u.png',
