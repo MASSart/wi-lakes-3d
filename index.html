@@ -53,6 +53,11 @@ table.sp{width:100%;border-collapse:collapse;font-size:13px}table.sp td{padding:
 .muted{color:var(--muted);font-size:13px}
 button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-radius:10px;padding:9px 14px;font-weight:700}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);background:#1d3a50;border:1px solid #2f5a78;padding:8px 14px;border-radius:12px;font-size:13px;display:none;z-index:9;max-width:90%}
+
+#installBar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:50;background:#12324a;border:1px solid #2b5a7a;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5);display:none;font-size:15px}
+#installBar b{color:#fff} #installBar .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+#installBar button,#installBar a.btn{font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;border:0;background:#5ac8fa;color:#062030;text-decoration:none}
+#installBar .x{background:#23445c;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -88,6 +93,7 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
 <section id="vice" class="view"><div id="ice"></div></section>
 <section id="vinfo" class="view"><div id="info"></div></section>
 
+<div id="installBar"></div>
 <nav>
   <button data-v="v3d" class="active"><b>⛰︎</b>3D Bottom</button>
   <button data-v="vmap"><b>🗺︎</b>Depth Map</button>
@@ -654,7 +660,7 @@ function renderInfo(){
   <div class="card"><h3>Where the depths come from</h3><div class="muted">Traced from the Wisconsin DNR's ${l.surveyYear} lake survey map (scanned paper sheets), lined up to the DNR's current 1:24,000 shoreline so sizes and positions are true to scale. Depth lines were read at their printed values; the bottom between lines is interpolated, so expect ±2–3 ft between lines and more where the old map had no lines. Model max depth ${l.modelMaxFt.toFixed(0)} ft (DNR: ${l.dnrMaxFt} ft) — the very deepest holes and the steepest drop-offs come out a little softened, and shallow flats near shore read a bit shallower than the DNR's survey stats.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the sheets I could line up, so depths there are a rough guess from nearby lines.`:''} The lake bottom can have shifted since ${l.surveyYear}. Not for navigation.</div></div>
   ${lms.length?`<div class="card"><h3>Landings &amp; dams</h3><table class="sp">${lms.map(m=>`<tr><td>${m.type==='dam'?'🟧':'🟢'} <b>${m.name}</b><br><span class="muted">${m.note}</span></td><td style="text-align:right;vertical-align:top"><a href="https://maps.apple.com/?daddr=${m.lat},${m.lon}" style="color:var(--accent)">Directions</a></td></tr>`).join('')}</table><div class="muted" style="margin-top:6px">From the DNR's public boat access list. Landings can be unplowed in winter.</div></div>`:''}
   <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate and the Fish tab's live weather need signal once; they then keep the last copy (the Fish tab still works offline from the time of day).</div></div>
-  <div class="card"><h3>Add to Home Screen</h3><div class="muted"><b>iPhone:</b> in Safari tap Share → Add to Home Screen.<br><b>Android:</b> in Chrome tap the ⋮ menu → Add to Home screen (or Install app). It opens full-screen like an app and works offline.</div></div>`;
+  <div class="card"><h3>Add to Home Screen</h3><div class="muted"><b>iPhone:</b> in Safari tap Share → Add to Home Screen.<br><b>Android:</b> in Chrome tap the ⋮ menu → Add to Home screen (or Install app). Samsung Internet: ≡ menu → Add page to → Home screen. If you opened the link from Facebook, Messenger or a text, open it in Chrome first. It opens full-screen like an app and works offline.</div></div>`;
 }
 
 // ---------- tabs / boot ----------
@@ -674,6 +680,38 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{});});},()=>{});
   }
+})();
+
+// ---------- Getting it onto the Home Screen (iPhone + Android), and escaping in-app browsers ----------
+(function(){
+  const bar=document.getElementById('installBar'); if(!bar)return;
+  const ua=navigator.userAgent, android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const inApp=/FBAN|FBAV|FB_IAB|Messenger|Instagram|Snapchat|Line\/|Twitter|TikTok|musical_ly|Pinterest|LinkedInApp|GSA\/|; wv\)/i.test(ua);
+  const samsung=/SamsungBrowser/i.test(ua);
+  const url='https://massart.github.io/wi-lakes-3d/';
+  let deferred=null;
+  const hide=(remember)=>{bar.style.display='none'; if(remember) try{localStorage.setItem('installDismissed',Date.now())}catch(e){}};
+  const show=(h)=>{bar.innerHTML=h; bar.style.display='block'; const x=bar.querySelector('.x'); if(x) x.onclick=()=>hide(true);};
+  if(standalone) return;
+  if(inApp){
+    if(android) show(`<b>Open WISice in Chrome</b><br>You're in another app's built-in browser, which can't install WISice and blocks some features.<div class="row"><a class="btn" href="intent://massart.github.io/wi-lakes-3d/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(url)};end">Open in Chrome</a><button class="x">Not now</button></div>`);
+    else show(`<b>Open WISice in Safari</b><br>You're in another app's built-in browser, which can't add WISice to your Home Screen. Tap the <b>⋯</b> or share menu and choose <b>Open in Safari</b> (or Open in Browser).<div class="row"><button class="x">Got it</button></div>`);
+    return;
+  }
+  let dismissed=0; try{dismissed=+localStorage.getItem('installDismissed')||0}catch(e){}
+  const recently=Date.now()-dismissed<3*864e5;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault(); deferred=e;
+    show(`<b>Install WISice</b><br>Put it on your Home Screen. It opens full-screen and works offline on the ice.<div class="row"><button id="doInstall">Install</button><button class="x">Not now</button></div>`);
+    document.getElementById('doInstall').onclick=async()=>{hide(false); deferred.prompt(); try{await deferred.userChoice}catch(e){} deferred=null;};
+  });
+  addEventListener('appinstalled',()=>hide(true));
+  if(recently) return;
+  setTimeout(()=>{ if(deferred||bar.style.display==='block') return;
+    if(ios) show(`<b>Add WISice to your Home Screen</b><br>In Safari tap the <b>Share</b> button (square with an arrow), then <b>Add to Home Screen</b>.<div class="row"><button class="x">Got it</button></div>`);
+    else if(samsung) show(`<b>Add WISice to your Home screen</b><br>Tap the <b>≡</b> menu at the bottom, then <b>Add page to</b> → <b>Home screen</b>.<div class="row"><button class="x">Got it</button></div>`);
+    else if(android) show(`<b>Add WISice to your Home screen</b><br>Tap Chrome's <b>⋮</b> menu (top right), then <b>Add to Home screen</b> or <b>Install app</b>.<div class="row"><button class="x">Got it</button></div>`);
+  },2500);
 })();
 </script>
 </body>
