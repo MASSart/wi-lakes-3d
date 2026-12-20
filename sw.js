@@ -1,5 +1,5 @@
 // Offline cache for WI Lakes 3D. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v4';
+const VERSION = 'wi-lakes-v5';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
   'lakes.json', 'fish.json',
@@ -8,8 +8,12 @@ const CORE = [
   'nokomis.json', 'nokomis.png', 'nokomis_c.png', 'nokomis_u.png'
 ];
 
+// Download every file fresh (bypassing the browser's HTTP cache), so a new version never
+// gets filled with stale copies of the old files.
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION)
+    .then(c => Promise.all(CORE.map(u => fetch(u, { cache: 'reload' }).then(r => { if (r.ok) return c.put(u, r); }).catch(() => {}))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -18,15 +22,30 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  const url = new URL(e.request.url);
+  const req = e.request, url = new URL(req.url);
   if (url.origin !== location.origin) return;            // weather API etc. go straight to network
-  e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(hit => {
-      const net = fetch(e.request).then(res => {
-        if (res.ok) caches.open(VERSION).then(c => c.put(e.request, res.clone()));
+  const isApp = req.mode === 'navigate' || /\.(html|json|js|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
+  if (isApp) {
+    // Network first for the app itself and its data: updates arrive as soon as there's signal,
+    // and the saved copy is used on the ice. Gives up after 4 s so a weak signal doesn't stall.
+    e.respondWith((async () => {
+      const cache = await caches.open(VERSION);
+      try {
+        const res = await Promise.race([fetch(req, { cache: 'no-cache' }), new Promise((_, rej) => setTimeout(rej, 4000))]);
+        if (res.ok) cache.put(req, res.clone());
         return res;
-      }).catch(() => hit);
-      return hit || net;                                  // cache first, refresh in background
-    })
-  );
+      } catch (err) {
+        return (await caches.match(req, { ignoreSearch: true })) || (await caches.match('index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
+  // Images: cache first, refresh in the background
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => {
+    const net = fetch(req).then(res => {
+      if (res.ok) caches.open(VERSION).then(c => c.put(req, res.clone()));
+      return res;
+    }).catch(() => hit);
+    return hit || net;
+  }));
 });

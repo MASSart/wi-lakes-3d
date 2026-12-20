@@ -568,7 +568,13 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
   const last=store.get('lastLake',null); const first=(LAKES.find(l=>l.id===last&&l.ready)||LAKES.find(l=>l.ready)).id; sel.value=first;
   sel.onchange=()=>loadLake(sel.value);
   await loadLake(first);
-  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>{},()=>{});}
+  if('serviceWorker' in navigator){
+    const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
+    // When a new version takes over, reload once so you see it right away
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload();}});
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{});});},()=>{});
+  }
 })();
 </script>
 </body>
