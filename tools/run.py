@@ -18,6 +18,8 @@ def prep(lid):
 def georef(lid,force=False):
     cfg=prep(lid); w=cfg['wbic']; hy=json.load(open(f'{W}/hydro/{w}.json'))
     for p,v in cfg.get('init',{}).items(): B.INIT[(w,int(p))]=v
+    for p,v in cfg.get('gcp',{}).items(): B.GCP[(w,int(p))]=v
+    if cfg.get('norefine'): B.NOREF[w]=True
     for p in cfg.get('pages',B.pages(w)):
         M,q=B.georef_page(w,p,hy,force); print(lid,'page',p,{k:round(v,3) for k,v in q.items()})
 def check(lid):

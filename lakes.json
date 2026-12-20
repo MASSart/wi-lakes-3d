@@ -42,6 +42,12 @@
   "ready": true
  },
  {
+  "id": "jerseycity",
+  "name": "Jersey City Flowage",
+  "county": "Lincoln",
+  "ready": true
+ },
+ {
   "id": "littlebearskin",
   "name": "Little Bearskin Lake",
   "county": "Oneida",
@@ -81,6 +87,12 @@
   "id": "pine",
   "name": "Pine Lake",
   "county": "Lincoln",
+  "ready": true
+ },
+ {
+  "id": "rice",
+  "name": "Rice River Flowage",
+  "county": "Oneida/Lincoln",
   "ready": true
  },
  {

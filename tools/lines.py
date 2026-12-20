@@ -28,6 +28,15 @@ def page_lines(w,page,M,hy,cfg):
     n,comp,st,_=cv2.connectedComponentsWithStats(lines,connectivity=8)
     diag=np.hypot(st[:,2],st[:,3]); keep=diag>=cfg.get('minlen',45); keep[0]=False
     comp[~keep[comp]]=0
+    # drop ruler-straight lines (section lines, sheet edges, roads) - depth lines are never that straight
+    import scipy.ndimage as nd
+    for c,sl in enumerate(nd.find_objects(comp),0+1):
+        if sl is None or not keep[c]: continue
+        yy,xx=np.nonzero(comp[sl]==c)
+        if len(yy)<80: continue
+        P=np.c_[xx,yy].astype(float); P-=P.mean(0); ev=np.linalg.eigvalsh(np.cov(P.T))
+        if ev[1]>0 and np.sqrt(ev[0]/ev[1])<0.02 and np.sqrt(ev[1])*3.4>150:
+            m=comp[sl]; m[m==c]=0; keep[c]=False
     return dict(comp=comp,keep=np.where(keep)[0],lake=lake,cov=cov,wi=wi,x0=x0,y1=y1,px=px,W=W,H=H,M=M,g=g)
 
 def tiles(lid,page,L,nt=2,width=1250):

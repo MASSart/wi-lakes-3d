@@ -1,0 +1,26 @@
+{
+ "id": "rice",
+ "name": "Rice River Flowage",
+ "county": "Oneida/Lincoln",
+ "wbic": 1516400,
+ "dnrAcres": 764.0,
+ "dnrMaxFt": 26.0,
+ "surveyYear": 1974,
+ "grid": {
+  "file": "rice.png",
+  "w": 700,
+  "h": 406,
+  "x0": -9997094.017,
+  "y0": 5711421.36,
+  "px": 8.816,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.55602514158067,
+  "lon": -89.77661549078447
+ },
+ "modelMaxFt": 21.17268943786621,
+ "modelAcres": 768.860538865182,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

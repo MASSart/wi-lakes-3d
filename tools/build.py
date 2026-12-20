@@ -5,6 +5,8 @@ from georef import rings, densify, search, refine, apply
 from levels import raster_poly, warp, regions, adjacency, shore_regions, bfs_levels
 from collections import deque
 WORK='/home/claude/work'
+NOREF={}  # wbic -> trust section corners only
+GCP={}   # (wbic,page) -> [(x,y,'35N6E:9,10,15,16',k)] section corners read off the map
 INIT={}  # (wbic,page) -> lake bbox in fit image px + scale k
 ROT={}  # (wbic,page) -> known map rotation in degrees
 LEVCOL=np.array([[200,200,200],[90,230,255],[110,220,110],[255,170,70],[220,90,200],[60,60,230],[0,140,255],[120,60,0],[0,90,0],[90,0,90],[0,0,0]]+[[0,0,0]]*30,np.uint8)
@@ -26,7 +28,22 @@ def georef_page(w,page,hy,force=False):
     oth=[f for f in hy['lakes'] if f['attributes']['WATERBODY_WBIC']!=w]
     O=np.vstack([densify(r,step) for r in rings(oth)]) if oth else np.zeros((0,2))
     best=None
-    if INIT.get((w,page)):
+    if GCP.get((w,page)):
+        import plss
+        S=[];Wp=[]
+        for x,y,spec,kk in GCP[(w,page)]:
+            p,err=plss.corner(spec); Wp.append(p); S.append([x/kk*fs,y/kk*fs])
+        Wp=np.array(Wp); S=np.array(S)
+        if len(Wp)>=3:
+            A=np.c_[Wp,np.ones(len(Wp))]; sol,*_=np.linalg.lstsq(A,S,rcond=None); M=sol.T
+        else:  # two corners: scale + rotation + shift, with the map's y axis flipped
+            zw=(Wp[1,0]-Wp[0,0])+1j*(-(Wp[1,1]-Wp[0,1])); zs=(S[1,0]-S[0,0])+1j*(S[1,1]-S[0,1]); r=zs/zw
+            Mlin=np.array([[r.real,r.imag],[r.imag,-r.real]]); M=np.c_[Mlin,S[0]-Mlin@Wp[0]]
+            A=np.c_[Wp,np.ones(len(Wp))]; sol=M.T
+        res=np.hypot(*(A@sol-S).T); print('   corners fit residual (scan px):',np.round(res/fs,1))
+        M2,q=(refine(g,M,T,O) if not NOREF.get(w) else (M,dict(median_px=-1.0,within3=-1.0,coverage=-1.0))); q['search']=-2.0; q['rot']=0
+        print('   corners+shore',{k:round(v,3) for k,v in q.items()}); best=(M2,q)
+    if best is None and INIT.get((w,page)):
         iv=INIT[(w,page)]; bx0,by0,bx1,by1,kk=iv[:5]; rots=iv[5] if len(iv)>5 else [0]
         if not isinstance(rots,list): rots=[rots]
         bx0*=fs/kk;by0*=fs/kk;bx1*=fs/kk;by1*=fs/kk

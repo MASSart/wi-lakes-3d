@@ -289,6 +289,38 @@
     "lon": -90.0830598,
     "note": "Concrete plank ramp, 1 lane, parking for 1-5 trailers. Run by Forestry & Recreation Dept.. Electric motors only."
    }
+  ],
+  "jerseycity": [
+   {
+    "type": "landing",
+    "name": "Jersey City Flowage Access 1",
+    "lat": 45.52161691,
+    "lon": -89.7406421,
+    "note": "Paved ramp, 1 lane, parking for 6-10 trailers. Run by Town of Bradley. Located off Frontage Road, off Hwy U."
+   },
+   {
+    "type": "dam",
+    "name": "Jersey Dam",
+    "lat": 45.491876,
+    "lon": -89.750534,
+    "note": "Large dam owned by Wisconsin Public Service Corporation. Current near a dam keeps ice thin or open, so stay well back."
+   },
+   {
+    "type": "dam",
+    "name": "Lake Nokomis Dam",
+    "lat": 45.538696,
+    "lon": -89.746507,
+    "note": "Large dam owned by Wisconsin Valley Improvement Company. Current near a dam keeps ice thin or open, so stay well back."
+   }
+  ],
+  "rice": [
+   {
+    "type": "landing",
+    "name": "Rice River Flowage Carry-In",
+    "lat": 45.55629775,
+    "lon": -89.76539996,
+    "note": "Gravel carry-in. Run by Town of Nokomis. Located at the intersection of Hwy Y and Camp Rice Point Road."
+   }
   ]
  }
 }

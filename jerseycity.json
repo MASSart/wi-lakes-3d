@@ -1,0 +1,26 @@
+{
+ "id": "jerseycity",
+ "name": "Jersey City Flowage",
+ "county": "Lincoln",
+ "wbic": 1516000,
+ "dnrAcres": 423.0,
+ "dnrMaxFt": 20.0,
+ "surveyYear": 1971,
+ "grid": {
+  "file": "jerseycity.png",
+  "w": 284,
+  "h": 700,
+  "x0": -9991229.912,
+  "y0": 5706831.841,
+  "px": 10.844,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.51050722523038,
+  "lon": -89.73783904932792
+ },
+ "modelMaxFt": 15.0,
+ "modelAcres": 435.89547679709676,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}
