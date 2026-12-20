@@ -90,6 +90,7 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
     <div class="chip" id="tapInfo">Tap the map to read depth</div>
     <div class="chip"><label><input type="checkbox" id="showCaution" checked> Caution zones</label></div>
     <div class="chip"><label><input type="checkbox" id="showLM" checked> Landings &amp; dams</label></div>
+    <div class="chip" id="chChip" style="display:none"><label><input type="checkbox" id="showCh" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div>
   </div>
 </section>
 
@@ -140,7 +141,7 @@ async function loadLake(id){
   for(let i=0;i<W*H;i++){const v=id1.data[i*4];d[i]=v===255?NaN:v/meta.grid.scale;}
   let c=null;try{const id2=await loadImageData(`${id}_c.png`);c=new Uint8Array(W*H);for(let i=0;i<W*H;i++)c[i]=id2.data[i*4]>127?1:0;}catch(e){}
   let u=null;if(meta.unsurveyedAcres){try{const id3=await loadImageData(`${id}_u.png`);u=new Uint8Array(W*H);for(let i=0;i<W*H;i++)u[i]=id3.data[i*4]>127?1:0;}catch(e){}}
-  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[];
+  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[]; CHMASK=null;
   if(!LMDB){try{LMDB=await (await fetch('landmarks.json')).json();}catch(e){LMDB={lakes:{}};}}
   lms=(LMDB.lakes[id]||[]).map(m=>{const[X,Y]=toMerc(m.lat,m.lon);return{...m,gx:(X-meta.grid.x0)/meta.grid.px,gy:(meta.grid.y0-Y)/meta.grid.px};});
   store.set('lastLake',id);
@@ -197,13 +198,14 @@ function build3D(keepCam){
   const span=Math.max(W,H)*pxm, ex=+$('#ex').value;
   const sc=1/span; // world units: lake max dimension = 1
   const P=new Float32Array(w*h*3),C=new Float32Array(w*h*3),N=new Float32Array(w*h*3);
-  const isW=new Uint8Array(w*h);
+  const isW=new Uint8Array(w*h); const CHM=showCh()?channelMask():null;
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i, v=d[(j*step)*W+i*step];
     const dep=isNaN(v)?0:v; isW[k]=isNaN(v)?0:1;
     P[k*3]=(i*step-W/2)*pxm*sc; P[k*3+1]=-(j*step-H/2)*pxm*sc; P[k*3+2]=-dep*0.3048*ex*sc;
     let col=isNaN(v)?[150,140,110]:depthColor(dep);
     if(grid.u&&grid.u[(j*step)*W+i*step]) col=col.map(x=>x*0.45+150*0.55);
     if(!isNaN(v)&&dep>0.2){const f=dep/5, fr=f-Math.floor(f); if(fr<0.06||fr>0.94) col=col.map(x=>x*0.55+255*0.45);} // 5-ft contour bands
+    if(CHM&&CHM[(j*step)*W+i*step]) col=[255,45,111];
     C[k*3]=col[0]/255;C[k*3+1]=col[1]/255;C[k*3+2]=col[2]/255;}
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;
     const l=P[(j*w+Math.max(0,i-1))*3+2], r=P[(j*w+Math.min(w-1,i+1))*3+2], u=P[(Math.max(0,j-1)*w+i)*3+2], dn=P[(Math.min(h-1,j+1)*w+i)*3+2];
@@ -279,9 +281,10 @@ function buildMap(){
           mp.ox=cx-(cx-mp.ox)*f+(mx-last.x);mp.oy=cy-(cy-mp.oy)*f+(my-last.y);mp.s*=f;moved+=99;}last={n:2,x:mx,y:my,d:dd};}
       drawMap();});
     cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,f=Math.exp(-e.deltaY*0.0015);mp.ox=cx-(cx-mp.ox)*f;mp.oy=cy-(cy-mp.oy)*f;mp.s*=f;drawMap();},{passive:false});
-    $('#showCaution').addEventListener('change',drawMap);
+    $('#showCaution').addEventListener('change',drawMap); $('#showCh').addEventListener('change',()=>{store.set('showCh',$('#showCh').checked);drawMap();drawFish();build3D(true);});
     new ResizeObserver(()=>{fitMap();drawMap();}).observe(cv);
   }
+  $('#chChip').style.display=lake.channel?'':'none'; $('#showCh').checked=store.get('showCh',true);
   fitMap(); $('#legend2d').innerHTML=legendHTML(grid.max); drawMap();
 }
 function fitMap(){const cv=mp.cv;if(!cv||!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;mp.s=Math.min(w/grid.W,h/grid.H)*0.95;mp.ox=(w-grid.W*mp.s)/2;mp.oy=(h-grid.H*mp.s)/2;}
@@ -293,7 +296,7 @@ function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,de
   // scale bar
   const mPerPx=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180)/mp.s; let ft=[100,250,500,1000,2000,5280,10560].find(f=>f*0.3048/mPerPx>70)||10560;
   const L=ft*0.3048/mPerPx; x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,L+16,26);x.fillStyle='#fff';x.fillRect(16,24,L,3);x.font='12px -apple-system,sans-serif';x.fillText(ft>=5280?(ft/5280)+' mi':ft+' ft',16,20);
-  drawLM(x,mp.ox,mp.oy,mp.s);
+  drawChannel(x,mp.ox,mp.oy,mp.s); drawLM(x,mp.ox,mp.oy,mp.s);
   if(mp.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(mp.ox+mp.tap[0]*mp.s,mp.oy+mp.tap[1]*mp.s,7,0,7);x.stroke();}
   if(me&&me.at&&!me.at.out){const px=mp.ox+me.at.gx*mp.s,py=mp.oy+me.at.gy*mp.s;
     const accPx=me.acc/(lake.grid.px*Math.cos(lake.center.lat*Math.PI/180))*mp.s;
@@ -303,10 +306,10 @@ function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,de
 function tapMap(e){const r=mp.cv.getBoundingClientRect();const gx=(e.clientX-r.left-mp.ox)/mp.s,gy=(e.clientY-r.top-mp.oy)/mp.s;
   const hit=lmHit(e,mp.cv,mp.ox,mp.oy,mp.s);if(hit){mp.tap=null;$('#tapInfo').innerHTML=lmHTML(hit);drawMap();return;}
   const ix=gx|0,iy=gy|0; if(ix<0||iy<0||ix>=grid.W||iy>=grid.H)return; const v=grid.d[iy*grid.W+ix]; mp.tap=[gx,gy];
-  const c=caution&&caution[iy*grid.W+ix];
+  const c=caution&&caution[iy*grid.W+ix]; const chm=channelMask(), onCh=chm&&chm[iy*grid.W+ix];
   const u=grid.u&&grid.u[iy*grid.W+ix];
   const nl=nearestLanding(gx,gy);
-  $('#tapInfo').innerHTML=(isNaN(v)?'Land / not mapped':`<big>${u?'~':''}${v.toFixed(0)} ft</big> deep${u?' · <span style="color:var(--muted)">not on DNR survey, rough guess</span>':''}${c?' · <span style="color:var(--warn)">caution: current</span>':''}`)+(nl?`<br><span style="color:var(--muted)">${fmtMi(nl.d)} from ${nl.m.name}</span>`:''); drawMap();}
+  $('#tapInfo').innerHTML=(isNaN(v)?'Land / not mapped':`<big>${u?'~':''}${v.toFixed(0)} ft</big> deep${u?' · <span style="color:var(--muted)">not on DNR survey, rough guess</span>':''}${onCh?' · <span style="color:#ff2d6f">old river channel</span>':''}${c?' · <span style="color:var(--warn)">caution: current</span>':''}`)+(nl?`<br><span style="color:var(--muted)">${fmtMi(nl.d)} from ${nl.m.name}</span>`:''); drawMap();}
 
 // ---------- Landmarks (boat landings, dams) ----------
 const showLM=()=>$('#showLM').checked;
@@ -328,6 +331,23 @@ function gridDistMi(ax,ay,bx,by){return Math.hypot(ax-bx,ay-by)*lake.grid.px*Mat
 function nearestLanding(gx,gy){let b=null;for(const m of lms){if(m.type!=='landing')continue;const d=gridDistMi(gx,gy,m.gx,m.gy);if(!b||d<b.d)b={m,d};}return b;}
 const fmtMi=d=>d<0.2?Math.round(d*5280/10)*10+' ft':d.toFixed(1)+' mi';
 function lmHTML(m){return `<b>${m.type==='dam'?'Dam':'Landing'}: ${m.name}</b><br><span style="color:var(--muted)">${m.note}</span>`;}
+
+
+// ---------- Old river channel (flowages) ----------
+let CHMASK=null;
+function channelMask(){ if(!lake||!lake.channel)return null; if(CHMASK&&CHMASK.id===lake.id)return CHMASK.m;
+  const c=document.createElement('canvas');c.width=grid.W;c.height=grid.H;const x=c.getContext('2d');
+  x.strokeStyle='#fff';x.lineWidth=Math.max(2,lake.channel.widthPx);x.lineCap='round';x.lineJoin='round';
+  for(const L of lake.channel.lines){x.beginPath();L.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();}
+  const d=x.getImageData(0,0,grid.W,grid.H).data,m=new Uint8Array(grid.W*grid.H);for(let i=0;i<m.length;i++)m[i]=d[i*4+3]>100&&!isNaN(grid.d[i])?1:0;
+  CHMASK={id:lake.id,m}; return m;}
+function drawChannel(x,ox,oy,s){ if(!lake||!lake.channel||!showCh())return;
+  x.save();x.lineCap='round';x.lineJoin='round';
+  const path=()=>{x.beginPath();for(const L of lake.channel.lines)L.forEach((p,i)=>i?x.lineTo(ox+p[0]*s,oy+p[1]*s):x.moveTo(ox+p[0]*s,oy+p[1]*s));};
+  path();x.strokeStyle='rgba(255,40,90,.28)';x.lineWidth=Math.max(6,lake.channel.widthPx*s);x.stroke();
+  path();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=4;x.stroke();
+  path();x.strokeStyle='#ff2d6f';x.lineWidth=2.5;x.setLineDash([8,6]);x.stroke();x.restore();}
+const showCh=()=>{const e=$('#showCh');return !e||e.checked;};
 
 // ---------- GPS ----------
 $('#gpsBtn').onclick=()=>{
@@ -375,6 +395,7 @@ function updateMe(){
     el.innerHTML=`<div class="row"><div class="d">${at.unsurveyed?'~':''}${at.depth.toFixed(0)} ft</div><div class="sub" style="text-align:right">under you${trend}<span class="more"><br>${accTxt}</span></div></div>
       <div class="more"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
       ${ice!=null?`<div>Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}
+      ${(()=>{const m=channelMask();return m&&m[Math.floor(at.gy)*grid.W+Math.floor(at.gx)]?'<div style="color:#ff2d6f"><b>On the old river channel:</b> current runs here all winter.</div>':''})()}
       ${at.caution?'<div class="warn"><b>Caution zone:</b> current under the ice here, often much thinner.</div>':''}
       ${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}</div>`;
   }
@@ -399,7 +420,7 @@ function iceOnDate(D,l,today){
   return null;
 }
 async function renderIce(){
-  const box=$('#ice'); if(!lake)return;
+  const box=$('#ice'); if(!lake)return; const myRun=renderIce.n=(renderIce.n||0)+1;
   const key='wx_'+lake.id; let wx=store.get(key,null);
   box.innerHTML=`<div class="card danger"><h3>⚠️ Read this first</h3>This is an <b>estimate from air temperatures</b>, not a measurement. It can't see springs, pressure cracks, snow-insulated soft spots, or current eating ice from below. <b>Drill and measure before you walk out, and keep checking as you go.</b> Ask a local bait shop about current conditions.</div><div id="iceBody" class="muted">Loading weather…</div>`;
   const fresh=wx&&(Date.now()-wx.t<3*3600e3);
@@ -422,7 +443,7 @@ async function renderIce(){
   for(let i=0;i<D.time.length;i++){ if(D.time[i]>today)break; if(!iceStart||D.time[i]<iceStart)continue;
     afdd=Math.max(0,afdd+32-mean(i)); snowSince+=D.snowfall_sum[i]||0;
     if(cal&&D.time[i]<=cal.measDate) calA=afdd; }
-  const FL=await riverFlow(), ff=FL?FL.factor:1;
+  const FL=await riverFlow(), ff=FL?FL.factor:1; if(myRun!==renderIce.n)return;
   const snowy=snowSince>=4;
   const Clake=snowy?[0.5,0.7]:[0.6,0.8], Criver=[0.3*ff,0.5*ff];
   // modified Stefan equation: inches = C * sqrt(AFDD °F-days). With a measurement h0 at AFDD a0: h = sqrt(h0^2 + C^2 (AFDD - a0))
@@ -519,7 +540,7 @@ function setupIceMap(D,iceStart,mean,th,C,Cr){
       if(dm<250){const hr=th(Cr,Al)*spring, f=dm<=0?1:Math.max(0,1-dm/250); h=h*(1-f)+hr*f;}
       if(Al<=0)h=0;
       const c=band(h); img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255; n++; if(h>=4)ok++;}
-    ctx.putImageData(img,0,0);
+    ctx.putImageData(img,0,0); drawChannel(ctx,0,0,1);
     // landings and dams as small markers
     for(const m of lms){ctx.beginPath();ctx.arc(m.gx,m.gy,Math.max(3,W/120),0,7);ctx.fillStyle=m.type==='dam'?'#ff5a5a':'#fff';ctx.fill();ctx.lineWidth=Math.max(1,W/400);ctx.strokeStyle='#000';ctx.stroke();}
     const d=days[k], fut=d>today;
@@ -661,7 +682,7 @@ function drawFish(){const cv=$('#fmap'),st=fs.st;if(!fs.off||!grid)return;const 
   if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr;}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   x.fillStyle='#2c3430';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=st.s<2;x.drawImage(fs.off,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
   if(mp.cimg)x.drawImage(mp.cimg,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
-  drawLM(x,st.ox,st.oy,st.s);
+  drawChannel(x,st.ox,st.oy,st.s); drawLM(x,st.ox,st.oy,st.s);
   if(fs.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(st.ox+fs.tap[0]*st.s,st.oy+fs.tap[1]*st.s,7,0,7);x.stroke();}
   if(me&&me.at&&!me.at.out){const px=st.ox+me.at.gx*st.s,py=st.oy+me.at.gy*st.s;x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
   x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,128,40);const g=x.createLinearGradient(14,0,128,0);g.addColorStop(0,'rgb(40,90,200)');g.addColorStop(.5,'rgb(255,200,40)');g.addColorStop(1,'rgb(255,60,40)');

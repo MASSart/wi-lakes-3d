@@ -52,16 +52,18 @@ def run(lid,min_order=3,width_m=70):
         if all(math.hypot(e[1]-u[1],e[2]-u[2])*mpp>300 for u in U): U.append(e)
     if len(U)<2: print(lid,'no river through it',U); return 0
     Dm=float(D.max()); cost=np.where(water,((Dm-D)/Dm+0.03)**4,1e6)
-    ch=np.zeros((H,W),np.uint8)
+    ch=np.zeros((H,W),np.uint8); lines=[]
     main=U[0]
     for e in U[1:]:
         if e[0]<min_order: continue
         path,c=route_through_array(cost,(main[2],main[1]),(e[2],e[1]),fully_connected=True,geometric=True)
         P=np.array(path)[:,::-1].astype(np.int32)
         cv2.polylines(ch,[P],False,1,max(1,int(width_m/mpp)))
+        A=cv2.approxPolyDP(P.reshape(-1,1,2),1.0,False).reshape(-1,2); lines.append(A.tolist())
     ch=(ch>0)&water
     cf=f"{R}/{lid}_c.png"; c=cv2.imread(cf,0)>127 if os.path.exists(cf) else np.zeros_like(water)
     new=c|ch; cv2.imwrite(cf,(new*255).astype(np.uint8))
+    m['channel']=dict(lines=lines,widthPx=round(width_m/(g['px']*math.cos(math.radians(m['center']['lat']))),2)); json.dump(m,open(f'{R}/{lid}.json','w'),indent=1)
     print(lid,'rivers',[(u[3],u[0]) for u in U],'channel acres',round(ch.sum()*mpp*mpp/4046.86))
     v=cv2.cvtColor(np.where(water,255-img,40).astype(np.uint8),cv2.COLOR_GRAY2BGR); v[c]=(0,140,255); v[ch]=(0,0,255)
     k=700/max(H,W); cv2.imwrite(f'/home/claude/work/img/ch_{lid}.png',cv2.resize(v,None,fx=k,fy=k,interpolation=cv2.INTER_NEAREST))
