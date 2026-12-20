@@ -23,13 +23,23 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 | Lake Clara | 1939, 1 sheet | 84 / 84 | 37 / 37 ft |
 | Deer Lake | 1977, 1 sheet | 150 / 151 | 62 / 62 ft |
 | Manson Lake | 1939, 1 sheet | 236 / 238 | 54 / 54 ft |
+| Crescent Lake | 1975, 1 sheet | 616 / 625 | 32 / 32 ft |
+| Squash Lake | 1975, 1 sheet | 398 / 404 | 74 / 70 ft |
+| Seven Island Lake | 1972, 1 sheet | 132 / 135 | 31 / 30 ft |
+| Bearskin Lake | 1969, 1 sheet | 403 / 409 | 26 / 25 ft |
+| Little Bearskin Lake | 1969, 1 sheet | 184 / 187 | 27 / 27 ft |
+| Lake Pesobic | 1968, 1 sheet | 147 / 147 | 11 / 10 ft |
+| McNaughton Lake | 1970, 1 sheet | 121 / 123 | 9 / 9 ft |
+| Virgin Lake | 1968, 1 sheet | 38 / 39 | 30 / 30 ft |
+| Pine Lake | 1969, 1 sheet | 132 / 133 | 17 / 17 ft |
+| Wood Lake | 1969, 1 sheet | 62 / 63 | 33 / 33 ft |
 
 Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 
 \*Model includes connected backwaters mapped on the DNR sheets.
 
 ## How the depths were made
-Lakes added Dec 20 2026 (Bridge, Crystal, Deer, Halfmoon, Clara, Manson): the scanned DNR map was lined up to the DNR shoreline automatically (and, for the 1939 WPA maps of Lake Clara and Manson Lake, gently bent to it, since those hand-drawn maps are stretched in places). Each printed depth line was then given its printed value, and the bottom between lines was filled with a smooth surface. Spot soundings on the maps (like "X 14'") set the deepest points.
+Lakes added Dec 20 2026 (Bridge, Crystal, Deer, Halfmoon, Clara, Manson): the scanned DNR map was lined up to the DNR shoreline automatically (and, for the 1939 WPA maps of Lake Clara and Manson Lake, gently bent to it, since those hand-drawn maps are stretched in places). Each printed depth line was then given its printed value, and the bottom between lines was filled with a smooth surface. Spot soundings on the maps (like "X 14'") set the deepest points. For the bigger lakes with many tightly packed lines (Crescent, Squash, Seven Island, Bearskin, Little Bearskin, Pesobic), line values were assigned by counting lines in from the shore and checked against the printed labels, so small areas may be off by one line (5 ft).
 
 DNR scanned lake survey maps were lined up to the DNR 1:24,000 hydrography shoreline (true size and position), the depth lines were traced and read at their printed values, and the bottom between lines was interpolated. Expect ±2–3 ft between lines. About 290 acres of Nokomis weren't on the sheets that lined up and are hatched as rough estimates. Not for navigation.
 

@@ -1,0 +1,26 @@
+{
+ "id": "bearskin",
+ "name": "Bearskin Lake",
+ "county": "Oneida",
+ "wbic": 1523600,
+ "dnrAcres": 403.0,
+ "dnrMaxFt": 26.0,
+ "surveyYear": 1969,
+ "grid": {
+  "file": "bearskin.png",
+  "w": 701,
+  "h": 697,
+  "x0": -9984774.882,
+  "y0": 5738779.204,
+  "px": 3.974,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.73207585987658,
+  "lon": -89.68250430270254
+ },
+ "modelMaxFt": 25.0,
+ "modelAcres": 408.6740336392154,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

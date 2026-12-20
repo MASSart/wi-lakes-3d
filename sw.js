@@ -1,5 +1,5 @@
 // Offline cache for WI Lakes 3D. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v8';
+const VERSION = 'wi-lakes-v9';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
   'lakes.json', 'fish.json', 'landmarks.json',
@@ -7,7 +7,8 @@ const CORE = [
   'spirit.json', 'spirit.png', 'spirit_c.png',
   'nokomis.json', 'nokomis.png', 'nokomis_c.png', 'nokomis_u.png',
   'bridge.json', 'bridge.png', 'bridge_c.png', 'halfmoon.json', 'halfmoon.png', 'halfmoon_c.png', 'crystal.json', 'crystal.png', 'crystal_c.png', 'clara.json', 'clara.png', 'clara_c.png',
-  'deer.json', 'deer.png', 'deer_c.png', 'manson.json', 'manson.png', 'manson_c.png'
+  'deer.json', 'deer.png', 'deer_c.png', 'manson.json', 'manson.png', 'manson_c.png',
+  'crescent.json', 'crescent.png', 'crescent_c.png', 'squash.json', 'squash.png', 'squash_c.png', 'sevenisland.json', 'sevenisland.png', 'sevenisland_c.png', 'bearskin.json', 'bearskin.png', 'bearskin_c.png', 'littlebearskin.json', 'littlebearskin.png', 'littlebearskin_c.png', 'pesobic.json', 'pesobic.png', 'pesobic_c.png', 'mcnaughton.json', 'mcnaughton.png', 'mcnaughton_c.png', 'virgin.json', 'virgin.png', 'virgin_c.png', 'pine.json', 'pine.png', 'pine_c.png', 'wood.json', 'wood.png', 'wood_c.png'
 ];
 
 // Download every file fresh (bypassing the browser's HTTP cache), so a new version never

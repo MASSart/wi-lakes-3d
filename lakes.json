@@ -1,5 +1,11 @@
 [
  {
+  "id": "bearskin",
+  "name": "Bearskin Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
   "id": "bridge",
   "name": "Bridge Lake",
   "county": "Oneida/Lincoln",
@@ -9,6 +15,12 @@
   "id": "clara",
   "name": "Lake Clara",
   "county": "Lincoln",
+  "ready": true
+ },
+ {
+  "id": "crescent",
+  "name": "Crescent Lake",
+  "county": "Oneida",
   "ready": true
  },
  {
@@ -30,8 +42,20 @@
   "ready": true
  },
  {
+  "id": "littlebearskin",
+  "name": "Little Bearskin Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
   "id": "manson",
   "name": "Manson Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
+  "id": "mcnaughton",
+  "name": "McNaughton Lake",
   "county": "Oneida",
   "ready": true
  },
@@ -48,9 +72,45 @@
   "ready": true
  },
  {
+  "id": "pesobic",
+  "name": "Lake Pesobic",
+  "county": "Lincoln",
+  "ready": true
+ },
+ {
+  "id": "pine",
+  "name": "Pine Lake",
+  "county": "Lincoln",
+  "ready": true
+ },
+ {
+  "id": "sevenisland",
+  "name": "Seven Island Lake",
+  "county": "Lincoln",
+  "ready": true
+ },
+ {
   "id": "spirit",
   "name": "Spirit River Flowage",
   "county": "Lincoln",
+  "ready": true
+ },
+ {
+  "id": "squash",
+  "name": "Squash Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
+  "id": "virgin",
+  "name": "Virgin Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
+  "id": "wood",
+  "name": "Wood Lake",
+  "county": "Taylor",
   "ready": true
  },
  {

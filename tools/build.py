@@ -233,7 +233,7 @@ def finish_grid(cfg,D,lake,unk,hy,x0,y1,px,out_dir):
                 if ins[a]!=ins[a-1]:
                     j,i=topix(*pts[a]); cv2.circle(c,(j,i),int(140/mpp),1,-1)
     for X,Y in cfg.get('dams3857',[]):
-        j,i=topix(X,Y); cv2.circle(c,(j,i),int(300/mpp),1,-1)
+        j,i=topix(X,Y); cv2.circle(c,(j,i),int(min(300,0.08*max(H,W)*mpp)/mpp),1,-1)
     R=max(1,int(45/mpp)); op=cv2.morphologyEx(lake.astype(np.uint8),cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*R+1,2*R+1)))
     narrow=lake&(op==0)
     if cfg.get('flowage'):

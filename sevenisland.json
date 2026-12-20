@@ -1,0 +1,26 @@
+{
+ "id": "sevenisland",
+ "name": "Seven Island Lake",
+ "county": "Lincoln",
+ "wbic": 1490300,
+ "dnrAcres": 132.0,
+ "dnrMaxFt": 31.0,
+ "surveyYear": 1972,
+ "grid": {
+  "file": "sevenisland.png",
+  "w": 688,
+  "h": 445,
+  "x0": -9960473.089,
+  "y0": 5689303.1,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.424729937093204,
+  "lon": -89.46715076957965
+ },
+ "modelMaxFt": 30.0,
+ "modelAcres": 135.47716890226613,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

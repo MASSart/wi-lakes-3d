@@ -1,0 +1,31 @@
+{
+ "id": "mccormick",
+ "wbic": 1526600,
+ "name": "McCormick Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815719",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 113.0,
+ "maxD": 8.0,
+ "county": "Oneida",
+ "fish": {
+  "Panfish": "Common",
+  "Northern Pike": "Common",
+  "Largemouth Bass": "Present",
+  "Walleye": "Present"
+ },
+ "k": 0.3663003663003663,
+ "init": {
+  "0": [
+   190,
+   15,
+   650,
+   720,
+   0.3663003663003663,
+   [
+    0
+   ]
+  ]
+ }
+}

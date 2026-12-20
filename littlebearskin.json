@@ -1,0 +1,26 @@
+{
+ "id": "littlebearskin",
+ "name": "Little Bearskin Lake",
+ "county": "Oneida",
+ "wbic": 1523500,
+ "dnrAcres": 184.0,
+ "dnrMaxFt": 27.0,
+ "surveyYear": 1969,
+ "grid": {
+  "file": "littlebearskin.png",
+  "w": 700,
+  "h": 432,
+  "x0": -9986440.329,
+  "y0": 5735078.203,
+  "px": 3.678,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.71112654335939,
+  "lon": -89.69917440514253
+ },
+ "modelMaxFt": 27.0,
+ "modelAcres": 187.17096134819903,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

@@ -207,6 +207,88 @@
     "lon": -89.63104572,
     "note": "Concrete plank ramp, 1 lane, parking for 1-5 trailers. Run by Town of Woodboro. Located off Hwy 8."
    }
+  ],
+  "crescent": [
+   {
+    "type": "landing",
+    "name": "Crescent Lake Public Access Site",
+    "lat": 45.61679718,
+    "lon": -89.52406199,
+    "note": "Concrete panels ramp, 1 lane, parking for 6-10 trailers. Run by Program Supervisor. Located off of Hwy 8."
+   }
+  ],
+  "squash": [
+   {
+    "type": "landing",
+    "name": "Gudis Landing",
+    "lat": 45.59303959,
+    "lon": -89.54117074,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Crescent. Located at the end of Squash Lake Road, off Long Lake Road."
+   }
+  ],
+  "sevenisland": [
+   {
+    "type": "landing",
+    "name": "Seven Island Lake Access",
+    "lat": 45.42295249,
+    "lon": -89.47552985,
+    "note": "Gravel ramp, 1 lane, parking for 1-5 trailers. Run by Town of Harrison. Located off Paulsen Junction Road."
+   }
+  ],
+  "bearskin": [
+   {
+    "type": "landing",
+    "name": "Bearskin Lake Access",
+    "lat": 45.73515857,
+    "lon": -89.67145823,
+    "note": "Concrete plank ramp, 1 lane, parking for 6-10 trailers. Run by NHAL Recreation Team Leader. Located off Lakewood Road."
+   }
+  ],
+  "littlebearskin": [
+   {
+    "type": "landing",
+    "name": "Little Bearskin Lake Access",
+    "lat": 45.7131021,
+    "lon": -89.69766425,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Cassian. Located off Little Bearskin Road."
+   }
+  ],
+  "pesobic": [
+   {
+    "type": "landing",
+    "name": "Pesobic Lake Access",
+    "lat": 45.20898543,
+    "lon": -89.68404207,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Merrill. Located at the end of South Shore Drive."
+   }
+  ],
+  "mcnaughton": [
+   {
+    "type": "landing",
+    "name": "McNaughton Lake Access",
+    "lat": 45.74715145,
+    "lon": -89.58367464,
+    "note": "Concrete plank ramp, 1 lane, parking for 6-10 trailers. Run by NHAL Recreation Team Leader. Concrete planks to lake bottom launch."
+   }
+  ],
+  "virgin": [],
+  "pine": [
+   {
+    "type": "landing",
+    "name": "Pine Lake Access",
+    "lat": 45.50396894,
+    "lon": -89.43670208,
+    "note": "Concrete ramp, 1 lane, parking for 1-5 trailers. Run by Town of Harrison. Located off of Hwy 17."
+   }
+  ],
+  "wood": [
+   {
+    "type": "landing",
+    "name": "Wood Lake Access",
+    "lat": 45.33702794,
+    "lon": -90.0830598,
+    "note": "Concrete plank ramp, 1 lane, parking for 1-5 trailers. Run by Forestry & Recreation Dept.. Electric motors only."
+   }
   ]
  }
 }

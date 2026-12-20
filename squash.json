@@ -1,0 +1,26 @@
+{
+ "id": "squash",
+ "name": "Squash Lake",
+ "county": "Oneida",
+ "wbic": 1019500,
+ "dnrAcres": 398.0,
+ "dnrMaxFt": 74.0,
+ "surveyYear": 1975,
+ "grid": {
+  "file": "squash.png",
+  "w": 693,
+  "h": 701,
+  "x0": -9970100.1,
+  "y0": 5717717.022,
+  "px": 4.686,
+  "scale": 3.378
+ },
+ "center": {
+  "lat": 45.596715388028194,
+  "lon": -89.54887449555659
+ },
+ "modelMaxFt": 70.0,
+ "modelAcres": 403.6017817254949,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

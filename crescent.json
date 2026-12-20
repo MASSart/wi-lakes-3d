@@ -1,0 +1,26 @@
+{
+ "id": "crescent",
+ "name": "Crescent Lake",
+ "county": "Oneida",
+ "wbic": 1564200,
+ "dnrAcres": 616.0,
+ "dnrMaxFt": 32.0,
+ "surveyYear": 1975,
+ "grid": {
+  "file": "crescent.png",
+  "w": 497,
+  "h": 700,
+  "x0": -9966635.684,
+  "y0": 5719237.176,
+  "px": 6.254,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.60306764906568,
+  "lon": -89.5183288874596
+ },
+ "modelMaxFt": 32.0,
+ "modelAcres": 624.5432274807363,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}

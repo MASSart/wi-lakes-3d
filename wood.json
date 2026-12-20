@@ -1,0 +1,26 @@
+{
+ "id": "wood",
+ "name": "Wood Lake",
+ "county": "Taylor",
+ "wbic": 1467100,
+ "dnrAcres": 62.0,
+ "dnrMaxFt": 33.0,
+ "surveyYear": 1969,
+ "grid": {
+  "file": "wood.png",
+  "w": 409,
+  "h": 260,
+  "x0": -10028072.534,
+  "y0": 5674882.835,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.33576290001062,
+  "lon": -90.07881926106778
+ },
+ "modelMaxFt": 33.0,
+ "modelAcres": 62.50464403527241,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

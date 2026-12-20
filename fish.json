@@ -1,15 +1,25 @@
 {
   "source": "Wisconsin DNR Lake Pages (apps.dnr.wi.gov/lakes/lakepages), fish abundance checked Dec 2026. Clarity and weed depth for the lakes added Dec 20 2026 from the DNR satellite water clarity results (Landsat).",
   "lakes": {
-    "nokomis":   {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}},
-    "mohawksin": {"clarity": "low", "weedMaxFt": 7, "dnr": {"Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Panfish": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
-    "alice":     {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
-    "spirit":    {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}},
-    "bridge":    {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
-    "halfmoon":  {"clarity": "clear", "weedMaxFt": 14, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Present"}},
-    "crystal":   {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Panfish": "Present", "Northern Pike": "Present", "Walleye": "Present"}},
-    "clara":     {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Panfish": "Present", "Northern Pike": "Present"}},
-    "deer":      {"clarity": "clear", "weedMaxFt": 15, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
-    "manson":    {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Musky": "Common", "Panfish": "Common", "Walleye": "Common", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Northern Pike": "Present"}}
+    "nokomis":       {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}},
+    "mohawksin":     {"clarity": "low", "weedMaxFt": 7, "dnr": {"Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Panfish": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
+    "alice":         {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
+    "spirit":        {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}},
+    "bridge":        {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
+    "halfmoon":      {"clarity": "clear", "weedMaxFt": 14, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Present"}},
+    "crystal":       {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Panfish": "Present", "Northern Pike": "Present", "Walleye": "Present"}},
+    "clara":         {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Panfish": "Present", "Northern Pike": "Present"}},
+    "deer":          {"clarity": "clear", "weedMaxFt": 15, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
+    "manson":        {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Musky": "Common", "Panfish": "Common", "Walleye": "Common", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Northern Pike": "Present"}},
+    "crescent":      {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Musky": "Common", "Panfish": "Common", "Walleye": "Common", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Northern Pike": "Present"}},
+    "squash":        {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Smallmouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Largemouth Bass": "Present", "Trout": "Present"}},
+    "sevenisland":   {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Walleye": "Common", "Musky": "Present", "Panfish": "Present", "Northern Pike": "Present"}},
+    "bearskin":      {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Musky": "Common", "Walleye": "Common", "Panfish": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Northern Pike": "Present"}},
+    "littlebearskin":{"clarity": "clear", "weedMaxFt": 16, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Musky": "Present", "Walleye": "Present"}},
+    "pesobic":       {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Present", "Walleye": "Present"}},
+    "mcnaughton":    {"clarity": "stained", "weedMaxFt": 13, "dnr": {"Panfish": "Common", "Northern Pike": "Present"}},
+    "virgin":        {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Panfish": "Present", "Largemouth Bass": "Present"}},
+    "pine":          {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Northern Pike": "Abundant", "Panfish": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present"}},
+    "wood":          {"clarity": "low", "weedMaxFt": 5, "dnr": {"Panfish": "Abundant", "Largemouth Bass": "Abundant"}}
   }
 }

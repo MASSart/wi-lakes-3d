@@ -1,0 +1,26 @@
+{
+ "id": "mcnaughton",
+ "name": "McNaughton Lake",
+ "county": "Oneida",
+ "wbic": 1587600,
+ "dnrAcres": 121.0,
+ "dnrMaxFt": 9.0,
+ "surveyYear": 1970,
+ "grid": {
+  "file": "mcnaughton.png",
+  "w": 355,
+  "h": 700,
+  "x0": -9973166.947,
+  "y0": 5740898.229,
+  "px": 3.063,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.74698687224792,
+  "lon": -89.58572475566726
+ },
+ "modelMaxFt": 9.0,
+ "modelAcres": 122.75454847209912,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}

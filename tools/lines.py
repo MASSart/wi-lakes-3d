@@ -17,6 +17,14 @@ def page_lines(w,page,M,hy,cfg):
     sb=cfg.get('shoreband',5)
     shore=cv2.dilate((lake==0).astype(np.uint8),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*sb+1,)*2))>0
     lines=(dark&~shore).astype(np.uint8)
+    if cfg.get('split'):
+        # pull apart lines that touch: thin them and cut at every junction
+        from skimage.morphology import skeletonize
+        sk=skeletonize(lines>0).astype(np.uint8)
+        nb=cv2.filter2D(sk,-1,np.ones((3,3),np.float32),borderType=cv2.BORDER_CONSTANT)-sk
+        junc=((sk==1)&(nb>=3)).astype(np.uint8)
+        junc=cv2.dilate(junc,np.ones((5,5),np.uint8))
+        lines=(cv2.dilate(sk,np.ones((2,2),np.uint8))&(1-junc)).astype(np.uint8)
     n,comp,st,_=cv2.connectedComponentsWithStats(lines,connectivity=8)
     diag=np.hypot(st[:,2],st[:,3]); keep=diag>=cfg.get('minlen',45); keep[0]=False
     comp[~keep[comp]]=0

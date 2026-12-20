@@ -1,0 +1,26 @@
+{
+ "id": "pesobic",
+ "name": "Lake Pesobic",
+ "county": "Lincoln",
+ "wbic": 1481600,
+ "dnrAcres": 147.0,
+ "dnrMaxFt": 11.0,
+ "surveyYear": 1968,
+ "grid": {
+  "file": "pesobic.png",
+  "w": 455,
+  "h": 519,
+  "x0": -9983927.084,
+  "y0": 5655827.248,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.21277349476472,
+  "lon": -89.68028116866579
+ },
+ "modelMaxFt": 10.0,
+ "modelAcres": 146.57764580971718,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

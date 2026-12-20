@@ -1,0 +1,26 @@
+{
+ "id": "pine",
+ "name": "Pine Lake",
+ "county": "Lincoln",
+ "wbic": 1012100,
+ "dnrAcres": 132.0,
+ "dnrMaxFt": 17.0,
+ "surveyYear": 1969,
+ "grid": {
+  "file": "pine.png",
+  "w": 453,
+  "h": 656,
+  "x0": -9956893.388,
+  "y0": 5701626.065,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.500659560671494,
+  "lon": -89.4379361173854
+ },
+ "modelMaxFt": 17.0,
+ "modelAcres": 133.33792345100736,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

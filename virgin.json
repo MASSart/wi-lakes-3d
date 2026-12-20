@@ -1,0 +1,26 @@
+{
+ "id": "virgin",
+ "name": "Virgin Lake",
+ "county": "Oneida",
+ "wbic": 1176700,
+ "dnrAcres": 38.0,
+ "dnrMaxFt": 30.0,
+ "surveyYear": 1968,
+ "grid": {
+  "file": "virgin.png",
+  "w": 260,
+  "h": 252,
+  "x0": -9980272.638,
+  "y0": 5713470.526,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.578587084540224,
+  "lon": -89.65079106433883
+ },
+ "modelMaxFt": 30.0,
+ "modelAcres": 38.89646440769342,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}
