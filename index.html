@@ -80,6 +80,7 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
   <div class="hud">
     <div class="chip">Height ×<span id="exv">30</span> <input id="ex" type="range" min="5" max="80" value="30"></div>
     <div class="chip" id="me3d" style="display:none"></div>
+    <div class="chip chChip" style="display:none"><label><input type="checkbox" class="chTog" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div>
   </div>
 </section>
 
@@ -90,13 +91,13 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
     <div class="chip" id="tapInfo">Tap the map to read depth</div>
     <div class="chip"><label><input type="checkbox" id="showCaution" checked> Caution zones</label></div>
     <div class="chip"><label><input type="checkbox" id="showLM" checked> Landings &amp; dams</label></div>
-    <div class="chip" id="chChip" style="display:none"><label><input type="checkbox" id="showCh" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div>
+    <div class="chip chChip" style="display:none"><label><input type="checkbox" class="chTog" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div>
   </div>
 </section>
 
 <section id="vfish" class="view">
   <div class="mapwrap"><canvas id="fmap"></canvas>
-    <div class="hud" style="bottom:6px"><div class="chip" id="fTap">Tap the map to rate a spot</div></div></div>
+    <div class="hud" style="bottom:6px"><div class="chip" id="fTap">Tap the map to rate a spot</div><div class="chip chChip" style="display:none"><label><input type="checkbox" class="chTog" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div></div></div>
   <div id="fishPanel"></div>
 </section>
 <section id="vice" class="view"><div id="ice"></div></section>
@@ -281,10 +282,10 @@ function buildMap(){
           mp.ox=cx-(cx-mp.ox)*f+(mx-last.x);mp.oy=cy-(cy-mp.oy)*f+(my-last.y);mp.s*=f;moved+=99;}last={n:2,x:mx,y:my,d:dd};}
       drawMap();});
     cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,f=Math.exp(-e.deltaY*0.0015);mp.ox=cx-(cx-mp.ox)*f;mp.oy=cy-(cy-mp.oy)*f;mp.s*=f;drawMap();},{passive:false});
-    $('#showCaution').addEventListener('change',drawMap); $('#showCh').addEventListener('change',()=>{store.set('showCh',$('#showCh').checked);drawMap();drawFish();build3D(true);});
+    $('#showCaution').addEventListener('change',drawMap);
     new ResizeObserver(()=>{fitMap();drawMap();}).observe(cv);
   }
-  $('#chChip').style.display=lake.channel?'':'none'; $('#showCh').checked=store.get('showCh',true);
+  syncChToggles();
   fitMap(); $('#legend2d').innerHTML=legendHTML(grid.max); drawMap();
 }
 function fitMap(){const cv=mp.cv;if(!cv||!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;mp.s=Math.min(w/grid.W,h/grid.H)*0.95;mp.ox=(w-grid.W*mp.s)/2;mp.oy=(h-grid.H*mp.s)/2;}
@@ -347,7 +348,10 @@ function drawChannel(x,ox,oy,s){ if(!lake||!lake.channel||!showCh())return;
   path();x.strokeStyle='rgba(255,40,90,.28)';x.lineWidth=Math.max(6,lake.channel.widthPx*s);x.stroke();
   path();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=4;x.stroke();
   path();x.strokeStyle='#ff2d6f';x.lineWidth=2.5;x.setLineDash([8,6]);x.stroke();x.restore();}
-const showCh=()=>{const e=$('#showCh');return !e||e.checked;};
+const showCh=()=>store.get('showCh',true);
+function syncChToggles(){document.querySelectorAll('.chChip').forEach(c=>c.style.display=lake&&lake.channel?'':'none');
+  document.querySelectorAll('.chTog').forEach(t=>{t.checked=showCh(); if(!t.dataset.w){t.dataset.w=1;t.addEventListener('change',()=>{store.set('showCh',t.checked);syncChToggles();
+    drawMap();drawFish();build3D(true); if(window.redrawIce)window.redrawIce();});}});}
 
 // ---------- GPS ----------
 $('#gpsBtn').onclick=()=>{
@@ -468,7 +472,7 @@ async function renderIce(){
    <div class="muted">${FL.name}, <b>${FL.level}</b> for today (typical ${Math.round(FL.p25).toLocaleString()}–${Math.round(FL.p75).toLocaleString()} cfs, ${FL.years} records). ${FL.factor<1?`<b style="color:var(--warn)">Higher flow wears ice from below, so the channel and current areas are shaded thinner than usual.</b>`:'Flow is not adding extra thinning right now; the channel still grows ice at about half the normal rate.'} Live from USGS${FL.age>0?`, checked ${FL.age<60?FL.age+' min':Math.round(FL.age/60)+' h'} ago`:''}.</div></div>`:''}
   ${iceStart?ADJ:''}
   ${iceStart?`<div class="card"><h3>Ice map</h3><div class="muted" style="margin-bottom:6px">Estimated thickness across the lake. Drag to move through the days since freeze-up and into the 7-day forecast.</div>
-   <canvas id="iceMap" style="width:100%;border-radius:8px;background:#06121b;image-rendering:auto"></canvas>
+   <canvas id="iceMap" style="width:100%;border-radius:8px;background:#06121b;image-rendering:auto"></canvas>${lake.channel?`<label class="muted" style="display:block;margin-top:6px"><input type="checkbox" class="chTog" ${showCh()?'checked':''}> <span style="color:#ff2d6f">- - -</span> Show river channel</label>`:''}
    <input type="range" id="iceDay" style="width:100%;margin-top:8px">
    <div id="iceDayLbl" style="display:flex;justify-content:space-between;align-items:baseline"></div>
    <div style="display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px">${ICE_BANDS.map(b=>`<span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;background:rgb(${b.c})"></span> ${b.t}</span>`).join('')}</div>
@@ -546,7 +550,7 @@ function setupIceMap(D,iceStart,mean,th,C,Cr){
     const d=days[k], fut=d>today;
     $('#iceDayLbl').innerHTML=`<span><b>${new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</b>${d===today?' · today':fut?' · forecast':''}</span><span class="muted">${Math.round(100*ok/Math.max(1,n))}% of lake 4"+</span>`;
   }
-  sl.oninput=draw; draw();
+  sl.oninput=draw; draw(); window.redrawIce=draw; syncChToggles();
   // thickness at one map cell for today, used by the location panel
   const tk=Math.max(0,days.indexOf(today)>=0?days.indexOf(today):days.length-1), lakeId=lake.id;
   window.iceAtIdx=i=>{ if(!lake||lake.id!==lakeId)return null; const dpt=grid.d[i]; if(isNaN(dpt))return null;
