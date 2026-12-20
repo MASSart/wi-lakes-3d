@@ -1,0 +1,25 @@
+{
+ "id": "crystal",
+ "name": "Crystal Lake",
+ "county": "Lincoln",
+ "wbic": 979100,
+ "dnrAcres": 105.0,
+ "dnrMaxFt": 22.0,
+ "surveyYear": 1974,
+ "grid": {
+  "file": "crystal.png",
+  "w": 443,
+  "h": 364,
+  "x0": -9986802.67,
+  "y0": 5707760.026,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.54193624186724,
+  "lon": -89.70662242203228
+ },
+ "modelMaxFt": 22.0,
+ "modelAcres": 105.80087424083054,
+ "unsurveyedAcres": 0
+}

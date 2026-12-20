@@ -1,0 +1,25 @@
+{
+ "id": "halfmoon",
+ "name": "Halfmoon Lake",
+ "county": "Lincoln",
+ "wbic": 988000,
+ "dnrAcres": 102.0,
+ "dnrMaxFt": 14.0,
+ "surveyYear": 1972,
+ "grid": {
+  "file": "halfmoon.png",
+  "w": 572,
+  "h": 546,
+  "x0": -9989685.352,
+  "y0": 5705217.007,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.52431885419151,
+  "lon": -89.73101890586584
+ },
+ "modelMaxFt": 14.0,
+ "modelAcres": 103.59607479208681,
+ "unsurveyedAcres": 0
+}

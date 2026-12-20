@@ -1,0 +1,25 @@
+{
+ "id": "clara",
+ "name": "Lake Clara",
+ "county": "Lincoln",
+ "wbic": 994700,
+ "dnrAcres": 84.0,
+ "dnrMaxFt": 37.0,
+ "surveyYear": 1939,
+ "grid": {
+  "file": "clara.png",
+  "w": 392,
+  "h": 569,
+  "x0": -9971563.856,
+  "y0": 5703223.924,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.511426397803575,
+  "lon": -89.57098365447355
+ },
+ "modelMaxFt": 37.0,
+ "modelAcres": 84.4848993919752,
+ "unsurveyedAcres": 0
+}

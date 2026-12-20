@@ -16,12 +16,18 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 | Lake Nokomis | 1974, 5 sheets | 2,274 / 2,286 | 33 / 31 ft |
 | Lake Mohawksin | 1969, 3 sheets | 1,515 / 1,686* | 25 / 23 ft |
 | Spirit River Flowage | 1982, 6 sheets | 1,220 / 1,221 | 25 / 24 ft |
+| Bridge Lake | 1971, 1 sheet | 419 / 424 | 15 / 15 ft |
+| Crystal Lake | 1974, 1 sheet | 105 / 106 | 22 / 22 ft |
+| Halfmoon Lake | 1972, 1 sheet | 102 / 104 | 14 / 14 ft |
+| Lake Clara | 1939, 1 sheet | 84 / 84 | 37 / 37 ft |
 
 Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 
 \*Model includes connected backwaters mapped on the DNR sheets.
 
 ## How the depths were made
+Lakes added Dec 20 2026 (Bridge, Crystal, Halfmoon, Clara): the scanned DNR map was lined up to the DNR shoreline automatically (and, for the 1939 WPA map of Lake Clara, gently bent to it, since those hand-drawn maps are stretched in places). Each printed depth line was then given its printed value, and the bottom between lines was filled with a smooth surface. Spot soundings on the maps (like "X 14'") set the deepest points.
+
 DNR scanned lake survey maps were lined up to the DNR 1:24,000 hydrography shoreline (true size and position), the depth lines were traced and read at their printed values, and the bottom between lines was interpolated. Expect ±2–3 ft between lines. About 290 acres of Nokomis weren't on the sheets that lined up and are hatched as rough estimates. Not for navigation.
 
 ## Hosting

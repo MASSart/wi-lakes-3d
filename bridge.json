@@ -1,0 +1,25 @@
+{
+ "id": "bridge",
+ "name": "Bridge Lake",
+ "county": "Oneida/Lincoln",
+ "wbic": 1516800,
+ "dnrAcres": 419.0,
+ "dnrMaxFt": 15.0,
+ "surveyYear": 1971,
+ "grid": {
+  "file": "bridge.png",
+  "w": 570,
+  "h": 700,
+  "x0": -9984887.517,
+  "y0": 5710447.903,
+  "px": 4.89,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.5529933826212,
+  "lon": -89.68353419608111
+ },
+ "modelMaxFt": 15.0,
+ "modelAcres": 424.1456025234505,
+ "unsurveyedAcres": 0
+}
