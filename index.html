@@ -683,7 +683,7 @@ function renderFish(){
   $('#fishPanel').innerHTML=`
   <div class="card"><div class="row"><h3 style="margin:0">Best lakes for</h3><select id="bestSp" style="font:inherit;padding:5px 8px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)">${SPECIES.map(s=>`<option value="${s.id}" ${s.id===bsp?'selected':''}>${s.name}</option>`).join('')}</select></div>
    <div id="bestLake" class="muted">Ranking…</div>
-   <div class="muted" style="font-size:12px;margin-top:6px">Ranked by how common the DNR says the fish is, how much of each lake sits at the depths it holds in winter, and drop-offs vs flats${me?', and how far away it is':'. Tap 📍 Me to also rank by distance'}. A guide, not a promise.</div></div>
+   <div class="muted" style="font-size:12px;margin-top:6px">Ranked by how common the DNR says the fish is, how much of each lake sits at the depths it holds in winter, drop-offs vs flats, winterkill risk and whether the season is open${me?', and how far away it is':'. Tap 📍 Me to also rank by distance'}. A guide, not a promise.</div></div>
   <div class="chips">${list.map(s=>`<button data-sp="${s.id}" class="${s.id===fs.sp?'on':''}">${s.name}</button>`).join('')}</div>
   <div class="card"><div class="row"><h3 style="margin:0">${sp.name} · ${phase} ${fs.live?'(live)':''}</h3><span class="muted">${hm(t)}</span></div>
    <div class="row" style="margin-top:4px"><div class="big" style="font-size:26px">${lvl(ac.v)}</div><div class="muted" style="text-align:right">activity ${Math.round(ac.v*100)}/100</div></div>
@@ -697,10 +697,11 @@ function renderFish(){
    ${sp.bait.bite?`<div class="muted" style="margin-top:6px"><b style="color:var(--ink)">The bite:</b> ${sp.bait.bite}</div>`:''}
    ${sp.bait.noTarget?'':`<div class="muted" style="margin-top:6px">Buy minnows from a Wisconsin bait dealer. Throw unused bait in the trash, not the lake. You can reuse leftover minnows on the same lake, or on another lake only if no lake water or other fish went into their bucket. Minnows aren't allowed on a few lakes, so check that lake's rules.</div>`}
    <div class="muted" style="margin-top:6px;font-size:12px">Sources: ${sp.bait.src.map(([t,u])=>`<a href="${u}" style="color:var(--accent)">${t}</a>`).join(' · ')}</div></div>`:''}
+  <div id="regsCard"></div>
   <div class="card"><h3>How ${sp.name.toLowerCase()} behave in winter</h3><div class="muted">${sp.why}${(sp.id==='pike'||sp.id==='bluegill'||sp.id==='lmb'||sp.id==='musky')?` In ${lake.name} (${di.clarity||'stained'} water) weeds are assumed to grow to about ${di.weedMaxFt||9} ft.`:''}</div></div>
   <div class="card"><h3>Fish in ${lake.name} (DNR)</h3><table class="sp">${Object.entries(di.dnr||{}).map(([k,v])=>`<tr><td>${k}${k==='Panfish'?' <span class="muted">(bluegill, crappie, perch)</span>':''}</td><td style="text-align:right" class="muted">${v}</td></tr>`).join('')}</table></div>
   <div class="card"><h3>How the odds are worked out</h3><div class="muted">A habitat model, not a fish finder. Each square of the lake gets a score from its depth (traced DNR map), how steep the bottom is there (drop-offs vs flats), and each species' known winter habits, which shift between low light and full daylight. Activity uses the sun's height for this lake, cloud cover and the 6-hour air-pressure trend from Open-Meteo${fs.wxT?' (saved '+Math.max(0,Math.round((Date.now()-fs.wxT)/6e4))+' min ago)':''}, and how long the lake has been iced${id!=null?` (${id} days)`:''}. It can't see weeds, rock, wood, springs or fishing pressure, so use it to pick where to drill first, then let your flasher decide. Late in winter the deepest holes of shallow flowages can run low on oxygen, so those are scored down after about 60 days of ice.</div></div>`;
-  $('#bestSp').onchange=renderBest; renderBest();
+  $('#bestSp').onchange=renderBest; renderBest(); regsDB().then(()=>{const c=$('#regsCard');if(c)c.innerHTML=regsCardHTML();});
   $('#fishPanel').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{fs.sp=b.dataset.sp;fs.key='';fs.tap=null;$('#fTap').textContent='Tap the map to rate a spot';renderFish();});
   const r=$('#fMin');r.oninput=()=>{fs.live=false;fs.min=+r.value;const T=fishTime(),L2=lightAt(T);buildFishImg(sp,L2);drawFish();};
   r.onchange=()=>renderFish();
@@ -708,6 +709,34 @@ function renderFish(){
   clearInterval(fs.timer);if(fs.live)fs.timer=setInterval(()=>{if($('#vfish').classList.contains('active')&&fs.live)renderFish();},120000);
 }
 
+
+
+// ---------- DNR regulations and winterkill ----------
+let REGS=null;
+async function regsDB(){if(!REGS){try{REGS=await (await fetch('regs.json')).json();}catch(e){REGS={lakes:{}};}}return REGS;}
+const MON={January:0,February:1,March:2,April:3,May:4,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
+function seasonOpen(season,today){ // today 'YYYY-MM-DD'; returns true / false / null (unknown)
+  if(/open all year/i.test(season))return true; if(/^closed/i.test(season))return false;
+  const m=season.match(/([A-Z][a-z]+) (\d+), (\d{4}) to ([A-Z][a-z]+) (\d+), (\d{4})/); if(!m)return null;
+  const a=new Date(+m[3],MON[m[1]],+m[2]),b=new Date(+m[6],MON[m[4]],+m[5],23,59),t=new Date(today+'T12:00:00');
+  let open=t>=a&&t<=b; if(open&&/open water/i.test(season)&&iceDays()!=null&&iceDays()>=0) open=false; return open;}
+const REG_SP={walleye:'Walleye, Sauger, And Hybrids',pike:'Northern Pike',musky:'Muskellunge And Hybrids',perch:'Panfish',crappie:'Panfish',bluegill:'Panfish',lmb:['Largemouth Bass And Smallmouth Bass','Largemouth Bass'],smb:['Largemouth Bass And Smallmouth Bass','Smallmouth Bass']};
+function regFor(lakeId,spId,today){const L=REGS?.lakes?.[lakeId]; if(!L)return null; const keys=[].concat(REG_SP[spId]||[]);
+  const rows=L.rows.filter(r=>keys.includes(r[0])); if(!rows.length)return null;
+  const cur=rows.find(r=>seasonOpen(r[1],today)===true); if(cur)return{open:true,row:cur};
+  // bass are catch-and-release year round unless noted
+  if((spId==='lmb'||spId==='smb')&&L.general.some(g=>/catch and release fishing for largemouth and smallmouth bass is open year round/i.test(g)))return{open:'cr',row:rows[0]};
+  return{open:false,row:rows[rows.length-1]};}
+function regsCardHTML(){const L=REGS?.lakes?.[lake.id]; if(!L)return'';const today=localDate();
+  const order=['Walleye, Sauger, And Hybrids','Northern Pike','Panfish','Largemouth Bass And Smallmouth Bass','Largemouth Bass','Smallmouth Bass','Muskellunge And Hybrids'];
+  const rows=L.rows.filter(r=>order.includes(r[0])).sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0]));
+  const seen=new Set(), list=[];
+  const comboOpen=rows.some(r=>r[0]==='Largemouth Bass And Smallmouth Bass'&&seasonOpen(r[1],today));
+  for(const r of rows){const o=seasonOpen(r[1],today); if(comboOpen&&(r[0]==='Largemouth Bass'||r[0]==='Smallmouth Bass')&&!o)continue; if(o===false&&rows.some(x=>x[0]===r[0]&&x!==r&&seasonOpen(x[1],today)))continue; if(seen.has(r[0])&&o!==true)continue; seen.add(r[0]); list.push([r,o]);}
+  return `<div class="card"><h3>Regulations on ${lake.name} today</h3><table class="sp">${list.map(([r,o])=>`<tr><td><b>${r[0].replace(', Sauger, And Hybrids','').replace(' And Hybrids','').replace('Largemouth Bass And Smallmouth Bass','Bass (largemouth & smallmouth)')}</b> <span style="color:${o?'#5fd38a':'var(--warn)'}">${o?'open':/open water/i.test(r[1])?'closed on the ice':'closed now'}</span><br><span class="muted">${r[2]}${o===false?` (season ${r[1]})`:''}</span></td></tr>`).join('')}</table>
+   ${L.general.length?`<div class="muted" style="margin-top:6px">${L.general.join(' ')}</div>`:''}
+   ${L.winterkill||L.shallow?`<div style="margin-top:8px;color:var(--warn)">${L.winterkill?L.winterkill+' ':''}${L.shallow?'Shallow lake: oxygen can run low late in winter, so fish may be scarce or stressed by February.':''}</div>`:''}
+   <div class="muted" style="font-size:12px;margin-top:6px">From the Wisconsin DNR, checked ${REGS.checked}. Rules change; always check the <a href="${L.url}" style="color:var(--accent)">DNR page for this lake</a> and the current regulations pamphlet.</div></div>`;}
 
 // ---------- Which lake for this fish? ----------
 let LSTATS=null;
@@ -725,17 +754,22 @@ function rankLakes(sp,ST){
     const struct=wantBrk>=1?Math.min(1,.55+st.drop*1.3):wantBrk<=.6?Math.min(1,.75+(.3-Math.min(.3,st.drop))):0.9;
     const size=Math.min(1,.7+Math.log10(Math.max(20,st.acres))/10);
     let score=(ABW[ab]||.4)*(.35+.65*Math.min(1,hab/.3))*struct*size;
+    const R=REGS?.lakes?.[id]; const rg=regFor(id,sp.id,localDate());
+    if(R?.winterkill) score*=.55; else if(R?.shallow) score*=.75;
+    if(rg&&rg.open===false) score*=.3;
     let mi=null; if(me){mi=milesBetween(me.lat,me.lon,st.lat,st.lon); score*=1/(1+mi/40);}
     const why=[`DNR: ${ab.toLowerCase()}`, `${Math.round(hab*100)}% of the lake at ${sp.name.toLowerCase()} depths (${B.lo.toFixed(0)}–${B.hi>=mx?mx+'':B.hi.toFixed(0)} ft by day)`];
     if(wantBrk>=1) why.push(st.drop>.35?'lots of drop-offs':st.drop>.18?'some drop-offs':'few drop-offs');
     else if(wantBrk<=.6) why.push(st.drop<.15?'big flats':'mixed bottom');
     if(st.hydro==='SPRING') why.push('spring lake');
+    if(R?.winterkill) why.push('<span style="color:var(--warn)">winterkill history</span>'); else if(R?.shallow) why.push('<span style="color:var(--warn)">shallow, low oxygen risk</span>');
+    if(rg&&rg.open===false) why.push('<span style="color:var(--warn)">season closed now</span>'); else if(rg&&rg.open==='cr') why.push('catch-and-release only now');
     out.push({id,name:st.name,score,ab,why,mi,acres:st.acres});
   }
   return out.sort((a,b)=>b.score-a.score);
 }
 async function renderBest(){
-  const box=$('#bestLake'); if(!box)return; const ST=await lakeStats(); const sel=$('#bestSp'); const sp=SPECIES.find(s=>s.id===sel.value)||SPECIES[0];
+  const box=$('#bestLake'); if(!box)return; const ST=await lakeStats(); await regsDB(); const sel=$('#bestSp'); const sp=SPECIES.find(s=>s.id===sel.value)||SPECIES[0];
   store.set('bestSp',sp.id);
   const R=rankLakes(sp,ST).slice(0,5);
   box.innerHTML=R.length?R.map((r,i)=>`<div style="padding:8px 0;border-top:${i?'1px solid #1d3a50':'0'}"><div class="row"><b>${i+1}. ${r.name}</b>${r.id===lake.id?'<span class="muted">you\'re here</span>':`<button class="act" data-go="${r.id}" style="padding:4px 10px">Open</button>`}</div><div class="muted">${r.why.join(' · ')}${r.mi!=null?` · ${r.mi<10?r.mi.toFixed(1):Math.round(r.mi)} mi away`:''}</div></div>`).join(''):'<div class="muted">No lake in the app lists this fish.</div>';
