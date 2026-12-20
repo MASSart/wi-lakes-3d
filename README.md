@@ -6,6 +6,8 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 - **Depth Map**: color depth map with 5 ft lines; tap to read the depth, GPS dot shows where you are.
 - **Ice**: estimated ice thickness from recent weather (modified Stefan equation, USACE coefficients), caution zones for current, and a way to calibrate with your own drilled measurement. **An estimate only — always drill and check.**
 - **Fish**: the fish the DNR lists for each lake, and a live map of where each species is most likely to be right now (depth, drop-offs vs flats, sun height, cloud, pressure trend, days of ice). Drag the time slider to see them move through the day. A habitat model to pick where to drill first, not a fish finder.
+- **Landings & dams**: DNR public boat landings and the dam on each lake, on the Depth Map and Fish maps. Tap one for details; the About tab lists them with directions.
+- **Live bait**: for each fish, which live baits work, how to rig them and what the bite looks like.
 - Works offline after the first load.
 
 ## Lakes
@@ -14,6 +16,8 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 | Lake Nokomis | 1974, 5 sheets | 2,274 / 2,286 | 33 / 31 ft |
 | Lake Mohawksin | 1969, 3 sheets | 1,515 / 1,686* | 25 / 23 ft |
 | Spirit River Flowage | 1982, 6 sheets | 1,220 / 1,221 | 25 / 24 ft |
+
+Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 
 \*Model includes connected backwaters mapped on the DNR sheets.
 
@@ -24,4 +28,4 @@ DNR scanned lake survey maps were lined up to the DNR 1:24,000 hydrography shore
 Serve the folder with GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`). Location, offline mode and the live weather need a real https address like GitHub Pages.
 
 ## Data files
-`<lake>.png` – depth grid (grayscale value / 5 = feet, 255 = land); `data/<lake>.json` – georeferencing (EPSG:3857 origin + pixel size) and facts; `_c.png` caution zones; `fish.json` DNR fish lists and assumed weed depth per lake; `_u.png` areas not covered by the DNR sheets.
+`<lake>.png` – depth grid (grayscale value / 5 = feet, 255 = land); `data/<lake>.json` – georeferencing (EPSG:3857 origin + pixel size) and facts; `_c.png` caution zones; `fish.json` DNR fish lists and assumed weed depth per lake; `_u.png` areas not covered by the DNR sheets; `landmarks.json` boat landings and dams (lat/lon) per lake.

@@ -75,6 +75,7 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
   <div class="hud">
     <div class="chip" id="tapInfo">Tap the map to read depth</div>
     <div class="chip"><label><input type="checkbox" id="showCaution" checked> Caution zones</label></div>
+    <div class="chip"><label><input type="checkbox" id="showLM" checked> Landings &amp; dams</label></div>
   </div>
 </section>
 
@@ -107,7 +108,7 @@ function depthColor(d){if(d<=0)return STOPS[0][1];for(let i=0;i<STOPS.length-1;i
 function legendHTML(max){let h='';for(const[d,c]of STOPS){if(d>max+5)break;h+=`<div><i style="background:rgb(${c})"></i>${d} ft</div>`;}return h;}
 
 // ---------- state ----------
-let LAKES=[], lake=null, grid=null, caution=null, me=null, watchId=null;
+let LAKES=[], lake=null, grid=null, caution=null, me=null, watchId=null, LMDB=null, lms=[];
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 async function loadImageData(url){
@@ -124,6 +125,8 @@ async function loadLake(id){
   let c=null;try{const id2=await loadImageData(`${id}_c.png`);c=new Uint8Array(W*H);for(let i=0;i<W*H;i++)c[i]=id2.data[i*4]>127?1:0;}catch(e){}
   let u=null;if(meta.unsurveyedAcres){try{const id3=await loadImageData(`${id}_u.png`);u=new Uint8Array(W*H);for(let i=0;i<W*H;i++)u[i]=id3.data[i*4]>127?1:0;}catch(e){}}
   lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c;
+  if(!LMDB){try{LMDB=await (await fetch('landmarks.json')).json();}catch(e){LMDB={lakes:{}};}}
+  lms=(LMDB.lakes[id]||[]).map(m=>{const[X,Y]=toMerc(m.lat,m.lon);return{...m,gx:(X-meta.grid.x0)/meta.grid.px,gy:(meta.grid.y0-Y)/meta.grid.px};});
   store.set('lastLake',id);
   build3D(); buildMap(); renderIce(); renderInfo(); updateMe(); buildFish();
 }
@@ -274,6 +277,7 @@ function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,de
   // scale bar
   const mPerPx=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180)/mp.s; let ft=[100,250,500,1000,2000,5280,10560].find(f=>f*0.3048/mPerPx>70)||10560;
   const L=ft*0.3048/mPerPx; x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,L+16,26);x.fillStyle='#fff';x.fillRect(16,24,L,3);x.font='12px -apple-system,sans-serif';x.fillText(ft>=5280?(ft/5280)+' mi':ft+' ft',16,20);
+  drawLM(x,mp.ox,mp.oy,mp.s);
   if(mp.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(mp.ox+mp.tap[0]*mp.s,mp.oy+mp.tap[1]*mp.s,7,0,7);x.stroke();}
   if(me&&me.at&&!me.at.out){const px=mp.ox+me.at.gx*mp.s,py=mp.oy+me.at.gy*mp.s;
     const accPx=me.acc/(lake.grid.px*Math.cos(lake.center.lat*Math.PI/180))*mp.s;
@@ -281,10 +285,33 @@ function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,de
     x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
 }
 function tapMap(e){const r=mp.cv.getBoundingClientRect();const gx=(e.clientX-r.left-mp.ox)/mp.s,gy=(e.clientY-r.top-mp.oy)/mp.s;
+  const hit=lmHit(e,mp.cv,mp.ox,mp.oy,mp.s);if(hit){mp.tap=null;$('#tapInfo').innerHTML=lmHTML(hit);drawMap();return;}
   const ix=gx|0,iy=gy|0; if(ix<0||iy<0||ix>=grid.W||iy>=grid.H)return; const v=grid.d[iy*grid.W+ix]; mp.tap=[gx,gy];
   const c=caution&&caution[iy*grid.W+ix];
   const u=grid.u&&grid.u[iy*grid.W+ix];
-  $('#tapInfo').innerHTML=isNaN(v)?'Land / not mapped':`<big>${u?'~':''}${v.toFixed(0)} ft</big> deep${u?' · <span style="color:var(--muted)">not on DNR survey, rough guess</span>':''}${c?' · <span style="color:var(--warn)">caution: current</span>':''}`; drawMap();}
+  const nl=nearestLanding(gx,gy);
+  $('#tapInfo').innerHTML=(isNaN(v)?'Land / not mapped':`<big>${u?'~':''}${v.toFixed(0)} ft</big> deep${u?' · <span style="color:var(--muted)">not on DNR survey, rough guess</span>':''}${c?' · <span style="color:var(--warn)">caution: current</span>':''}`)+(nl?`<br><span style="color:var(--muted)">${fmtMi(nl.d)} from ${nl.m.name}</span>`:''); drawMap();}
+
+// ---------- Landmarks (boat landings, dams) ----------
+const showLM=()=>$('#showLM').checked;
+$('#showLM').checked=store.get('showLM',true);
+$('#showLM').addEventListener('change',()=>{store.set('showLM',showLM());drawMap();drawFish();});
+function drawLM(x,ox,oy,s){if(!showLM()||!lms.length)return;
+  x.font='600 11px -apple-system,sans-serif';x.textBaseline='middle';
+  for(const m of lms){const px=ox+m.gx*s,py=oy+m.gy*s;
+    if(m.type==='dam'){x.fillStyle='#ff8c1a';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.roundRect(px-9,py-9,18,18,4);x.fill();x.stroke();
+      x.fillStyle='#fff';x.fillRect(px-5,py-4,10,2.5);x.fillRect(px-5,py+1.5,10,2.5);}
+    else{x.fillStyle='#22b45a';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(px,py,9,0,7);x.fill();x.stroke();
+      x.fillStyle='#fff';x.beginPath();x.moveTo(px-5,py+4);x.lineTo(px+5,py+4);x.lineTo(px+5,py-4);x.closePath();x.fill();}
+    const t=m.name.replace(/ landing$/,''),tw=x.measureText(t).width,lx=px+13+tw>x.canvas.clientWidth-4?px-13-tw:px+13,ly=m.type==='dam'?py+4:py-2;
+    x.lineWidth=3;x.strokeStyle='rgba(8,18,26,.9)';x.strokeText(t,lx,ly);x.fillStyle='#fff';x.fillText(t,lx,ly);}
+  x.textBaseline='alphabetic';}
+function lmHit(e,cv,ox,oy,s){if(!showLM())return null;const r=cv.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top;let best=null,bd=22;
+  for(const m of lms){const dd=Math.hypot(ox+m.gx*s-cx,oy+m.gy*s-cy);if(dd<bd){bd=dd;best=m;}}return best;}
+function gridDistMi(ax,ay,bx,by){return Math.hypot(ax-bx,ay-by)*lake.grid.px*Math.cos(lake.center.lat*Math.PI/180)/1609.34;}
+function nearestLanding(gx,gy){let b=null;for(const m of lms){if(m.type!=='landing')continue;const d=gridDistMi(gx,gy,m.gx,m.gy);if(!b||d<b.d)b={m,d};}return b;}
+const fmtMi=d=>d<0.2?Math.round(d*5280/10)*10+' ft':d.toFixed(1)+' mi';
+function lmHTML(m){return `<b>${m.type==='dam'?'Dam':'Landing'}: ${m.name}</b><br><span style="color:var(--muted)">${m.note}</span>`;}
 
 // ---------- GPS ----------
 $('#gpsBtn').onclick=()=>{
@@ -379,35 +406,43 @@ const SPECIES=[
  {id:'walleye',name:'Walleye',dnr:'Walleye',
   act:{night:.45,tw:1,day:.15,cloudDay:.35},
   low:{lo:6,hi:14,brk:1.6,flat:.2}, day:{lo:14,hi:99,rel:.6,brk:1.2,flat:.5},
-  why:'Low-light feeder. Moves up onto the tops and edges of drop-offs at dawn and dusk (the 90 minutes around sunset are prime), then slides back down to deeper water and nearby mud flats when the sun is up. Overcast days help midday.'},
+  why:'Low-light feeder. Moves up onto the tops and edges of drop-offs at dawn and dusk (the 90 minutes around sunset are prime), then slides back down to deeper water and nearby mud flats when the sun is up. Overcast days help midday.',
+  bait:{"baits": [["Medium sucker or extra-large fathead", "a Wisconsin DNR fish biologist's first choice for tip-ups on stained lakes"], ["Golden shiner", "many anglers' favorite on tip-ups"], ["Small fathead or minnow head", "on a jigging spoon or jig; smaller bait gets more bites, bigger bait tends to catch bigger walleye"]], "rig": "On a tip-up, tie a 2–3 ft mono or fluorocarbon leader to a size 6 or 8 circle hook or double hook (easier to unhook than a treble). Hook the minnow lightly through the middle of the back so it hangs level, with two small split shots 7–8 in above the hook. On stained lakes like these, set tip-ups in 6–12 ft with the bait 4–8 in off the bottom.", "bite": "On stained water the best bite is usually the hour and a half before dark, and it often stops right after dark. When the flag goes up, give a walleye roughly 30 seconds to a minute (longer for a big minnow) to turn the bait before you set the hook. Setting too early is the most common miss.", "src": [["Wisconsin DNR biologists' ice tips", "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/Icefish_WEIceFishTips.pdf"], ["Wisconsin DNR ice techniques", "https://dnr.wisconsin.gov/topic/Fishing/icefishing/IcefishTechniques.html"], ["In-Fisherman: setlines for walleye and perch", "https://www.in-fisherman.com/editorial/ice-setlines-walleye-perch/489251"]]}},
  {id:'pike',name:'Northern Pike',dnr:'Northern Pike',
   act:{night:.05,tw:.65,day:.85,cloudDay:0},
   low:{lo:3,hi:'w+2',brk:.8,flat:.4}, day:{lo:3,hi:'w+3',brk:.8,flat:.4},
-  why:'Daytime hunter that bites all day, often best late morning to afternoon. Holds on shallow weed flats and the weed edge (here the weeds stop around the depth shown below), ambushing perch and shiners.'},
+  why:'Daytime hunter that bites all day, often best late morning to afternoon. Holds on shallow weed flats and the weed edge (here the weeds stop around the depth shown below), ambushing perch and shiners.',
+  bait:{"baits": [["Golden shiner or sucker, 5–7 in", "large live minnows on a tip-up are the DNR's top pike method"], ["Bigger sucker, 8 in or more", "for big pike; dead suckers and smelt also work on a quick-strike rig"]], "rig": "Use a tip-up with a wire or heavy fluorocarbon leader and a quick-strike rig (two #6 or #4 trebles). Set it in weedy bays 4–12 ft deep, with the bait 2–3 ft off the bottom or a little above the weed tops so pike can see it. Check and refresh the bait about every half hour.", "bite": "With a quick-strike rig, set the hook as soon as you can grab the line, so the pike is hooked in the mouth and can be released. With a single hook, let it run and stop, then set on the second run.", "src": [["Wisconsin DNR ice techniques", "https://dnr.wisconsin.gov/topic/Fishing/icefishing/IcefishTechniques.html"], ["Minnesota DNR: ice fishing for pike", "https://dnr.state.mn.us/gofishing/ice-fishing-northern-pike.html"], ["In-Fisherman: quick-strike rigs", "https://www.in-fisherman.com/editorial/quick-strike-rig-pike/155877"], ["NY DEC ice fishing guide", "https://extapps.dec.ny.gov/docs/fish_marine_pdf/ifishnyicefishing.pdf"]]}},
  {id:'perch',name:'Yellow Perch',dnr:'Panfish',
   act:{night:.02,tw:.6,day:.85,cloudDay:0},
   low:{lo:6,hi:16,brk:.5,flat:.8}, day:{lo:10,hi:22,brk:.6,flat:1},
-  why:'Feeds by day in schools, best mid-morning and afternoon, and rests on the bottom at night. Look on soft-bottom flats and where a flat tapers into the basin; they roam, so move until you find the school.'},
+  why:'Feeds by day in schools, best mid-morning and afternoon, and rests on the bottom at night. Look on soft-bottom flats and where a flat tapers into the basin; they roam, so move until you find the school.',
+  bait:{"baits": [["Small live minnows", "whole, on a plain hook or small jig"], ["Waxworms, spikes or Eurolarvae", "on a small weighted ice fly or jig"], ["Minnow head", "on a small jigging spoon"]], "rig": "Fish within a foot of the bottom, where perch feed. Jig a few times, then pause: fish usually bite during the pause. A second line with a still minnow (dead stick) nearby often picks up extra fish.", "bite": "Perch move in schools, so the bite comes in bursts. If nothing bites for 10–15 minutes, drill a new hole farther along the flat.", "src": [["Wisconsin DNR ice techniques", "https://dnr.wisconsin.gov/topic/Fishing/icefishing/IcefishTechniques.html"], ["Minnesota DNR: ice fishing for perch", "https://dnr.state.mn.us/gofishing/ice-fishing-perch.html"], ["NY DEC ice fishing guide", "https://extapps.dec.ny.gov/docs/fish_marine_pdf/ifishnyicefishing.pdf"]]}},
  {id:'crappie',name:'Black Crappie',dnr:'Panfish',
   act:{night:.75,tw:1,day:.3,cloudDay:.1},
   low:{lo:12,hi:99,rel:.55,brk:.5,flat:.9}, day:{lo:14,hi:99,rel:.7,brk:.3,flat:1.1},
-  why:'Basin fish in winter. By day they sit low over the deepest soft-bottom area; at dusk and after dark they rise and suspend higher in the water to chase plankton and insect larvae, so check the whole water column.'},
+  why:'Basin fish in winter. By day they sit low over the deepest soft-bottom area; at dusk and after dark they rise and suspend higher in the water to chase plankton and insect larvae, so check the whole water column.',
+  bait:{"baits": [["Crappie minnows", "small, sorted fatheads, whole or the head half threaded on a jig"], ["Waxworms or Eurolarvae", "on a small jig or teardrop"]], "rig": "Start near the bottom and work up until you find fish, because crappie suspend. Use big jig motions to call in fish from a distance, then small twitches once they're close. Don't overdo it: too much jigging can scare them off.", "bite": "A bobber that jiggles, sinks or tips over is a bite, and so is one that goes slack, which means a crappie took the bait on the way up. Lift steadily to set the hook rather than yanking, since crappie have soft mouths. Crappie caught from deeper than about 20 ft often die after release, so plan to keep those.", "src": [["Minnesota DNR: ice fishing for crappie", "https://dnr.state.mn.us/gofishing/ice-fishing-crappie.html"], ["NY DEC ice fishing guide", "https://extapps.dec.ny.gov/docs/fish_marine_pdf/ifishnyicefishing.pdf"]]}},
  {id:'bluegill',name:'Bluegill',dnr:'Panfish',
   act:{night:.05,tw:.45,day:.7,cloudDay:0},
   low:{lo:4,hi:'w+2',brk:.6,flat:.5}, day:{lo:'w-3',hi:'w+3',brk:.9,flat:.4},
-  why:'Sticks to the last green weeds and the deep weed edge, mostly a midday bite. As winter goes on and the weeds die back they slide a little deeper onto nearby flats.'},
+  why:'Sticks to the last green weeds and the deep weed edge, mostly a midday bite. As winter goes on and the weeds die back they slide a little deeper onto nearby flats.',
+  bait:{"baits": [["Waxworms", "on a teardrop or small jig, the classic winter bluegill bait"], ["Spikes or Eurolarvae", "2–3 on a small jig"], ["Mealworms", "another bait that works"]], "rig": "Use small jigs (1/16, 1/32 or 1/64 oz), since bluegill have small mouths. Tungsten sinks faster than lead. Fish just above the weed tops or along the edge of green weeds such as cabbage and coontail, not in dead brown weeds. Shallow bays 4–8 ft deep are a good place to start. Jig gently.", "bite": "Watch for the rod tip twitching or the line going slack or moving oddly. A spring bobber makes light bites easier to see.", "src": [["Wisconsin DNR ice techniques", "https://dnr.wisconsin.gov/topic/Fishing/icefishing/IcefishTechniques.html"], ["Minnesota DNR: ice fishing for sunfish", "https://dnr.state.mn.us/gofishing/ice-fishing-sunfish.html"]]}},
  {id:'lmb',name:'Largemouth Bass',dnr:'Largemouth Bass',
   act:{night:.05,tw:.3,day:.4,cloudDay:0},
   low:{lo:5,hi:'w+3',brk:.8,flat:.4}, day:{lo:'w-2',hi:'w+5',brk:1,flat:.3},
-  why:'Slow in cold water and bites lightly, mostly midday on sunny afternoons, around weed edges near deeper water.'},
+  why:'Slow in cold water and bites lightly, mostly midday on sunny afternoons, around weed edges near deeper water.',
+  bait:{"baits": [["Golden shiner or white sucker", "on a tip-up or dead stick, suspended off the bottom"], ["Waxworms or a small minnow", "on a panfish jig, which catches many winter bass"]], "rig": "Set tip-ups along weed edges, points and near wood, with the bait held a bit off the bottom.", "bite": "Bass often sit and look at a bait for a long time before they take it, so leave it still and be patient. Check the current Wisconsin regulations before keeping bass in winter.", "src": [["In-Fisherman: winter bass on panfish lakes", "https://www.in-fisherman.com/editorial/winter-bass-fishing-on-good-panfish-lakes/154510"], ["In-Fisherman: ice fishing largemouth", "https://www.in-fisherman.com/editorial/ice-fishing-largemouth-bass/153685"]]}},
  {id:'smb',name:'Smallmouth Bass',dnr:'Smallmouth Bass',
   act:{night:.05,tw:.3,day:.35,cloudDay:0},
   low:{lo:12,hi:99,rel:.55,brk:1.4,flat:.2}, day:{lo:14,hi:99,rel:.6,brk:1.4,flat:.2},
-  why:'Goes deep and slow in winter, tight to steep, hard-bottom drop-offs and the old river channel edges.'},
+  why:'Goes deep and slow in winter, tight to steep, hard-bottom drop-offs and the old river channel edges.',
+  bait:{"baits": [["Fathead or small sucker", "on a jig or a tip-up near deep rock and steep breaks"], ["Shiner", "smallmouth will often take a slightly bigger bait than largemouth"]], "rig": "Smallmouth go deep in winter and gather in tight schools on deep structure, so they're hard to find. Fish slowly near the bottom on steep, hard-bottom drop-offs. Most are caught by people fishing for walleye.", "bite": "Light and slow. Give it a moment before you set the hook. Check the current Wisconsin regulations before keeping bass in winter.", "src": [["In-Fisherman: winter bass on panfish lakes", "https://www.in-fisherman.com/editorial/winter-bass-fishing-on-good-panfish-lakes/154510"]]}},
  {id:'musky',name:'Musky',dnr:'Musky',
   act:{night:.02,tw:.4,day:.55,cloudDay:0},
   low:{lo:6,hi:'w+5',brk:1.1,flat:.3}, day:{lo:6,hi:'w+6',brk:1.1,flat:.3},
-  why:'Few around and rarely caught through the ice; when they are, it\'s usually midday on weed edges and the first drop-off. Check Wisconsin season dates before keeping one.'}
+  why:'Few around and rarely caught through the ice; when they are, it\'s usually midday on weed edges and the first drop-off. Wisconsin doesn\'t allow fishing for musky through the ice, so this map is for knowing where a pike tip-up might get hit.',
+  bait:{"baits": [], "noTarget": true, "rig": "Wisconsin does not allow fishing for musky through the ice at any time. If one takes a pike tip-up, keep it in the water if you can, unhook it quickly (a quick-strike rig helps) and release it.", "bite": "", "src": [["Wisconsin DNR: musky can't be targeted through the ice", "https://dnr.wisconsin.gov/newsroom/release/101696"]]}}
 ];
 const fs={sp:'walleye',live:true,min:null,timer:null,st:{},wx:null};
 function sunAlt(t,lat,lon){const d=t/864e5-10957.5,rad=Math.PI/180,g=(357.529+.98560028*d)*rad,q=280.459+.98564736*d,
@@ -489,6 +524,7 @@ function drawFish(){const cv=$('#fmap'),st=fs.st;if(!fs.off||!grid)return;const 
   if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr;}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
   x.fillStyle='#2c3430';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=st.s<2;x.drawImage(fs.off,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
   if(mp.cimg)x.drawImage(mp.cimg,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
+  drawLM(x,st.ox,st.oy,st.s);
   if(fs.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(st.ox+fs.tap[0]*st.s,st.oy+fs.tap[1]*st.s,7,0,7);x.stroke();}
   if(me&&me.at&&!me.at.out){const px=st.ox+me.at.gx*st.s,py=st.oy+me.at.gy*st.s;x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
   x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,128,40);const g=x.createLinearGradient(14,0,128,0);g.addColorStop(0,'rgb(40,90,200)');g.addColorStop(.5,'rgb(255,200,40)');g.addColorStop(1,'rgb(255,60,40)');
@@ -498,7 +534,9 @@ function spotRating(gx,gy){const ix=gx|0,iy=gy|0;if(ix<0||iy<0||ix>=grid.W||iy>=
   for(const sp of fishList()){const S=fishScore(sp,Lt);out.push({sp,p:pctRank(S[k]),a:activity(sp,Lt).v});}
   fishScore(cur,Lt); return{depth:v,list:out.sort((a,b)=>b.p*(.5+b.a)-a.p*(.5+a.a))};}
 const pLabel=p=>p>=.95?'top 5%':p>=.85?'top 15%':p>=.65?'good':p>=.4?'fair':'unlikely';
-function tapFish(e){const r=$('#fmap').getBoundingClientRect(),st=fs.st,gx=(e.clientX-r.left-st.ox)/st.s,gy=(e.clientY-r.top-st.oy)/st.s;const R=spotRating(gx,gy);if(!R)return;
+function tapFish(e){const r=$('#fmap').getBoundingClientRect(),st=fs.st,gx=(e.clientX-r.left-st.ox)/st.s,gy=(e.clientY-r.top-st.oy)/st.s;
+  const hit=lmHit(e,$('#fmap'),st.ox,st.oy,st.s);if(hit){fs.tap=null;$('#fTap').innerHTML=lmHTML(hit);drawFish();return;}
+  const R=spotRating(gx,gy);if(!R)return;
   fs.tap=[gx,gy];if(R.land){$('#fTap').textContent='Land / not mapped';drawFish();return;}
   const sp=R.list.find(o=>o.sp.id===fs.sp)||R.list[0];
   $('#fTap').innerHTML=`<big>${R.depth.toFixed(0)} ft</big> · ${sp.sp.name}: <b>${pLabel(sp.p)}</b> spot · best here now: ${R.list[0].sp.name}`;drawFish();}
@@ -538,6 +576,11 @@ function renderFish(){
   <div class="card"><h3>Time</h3>
    <div class="row"><input type="range" id="fMin" min="0" max="1435" step="5" value="${nowMin}" style="flex:1;width:auto"> <button class="act" id="fLive" style="padding:6px 10px;${fs.live?'':'background:#23445c;color:var(--ink)'}">Live</button></div>
    <div class="muted">Sunrise ${hm(stt.rise)} · sunset ${hm(stt.set)}. Best ${sp.name.toLowerCase()} windows today: <b>${win.map(w=>mm(w[0])+'–'+mm(Math.min(1435,w[1]))).join(', ')}</b>. Drag to see how they move through the day.</div></div>
+  ${sp.bait?`<div class="card"><h3>${sp.bait.noTarget?'Musky through the ice':'Live bait for '+sp.name.toLowerCase()}</h3>${sp.bait.baits.length?`<table class="sp">${sp.bait.baits.map(([b,h])=>`<tr><td><b>${b}</b><br><span class="muted">${h}</span></td></tr>`).join('')}</table>`:''}
+   <div class="muted" style="margin-top:8px">${sp.bait.noTarget?`<b style="color:var(--warn)">${sp.bait.rig}</b>`:`<b style="color:var(--ink)">How to fish it:</b> ${sp.bait.rig}`}</div>
+   ${sp.bait.bite?`<div class="muted" style="margin-top:6px"><b style="color:var(--ink)">The bite:</b> ${sp.bait.bite}</div>`:''}
+   ${sp.bait.noTarget?'':`<div class="muted" style="margin-top:6px">Buy minnows from a Wisconsin bait dealer. Throw unused bait in the trash, not the lake. You can reuse leftover minnows on the same lake, or on another lake only if no lake water or other fish went into their bucket. Minnows aren't allowed on a few lakes, so check that lake's rules.</div>`}
+   <div class="muted" style="margin-top:6px;font-size:12px">Sources: ${sp.bait.src.map(([t,u])=>`<a href="${u}" style="color:var(--accent)">${t}</a>`).join(' · ')}</div></div>`:''}
   <div class="card"><h3>How ${sp.name.toLowerCase()} behave in winter</h3><div class="muted">${sp.why}${(sp.id==='pike'||sp.id==='bluegill'||sp.id==='lmb'||sp.id==='musky')?` In ${lake.name} (${di.clarity||'stained'} water) weeds are assumed to grow to about ${di.weedMaxFt||9} ft.`:''}</div></div>
   <div class="card"><h3>Fish in ${lake.name} (DNR)</h3><table class="sp">${Object.entries(di.dnr||{}).map(([k,v])=>`<tr><td>${k}${k==='Panfish'?' <span class="muted">(bluegill, crappie, perch)</span>':''}</td><td style="text-align:right" class="muted">${v}</td></tr>`).join('')}</table></div>
   <div class="card"><h3>How the odds are worked out</h3><div class="muted">A habitat model, not a fish finder. Each square of the lake gets a score from its depth (traced DNR map), how steep the bottom is there (drop-offs vs flats), and each species' known winter habits, which shift between low light and full daylight. Activity uses the sun's height for this lake, cloud cover and the 6-hour air-pressure trend from Open-Meteo${fs.wxT?' (saved '+Math.max(0,Math.round((Date.now()-fs.wxT)/6e4))+' min ago)':''}, and how long the lake has been iced${id!=null?` (${id} days)`:''}. It can't see weeds, rock, wood, springs or fishing pressure, so use it to pick where to drill first, then let your flasher decide. Late in winter the deepest holes of shallow flowages can run low on oxygen, so those are scored down after about 60 days of ice.</div></div>`;
@@ -554,6 +597,7 @@ function renderInfo(){
   $('#info').innerHTML=`<div class="card"><h3>${l.name} · ${l.county} County</h3>
   DNR water body ID ${l.wbic}. DNR lists ${l.dnrAcres} acres, max depth ${l.dnrMaxFt} ft.</div>
   <div class="card"><h3>Where the depths come from</h3><div class="muted">Traced from the Wisconsin DNR's ${l.surveyYear} sonar lake survey map (scanned paper sheets), lined up to the DNR's current 1:24,000 shoreline so sizes and positions are true to scale. Depth lines were read at their printed values (5 ft steps); the bottom between lines is interpolated, so expect ±2–3 ft between lines and more where the old map had no lines. Model max depth ${l.modelMaxFt.toFixed(0)} ft (DNR: ${l.dnrMaxFt} ft) — the very deepest holes and the steepest drop-offs come out a little softened, and shallow flats near shore read a bit shallower than the DNR's survey stats.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the sheets I could line up, so depths there are a rough guess from nearby lines.`:''} The lake bottom can have shifted since ${l.surveyYear}. Not for navigation.</div></div>
+  ${lms.length?`<div class="card"><h3>Landings &amp; dams</h3><table class="sp">${lms.map(m=>`<tr><td>${m.type==='dam'?'🟧':'🟢'} <b>${m.name}</b><br><span class="muted">${m.note}</span></td><td style="text-align:right;vertical-align:top"><a href="https://maps.apple.com/?daddr=${m.lat},${m.lon}" style="color:var(--accent)">Directions</a></td></tr>`).join('')}</table><div class="muted" style="margin-top:6px">From the DNR's public boat access list. Landings can be unplowed in winter.</div></div>`:''}
   <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate and the Fish tab's live weather need signal once; they then keep the last copy (the Fish tab still works offline from the time of day).</div></div>
   <div class="card"><h3>Add to Home Screen</h3><div class="muted">In Safari tap Share → Add to Home Screen. It opens full-screen like an app.</div></div>`;
 }

@@ -1,0 +1,35 @@
+{
+  "source": "Boat landings: Wisconsin DNR Public Boat Access Sites (dnrmaps.wi.gov) and DNR Lake Pages. Dams: USGS place names (GNIS). Checked Dec 2026.",
+  "lakes": {
+    "nokomis": [
+      {"type": "landing", "name": "Hwy N landing", "lat": 45.55660068, "lon": -89.69906555, "note": "Lake Nokomis Access 1, concrete ramp on County Hwy N (WVIC)."},
+      {"type": "landing", "name": "Nokomis Drive landing", "lat": 45.54207772, "lon": -89.74817487, "note": "Two-lane ramp just north of the dam."},
+      {"type": "landing", "name": "Point O' Pines Rd landing", "lat": 45.57143779, "lon": -89.72681066, "note": "Unimproved launch, parking for 1 to 5 vehicles."},
+      {"type": "dam", "name": "Rice Dam (Bradley Dam)", "lat": 45.53830, "lon": -89.74514, "note": "Wisconsin Valley Improvement Co. dam that holds Lake Nokomis. Water level is lowered over winter. Current keeps ice thin or open near the dam, so stay well back."}
+    ],
+    "mohawksin": [
+      {"type": "landing", "name": "Bay Mill Rd landing", "lat": 45.48193245, "lon": -89.75643150, "note": "At the end of Bay Mill Road. Launch fee."},
+      {"type": "landing", "name": "Deer Park Rd landing", "lat": 45.47868108, "lon": -89.728083, "note": "Off Deer Park Road. Launch fee."},
+      {"type": "landing", "name": "SARA Park landing", "lat": 45.47459679, "lon": -89.74369326, "note": "In SARA Park, off Somo Avenue. Launch fee."},
+      {"type": "landing", "name": "Bradley Park landing", "lat": 45.46888475, "lon": -89.74154754, "note": "At the end of Bradley Park Road. Launch fee."},
+      {"type": "landing", "name": "Dean Rd landing", "lat": 45.44357378, "lon": -89.72819240, "note": "At the end of Dean Road, near the dam."},
+      {"type": "dam", "name": "Tomahawk Dam", "lat": 45.4416, "lon": -89.7301, "note": "Wisconsin Public Service hydro dam that holds Lake Mohawksin. Current keeps ice thin or open near the dam and through the river channel, so stay well back."}
+    ],
+    "spirit": [
+      {"type": "landing", "name": "Hwy E landing", "lat": 45.44558379, "lon": -89.74257792, "note": "Spirit Flowage Access 1, off County Hwy E by the dam (WVIC)."},
+      {"type": "landing", "name": "Spirit Haven Rd landing", "lat": 45.44853802, "lon": -89.79028721, "note": "Off Spirit Haven Road from Hwy 86."},
+      {"type": "landing", "name": "Anchor Bay Ln landing", "lat": 45.44459437, "lon": -89.81906073, "note": "Spirit River Flowage Access 1, town landing."},
+      {"type": "landing", "name": "Hwy 86 landing", "lat": 45.45349641, "lon": -89.83386636, "note": "Ramp off State Hwy 86."},
+      {"type": "dam", "name": "Spirit Dam", "lat": 45.43886, "lon": -89.74236, "note": "Wisconsin Valley Improvement Co. dam that holds the Spirit River Flowage. Current keeps ice thin or open near the dam, so stay well back."}
+    ],
+    "alice": [
+      {"type": "landing", "name": "Horseshoe Rd landing", "lat": 45.49012593, "lon": -89.62103541, "note": "Lake Alice Access 1. No turnaround: you back 375 ft down a curving road."},
+      {"type": "landing", "name": "Lake Alice Access 4", "lat": 45.48374032, "lon": -89.62625041, "note": "Paved ramp."},
+      {"type": "landing", "name": "Fishermans Rd landing", "lat": 45.4852773, "lon": -89.6241986, "note": "Listed by the DNR, no details."},
+      {"type": "landing", "name": "Sandy Ln landing", "lat": 45.48554109, "lon": -89.64157338, "note": "Lake Alice Access 5, paved ramp with a boarding dock."},
+      {"type": "landing", "name": "Shorewood Rd landing", "lat": 45.48405984, "lon": -89.65329518, "note": "Lake Alice Access 2, paved ramp."},
+      {"type": "landing", "name": "Birch Rd landing", "lat": 45.47585425, "lon": -89.66179391, "note": "Lake Alice Access 3, paved ramp."},
+      {"type": "dam", "name": "Kings Dam", "lat": 45.4827, "lon": -89.6807, "note": "Tomahawk Power & Pulp Co. hydro dam that holds Lake Alice. Current keeps ice thin or open near the dam, so stay well back."}
+    ]
+  }
+}

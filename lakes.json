@@ -16,5 +16,11 @@
   "name": "Spirit River Flowage",
   "county": "Lincoln",
   "ready": true
+ },
+ {
+  "id": "alice",
+  "name": "Lake Alice",
+  "county": "Lincoln",
+  "ready": false
  }
 ]
