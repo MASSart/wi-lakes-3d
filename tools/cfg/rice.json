@@ -1,0 +1,18 @@
+{
+ "id": "rice",
+ "wbic": 1516400,
+ "name": "Rice River Flowage",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815691",
+ "flowage": true,
+ "dnrAcres": 764.0,
+ "maxD": 26.0,
+ "county": "Oneida/Lincoln",
+ "fish": {
+  "Panfish": "Common",
+  "Largemouth Bass": "Common",
+  "Northern Pike": "Common",
+  "Walleye": "Common",
+  "Musky": "Present",
+  "Smallmouth Bass": "Present"
+ }
+}

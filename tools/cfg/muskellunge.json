@@ -1,0 +1,36 @@
+{
+ "id": "muskellunge",
+ "wbic": 1555500,
+ "name": "Muskellunge Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815789",
+ "flowage": false,
+ "dnrAcres": 160.0,
+ "maxD": 26.0,
+ "county": "Lincoln",
+ "fish": {
+  "Largemouth Bass": "Common",
+  "Northern Pike": "Common",
+  "Musky": "Present",
+  "Panfish": "Present",
+  "Walleye": "Present"
+ },
+ "init": {
+  "0": [
+   365,
+   165,
+   858,
+   662,
+   0.12827090815802974
+  ]
+ },
+ "nt": 1,
+ "year": 1938,
+ "values": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25
+ ]
+}

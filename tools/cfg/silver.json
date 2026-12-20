@@ -1,0 +1,30 @@
+{
+ "id": "silver",
+ "wbic": 1017400,
+ "name": "Silver Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815513",
+ "flowage": false,
+ "dnrAcres": 80.0,
+ "maxD": 39.0,
+ "county": "Lincoln",
+ "fish": {
+  "Walleye": "Common",
+  "Panfish": "Present",
+  "Largemouth Bass": "Present",
+  "Northern Pike": "Present"
+ },
+ "init": {
+  "0": [
+   118,
+   95,
+   830,
+   718,
+   0.1283,
+   [
+    0,
+    -15,
+    15
+   ]
+  ]
+ }
+}

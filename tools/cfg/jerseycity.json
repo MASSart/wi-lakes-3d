@@ -1,0 +1,18 @@
+{
+ "id": "jerseycity",
+ "wbic": 1516000,
+ "name": "Jersey City Flowage",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815689",
+ "flowage": true,
+ "dnrAcres": 423.0,
+ "maxD": 20.0,
+ "county": "Lincoln",
+ "fish": {
+  "Northern Pike": "Common",
+  "Walleye": "Common",
+  "Musky": "Present",
+  "Panfish": "Present",
+  "Largemouth Bass": "Present",
+  "Smallmouth Bass": "Present"
+ }
+}

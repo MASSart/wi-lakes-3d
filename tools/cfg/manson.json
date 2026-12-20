@@ -1,0 +1,45 @@
+{
+ "id": "manson",
+ "wbic": 1517200,
+ "name": "Manson Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815697",
+ "flowage": false,
+ "dnrAcres": 236.0,
+ "maxD": 54.0,
+ "county": "Oneida",
+ "fish": {
+  "Musky": "Common",
+  "Panfish": "Common",
+  "Walleye": "Common",
+  "Largemouth Bass": "Present",
+  "Smallmouth Bass": "Present",
+  "Northern Pike": "Present"
+ },
+ "init": {
+  "0": [
+   15,
+   200,
+   735,
+   760,
+   0.4083,
+   [
+    0
+   ]
+  ]
+ },
+ "nt": 2,
+ "year": 1939,
+ "values": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50
+ ]
+}

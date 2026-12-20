@@ -1,0 +1,1487 @@
+[
+ {
+  "wbic": 1528300,
+  "name": "Willow Flowage",
+  "acres": 4229,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815723"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 15.8
+ },
+ {
+  "wbic": 1516500,
+  "name": "Lake Nokomis",
+  "acres": 2315,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815693"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": null,
+  "mi": 4.5
+ },
+ {
+  "wbic": 1515400,
+  "name": "Lake Mohawksin",
+  "acres": 1508,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815687"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 0.3
+ },
+ {
+  "wbic": 1555900,
+  "name": "Lake Alice",
+  "acres": 1438,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 2.5
+ },
+ {
+  "wbic": 1580100,
+  "name": "Rhinelander Flowage",
+  "acres": 1372,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825809"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 18.5
+ },
+ {
+  "wbic": 1494600,
+  "name": "Alexander Lake",
+  "acres": 618,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.5
+ },
+ {
+  "wbic": 1564200,
+  "name": "Crescent Lake",
+  "acres": 616,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815799"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 13.2
+ },
+ {
+  "wbic": 1516000,
+  "name": "Jersey City Flowage",
+  "acres": 423,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815689"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 1.8
+ },
+ {
+  "wbic": 1516800,
+  "name": "Bridge Lake",
+  "acres": 419,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815695"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": null,
+  "mi": 5.3
+ },
+ {
+  "wbic": 1547700,
+  "name": "Somo Lake",
+  "acres": 404,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815783"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 6.5
+ },
+ {
+  "wbic": 1523600,
+  "name": "Bearskin Lake",
+  "acres": 403,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815713"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.5
+ },
+ {
+  "wbic": 1019500,
+  "name": "Squash Lake",
+  "acres": 398,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815523"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.8
+ },
+ {
+  "wbic": 1580200,
+  "name": "Boom Lake",
+  "acres": 365,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825813"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.3
+ },
+ {
+  "wbic": 1567325,
+  "name": "Hat Rapids Flowage",
+  "acres": 295,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": null,
+  "mi": 14.0
+ },
+ {
+  "wbic": 1522400,
+  "name": "Swamp Lake",
+  "acres": 293,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815705"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.3
+ },
+ {
+  "wbic": 1520900,
+  "name": "Killarney Lake",
+  "acres": 293,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 8.8
+ },
+ {
+  "wbic": 1481100,
+  "name": "Merrill Flowage",
+  "acres": 284,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.6
+ },
+ {
+  "wbic": 1490300,
+  "name": "Seven Island Lake",
+  "acres": 270,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815667"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.7
+ },
+ {
+  "wbic": 1517900,
+  "name": "Hancock Lake",
+  "acres": 259,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815699"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 10.5
+ },
+ {
+  "wbic": 1555400,
+  "name": "Clear Lake",
+  "acres": 259,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815787"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 3.9
+ },
+ {
+  "wbic": 1518200,
+  "name": "Oneida Lake",
+  "acres": 255,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815701"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.8
+ },
+ {
+  "wbic": 995000,
+  "name": "Lake Julia",
+  "acres": 241,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815415"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.3
+ },
+ {
+  "wbic": 1517200,
+  "name": "Manson Lake",
+  "acres": 236,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815697"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 7.4
+ },
+ {
+  "wbic": 983500,
+  "name": "Emma Lake",
+  "acres": 227,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815373"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 13.5
+ },
+ {
+  "wbic": 979100,
+  "name": "Crystal Lake",
+  "acres": 210,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815355"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 4.8
+ },
+ {
+  "wbic": 1503000,
+  "name": "Grandmother Flowage",
+  "acres": 208,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 5.6
+ },
+ {
+  "wbic": 968100,
+  "name": "Alva Lake",
+  "acres": 199,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815319"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.4
+ },
+ {
+  "wbic": 1523800,
+  "name": "Birch Lake",
+  "acres": 198,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815715"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.7
+ },
+ {
+  "wbic": 1560400,
+  "name": "Harrison Lake",
+  "acres": 194,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.1
+ },
+ {
+  "wbic": 1523000,
+  "name": "East Horsehead Lake",
+  "acres": 191,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815709"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.3
+ },
+ {
+  "wbic": 1523500,
+  "name": "Little Bearskin Lake",
+  "acres": 184,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815711"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.4
+ },
+ {
+  "wbic": 1580300,
+  "name": "Bass Lake T37n R09e S30",
+  "acres": 184,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=38160796"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.1
+ },
+ {
+  "wbic": 1502400,
+  "name": "Grandfather Flowage",
+  "acres": 184,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 9.3
+ },
+ {
+  "wbic": 1004600,
+  "name": "Mildred Lake",
+  "acres": 168,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815455"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.8
+ },
+ {
+  "wbic": 1525500,
+  "name": "Rocky Run Flowage",
+  "acres": 165,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 15.8
+ },
+ {
+  "wbic": 1555500,
+  "name": "Muskellunge Lake",
+  "acres": 160,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815789"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 4.2
+ },
+ {
+  "wbic": 1482400,
+  "name": "Tug Lake",
+  "acres": 151,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815661"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.4
+ },
+ {
+  "wbic": 1519600,
+  "name": "Deer Lake",
+  "acres": 150,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815703"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 5.1
+ },
+ {
+  "wbic": 975000,
+  "name": "Burrows Lake",
+  "acres": 149,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815345"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.6
+ },
+ {
+  "wbic": 1481600,
+  "name": "Lake Pesobic",
+  "acres": 147,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815657"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.8
+ },
+ {
+  "wbic": 1522900,
+  "name": "West Horsehead Lake",
+  "acres": 145,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815707"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.0
+ },
+ {
+  "wbic": 1559200,
+  "name": "Pickerel Lake",
+  "acres": 144,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 8.9
+ },
+ {
+  "wbic": 1018900,
+  "name": "Soo Lake",
+  "acres": 133,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 15.2
+ },
+ {
+  "wbic": 1012100,
+  "name": "Pine Lake",
+  "acres": 132,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815487"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 14.1
+ },
+ {
+  "wbic": 1533200,
+  "name": "Skunk Lake",
+  "acres": 128,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.4
+ },
+ {
+  "wbic": 1587600,
+  "name": "McNaughton Lake",
+  "acres": 121,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815849"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.8
+ },
+ {
+  "wbic": 1001000,
+  "name": "Long Lake",
+  "acres": 119,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815443"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.3
+ },
+ {
+  "wbic": 1013000,
+  "name": "Prairie Lake",
+  "acres": 118,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 8.9
+ },
+ {
+  "wbic": 986600,
+  "name": "Garth Lake",
+  "acres": 116,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815385"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.6
+ },
+ {
+  "wbic": 1001300,
+  "name": "Long Lake",
+  "acres": 113,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815445"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.7
+ },
+ {
+  "wbic": 1526600,
+  "name": "McCormick Lake",
+  "acres": 113,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815719"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 18.0
+ },
+ {
+  "wbic": 985300,
+  "name": "Flannery Lake",
+  "acres": 107,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815377"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.9
+ },
+ {
+  "wbic": 969600,
+  "name": "Bass Lake",
+  "acres": 106,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815327"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.8
+ },
+ {
+  "wbic": 988000,
+  "name": "Halfmoon Lake",
+  "acres": 102,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815389"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 3.3
+ },
+ {
+  "wbic": 1009100,
+  "name": "Oscar-Jenny Lake",
+  "acres": 101,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815475"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 10.5
+ },
+ {
+  "wbic": 1558400,
+  "name": "Pickerel Lake",
+  "acres": 98,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815793"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.2
+ },
+ {
+  "wbic": 1565600,
+  "name": "De Marce Lake",
+  "acres": 97,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.0
+ },
+ {
+  "wbic": 979300,
+  "name": "Currie Lake",
+  "acres": 95,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815357"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 15.3
+ },
+ {
+  "wbic": 1563200,
+  "name": "Wolf Lake",
+  "acres": 87,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815797"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 10.4
+ },
+ {
+  "wbic": 1178000,
+  "name": "Washburn Lake",
+  "acres": 85,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815555"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.8
+ },
+ {
+  "wbic": 994700,
+  "name": "Lake Clara",
+  "acres": 84,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815409"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 8.1
+ },
+ {
+  "wbic": 1505900,
+  "name": "Twin Lakes",
+  "acres": 83,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815669"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 4.1
+ },
+ {
+  "wbic": 1564400,
+  "name": "Wisconsin Lake",
+  "acres": 82,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815801"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.6
+ },
+ {
+  "wbic": 1526200,
+  "name": "Hughitt Lake",
+  "acres": 81,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 18.1
+ },
+ {
+  "wbic": 1491400,
+  "name": "Fish Lake",
+  "acres": 81,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 13.8
+ },
+ {
+  "wbic": 1017400,
+  "name": "Silver Lake",
+  "acres": 80,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815513"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 6.5
+ },
+ {
+  "wbic": 1506200,
+  "name": "Road Lake",
+  "acres": 79,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815673"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 2.6
+ },
+ {
+  "wbic": 1176700,
+  "name": "Virgin Lake",
+  "acres": 77,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815547"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 8.3
+ },
+ {
+  "wbic": 1015100,
+  "name": "South Blue Lake",
+  "acres": 76,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.7
+ },
+ {
+  "wbic": 1557000,
+  "name": "Otter Lake",
+  "acres": 68,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 9.0
+ },
+ {
+  "wbic": 1504600,
+  "name": "Skanawan Lake",
+  "acres": 67,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 4.7
+ },
+ {
+  "wbic": 1003300,
+  "name": "Maud Lake",
+  "acres": 67,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.8
+ },
+ {
+  "wbic": 987800,
+  "name": "Green Bass Lake",
+  "acres": 66,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 14.1
+ },
+ {
+  "wbic": 1001100,
+  "name": "Long Lake",
+  "acres": 65,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.1
+ },
+ {
+  "wbic": 1517300,
+  "name": "Stag Lake",
+  "acres": 64,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 8.6
+ },
+ {
+  "wbic": 1518700,
+  "name": "Goodyear Lake",
+  "acres": 63,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 15.0
+ },
+ {
+  "wbic": 1467100,
+  "name": "Wood Lake",
+  "acres": 62,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815649"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.1
+ },
+ {
+  "wbic": 1023100,
+  "name": "Townline Lake",
+  "acres": 61,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815539"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.6
+ },
+ {
+  "wbic": 1564600,
+  "name": "Hilts Lake",
+  "acres": 61,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815803"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 13.0
+ },
+ {
+  "wbic": 969700,
+  "name": "Bass Lake",
+  "acres": 60,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815329"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.5
+ },
+ {
+  "wbic": 974000,
+  "name": "Buck Lake",
+  "acres": 59,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.1
+ },
+ {
+  "wbic": 1017800,
+  "name": "Silverbass Lake",
+  "acres": 59,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 18.8
+ },
+ {
+  "wbic": 990100,
+  "name": "Hilderbrand Lake",
+  "acres": 59,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": null,
+  "mi": 15.2
+ },
+ {
+  "wbic": 1568900,
+  "name": "Hixon Lake",
+  "acres": 58,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815807"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.2
+ },
+ {
+  "wbic": 1177400,
+  "name": "Twin Lakes",
+  "acres": 56,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.7
+ },
+ {
+  "wbic": 1488400,
+  "name": "Echo Lake",
+  "acres": 55,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 14.8
+ },
+ {
+  "wbic": 1177200,
+  "name": "West Mitchell Lake",
+  "acres": 55,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815549"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.2
+ },
+ {
+  "wbic": 1506000,
+  "name": "Twin Lakes",
+  "acres": 55,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815671"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 3.6
+ },
+ {
+  "wbic": 1178600,
+  "name": "Wildwood Lake",
+  "acres": 54,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.4
+ },
+ {
+  "wbic": 994400,
+  "name": "Lake Buteau",
+  "acres": 51,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815407"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.4
+ },
+ {
+  "wbic": 995500,
+  "name": "Lake Mary",
+  "acres": 51,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.1
+ },
+ {
+  "wbic": 1019400,
+  "name": "Spur Lake",
+  "acres": 49,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 14.5
+ },
+ {
+  "wbic": 1583500,
+  "name": "Langley Lake",
+  "acres": 49,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.9
+ },
+ {
+  "wbic": 1002800,
+  "name": "Lumen Lake",
+  "acres": 48,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.0
+ },
+ {
+  "wbic": 1524300,
+  "name": "Muskie Lake",
+  "acres": 46,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815717"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 18.5
+ },
+ {
+  "wbic": 1500900,
+  "name": "Krueger Lake",
+  "acres": 45,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 12.4
+ },
+ {
+  "wbic": 977700,
+  "name": "Cook Lake",
+  "acres": 45,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 14.0
+ },
+ {
+  "wbic": 1567200,
+  "name": "Shingle Mill Lake",
+  "acres": 44,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.8
+ },
+ {
+  "wbic": 1517500,
+  "name": "Gary Lake",
+  "acres": 44,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 8.6
+ },
+ {
+  "wbic": 1525200,
+  "name": "Rocky Run",
+  "acres": 44,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": null,
+  "mi": 17.2
+ },
+ {
+  "wbic": 982400,
+  "name": "Twin Lakes",
+  "acres": 44,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.8
+ },
+ {
+  "wbic": 1010800,
+  "name": "Perch Lake",
+  "acres": 43,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825777"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 13.2
+ },
+ {
+  "wbic": 974900,
+  "name": "Burnham Lake",
+  "acres": 43,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.1
+ },
+ {
+  "wbic": 997900,
+  "name": "Lily Lake",
+  "acres": 43,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": null,
+  "mi": 14.1
+ },
+ {
+  "wbic": 1008200,
+  "name": "Nose Lake",
+  "acres": 43,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815473"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 11.6
+ },
+ {
+  "wbic": 997800,
+  "name": "Lily Lake",
+  "acres": 42,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815427"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 5.6
+ },
+ {
+  "wbic": 993200,
+  "name": "Josie Lake",
+  "acres": 42,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 14.2
+ },
+ {
+  "wbic": 984300,
+  "name": "Fawn Lake",
+  "acres": 42,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 19.3
+ },
+ {
+  "wbic": 1008800,
+  "name": "Ole Lake",
+  "acres": 41,
+  "contour": [],
+  "maps": [],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 17.6
+ },
+ {
+  "wbic": 977200,
+  "name": "Clear Lake",
+  "acres": 41,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825763"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": "It",
+  "mi": 16.7
+ },
+ {
+  "wbic": 1516400,
+  "name": "Rice River Flowage*(Nokomis)",
+  "acres": 764,
+  "contour": [
+   "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815691"
+  ],
+  "maps": [
+   "Contour (Bathymetric) Map"
+  ],
+  "size": null,
+  "maxd": null,
+  "county": null,
+  "mi": 5.3
+ }
+]

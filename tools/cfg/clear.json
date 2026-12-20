@@ -1,0 +1,30 @@
+{
+ "id": "clear",
+ "wbic": 1555400,
+ "name": "Clear Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815787",
+ "flowage": false,
+ "dnrAcres": 259.0,
+ "maxD": 45.0,
+ "county": "Lincoln",
+ "fish": {
+  "Panfish": "Common",
+  "Largemouth Bass": "Common",
+  "Northern Pike": "Present",
+  "Walleye": "Present"
+ },
+ "init": {
+  "0": [
+   175,
+   30,
+   870,
+   800,
+   0.1283,
+   [
+    0,
+    -10,
+    10
+   ]
+  ]
+ }
+}

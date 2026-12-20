@@ -1,0 +1,29 @@
+{
+ "id": "twin",
+ "wbic": 1505900,
+ "name": "Twin Lakes",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815669",
+ "flowage": false,
+ "dnrAcres": 41.0,
+ "maxD": 24.0,
+ "county": "Lincoln",
+ "fish": {
+  "Panfish": "Present",
+  "Largemouth Bass": "Present",
+  "Northern Pike": "Present"
+ },
+ "init": {
+  "0": [
+   300,
+   210,
+   925,
+   725,
+   0.1283,
+   [
+    90,
+    -90,
+    0
+   ]
+  ]
+ }
+}

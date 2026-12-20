@@ -1,0 +1,18 @@
+{
+ "id": "somo",
+ "wbic": 1547700,
+ "name": "Somo Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815783",
+ "flowage": false,
+ "dnrAcres": 404.0,
+ "maxD": 25.0,
+ "county": "Lincoln",
+ "fish": {
+  "Panfish": "Common",
+  "Northern Pike": "Common",
+  "Musky": "Present",
+  "Largemouth Bass": "Present",
+  "Smallmouth Bass": "Present",
+  "Walleye": "Present"
+ }
+}

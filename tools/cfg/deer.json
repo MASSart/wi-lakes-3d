@@ -1,0 +1,52 @@
+{
+ "id": "deer",
+ "wbic": 1519600,
+ "name": "Deer Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815703",
+ "flowage": false,
+ "dnrAcres": 150.0,
+ "maxD": 62.0,
+ "county": "Lincoln",
+ "fish": {
+  "Panfish": "Common",
+  "Northern Pike": "Common",
+  "Walleye": "Common",
+  "Musky": "Present",
+  "Largemouth Bass": "Present",
+  "Smallmouth Bass": "Present"
+ },
+ "init": {
+  "0": [
+   225,
+   60,
+   785,
+   612,
+   0.2972,
+   [
+    -50,
+    50,
+    -130,
+    130,
+    -60,
+    60
+   ]
+  ]
+ },
+ "nt": 2,
+ "year": 1977,
+ "values": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30,
+  35,
+  40,
+  45,
+  50,
+  55,
+  60
+ ]
+}
