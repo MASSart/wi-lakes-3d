@@ -753,9 +753,6 @@ function renderFish(){
   const id=iceDays();
   const bsp=store.get('bestSp',fs.sp);
   $('#fishPanel').innerHTML=`
-  <div class="card"><div class="row"><h3 style="margin:0">Best lakes for</h3><select id="bestSp" style="font:inherit;padding:5px 8px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)">${SPECIES.map(s=>`<option value="${s.id}" ${s.id===bsp?'selected':''}>${s.name}</option>`).join('')}</select></div>
-   <div id="bestLake" class="muted">Ranking…</div>
-   <div class="muted" style="font-size:12px;margin-top:6px">Ranked by how common the DNR says the fish is, how much of each lake sits at the depths it holds in winter, drop-offs vs flats, winterkill risk, recent DNR stocking and whether the season is open${me?', and how far away it is':'. Tap 📍 Me to also rank by distance'}. A guide, not a promise.</div></div>
   <div class="chips">${list.map(s=>`<button data-sp="${s.id}" class="${s.id===fs.sp?'on':''}">${s.name}</button>`).join('')}</div>
   <div class="card"><div class="row"><h3 style="margin:0">${sp.name} · ${phase} ${fs.live?'(live)':''}</h3><span class="muted">${hm(t)}</span></div>
    <div class="row" style="margin-top:4px"><div class="big" style="font-size:26px">${lvl(ac.v)}</div><div class="muted" style="text-align:right">activity ${Math.round(ac.v*100)}/100</div></div>
@@ -769,6 +766,9 @@ function renderFish(){
    ${sp.bait.bite?`<div class="muted" style="margin-top:6px"><b style="color:var(--ink)">The bite:</b> ${sp.bait.bite}</div>`:''}
    ${sp.bait.noTarget?'':`<div class="muted" style="margin-top:6px">Buy minnows from a Wisconsin bait dealer. Throw unused bait in the trash, not the lake. You can reuse leftover minnows on the same lake, or on another lake only if no lake water or other fish went into their bucket. Minnows aren't allowed on a few lakes, so check that lake's rules.</div>`}
    <div class="muted" style="margin-top:6px;font-size:12px">Sources: ${sp.bait.src.map(([t,u])=>`<a href="${u}" style="color:var(--accent)">${t}</a>`).join(' · ')}</div></div>`:''}
+  <div class="card"><div class="row"><h3 style="margin:0">Best lakes for</h3><select id="bestSp" style="font:inherit;padding:5px 8px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)">${SPECIES.map(s=>`<option value="${s.id}" ${s.id===bsp?'selected':''}>${s.name}</option>`).join('')}</select></div>
+   <div id="bestLake" class="muted">Ranking…</div>
+   <div class="muted" style="font-size:12px;margin-top:6px">Ranked by how common the DNR says the fish is, how much of each lake sits at the depths it holds in winter, drop-offs vs flats, winterkill risk, recent DNR stocking and whether the season is open${me?', and how far away it is':'. Tap 📍 Me to also rank by distance'}. A guide, not a promise.</div></div>
   <div id="regsCard"></div>
   <div id="stockCard"></div>
   <div class="card"><h3>How ${sp.name.toLowerCase()} behave in winter</h3><div class="muted">${sp.why}${(sp.id==='pike'||sp.id==='bluegill'||sp.id==='lmb'||sp.id==='musky')?` In ${lake.name} (${di.clarity||'stained'} water) weeds are assumed to grow to about ${di.weedMaxFt||9} ft.`:''}</div></div>
