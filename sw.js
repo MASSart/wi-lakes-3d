@@ -1,5 +1,5 @@
-// Offline cache for WI Lakes 3D. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v10';
+// Offline cache for WISice. Bump VERSION when files change.
+const VERSION = 'wi-lakes-v11';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
   'lakes.json', 'fish.json', 'landmarks.json',

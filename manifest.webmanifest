@@ -1,6 +1,6 @@
 {
-  "name": "WI Lakes 3D",
-  "short_name": "Lakes 3D",
+  "name": "WISice",
+  "short_name": "WISice",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -1,4 +1,6 @@
-# WI Lakes 3D
+# WISice
+
+Wisconsin ice fishing: 3D lake bottoms from DNR maps. (Formerly WI Lakes 3D.)
 
 An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wisconsin lakes:
 
