@@ -142,7 +142,7 @@ async function loadLake(id){
   for(let i=0;i<W*H;i++){const v=id1.data[i*4];d[i]=v===255?NaN:v/meta.grid.scale;}
   let c=null;try{const id2=await loadImageData(`${id}_c.png`);c=new Uint8Array(W*H);for(let i=0;i<W*H;i++)c[i]=id2.data[i*4]>127?1:0;}catch(e){}
   let u=null;if(meta.unsurveyedAcres){try{const id3=await loadImageData(`${id}_u.png`);u=new Uint8Array(W*H);for(let i=0;i<W*H;i++)u[i]=id3.data[i*4]>127?1:0;}catch(e){}}
-  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[]; CHMASK=null; CH_ON=true;
+  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[]; CHMASK=null; CH_ON=true; WARNED={};
   if(!LMDB){try{LMDB=await (await fetch('landmarks.json')).json();}catch(e){LMDB={lakes:{}};}}
   lms=(LMDB.lakes[id]||[]).map(m=>{const[X,Y]=toMerc(m.lat,m.lon);return{...m,gx:(X-meta.grid.x0)/meta.grid.px,gy:(meta.grid.y0-Y)/meta.grid.px};});
   store.set('lastLake',id);
@@ -374,6 +374,29 @@ async function findLakeAt(lat,lon){const[X,Y]=toMerc(lat,lon);
     if(gx>=0&&gy>=0&&gx<g.w&&gy<g.h){ // inside its map: check it's water
       try{const img=await loadImageData(g.file);const v=img.data[(Math.floor(gy)*g.w+Math.floor(gx))*4]; if(v!==255) return m;}catch(e){} } }
   return null;}
+
+// ---------- Proximity warnings: old river channel, caution zones, dams ----------
+function nearestIn(mask,gx,gy,maxPx){ if(!mask)return null; const W=grid.W,H=grid.H,cx=Math.floor(gx),cy=Math.floor(gy); let best=null;
+  for(let r=0;r<=maxPx;r++){ for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){ if(Math.max(Math.abs(x-cx),Math.abs(y-cy))!==r)continue;
+      if(x<0||y<0||x>=W||y>=H||!mask[y*W+x])continue; const d=Math.hypot(x+.5-gx,y+.5-gy); if(!best||d<best.d)best={d,x,y};}
+    if(best&&best.d<=r)break; }
+  return best;}
+let WARNED={};
+function hazardHTML(at){
+  const pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180), R=Math.ceil(90/pxm), acc=Math.min(me.acc||10,40);
+  const items=[];
+  const ch=nearestIn(channelMask(),at.gx,at.gy,R); if(ch)items.push({k:'ch',name:'old river channel',d:ch.d*pxm,x:ch.x,y:ch.y});
+  const cz=nearestIn(caution,at.gx,at.gy,R); if(cz&&(!ch||cz.d*pxm<ch.d*pxm-15))items.push({k:'cz',name:'caution zone (current)',d:cz.d*pxm,x:cz.x,y:cz.y});
+  for(const m of lms){if(m.type!=='dam')continue;const d=Math.hypot(m.gx-at.gx,m.gy-at.gy)*pxm;if(d<400)items.push({k:'dam',name:m.name,d,x:m.gx,y:m.gy});}
+  let out='';
+  for(const h of items){ const eff=h.d-acc, ft=Math.round(h.d*3.281/10)*10;
+    const on=h.k!=='dam'&&h.d<=pxm*0.6, near=h.k==='dam'?h.d<400:eff<60;
+    if(!near&&!on){ if(h.d>90+acc) WARNED[h.k]=false; continue; }
+    if(!WARNED[h.k]){WARNED[h.k]=true; try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){} }
+    const dir=bearing8(at.gx,at.gy,h.x,h.y);
+    out+=`<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:${on||h.k==='dam'?'rgba(220,40,40,.35)':'rgba(255,140,0,.25)'};color:#fff"><b>⚠️ ${on?'You are on the '+h.name:(h.k==='dam'?`Dam ${ft} ft ${dir}: ${h.name}`:`${h.name[0].toUpperCase()+h.name.slice(1)} about ${ft} ft ${dir}`)}</b><br><span style="font-size:12px">${h.k==='dam'?'Stay well back: current keeps ice thin or open near dams.':'Ice is often much thinner here. Check it before you go farther.'}${me.acc>25?' GPS is rough right now, so give it extra room.':''}</span></div>`;}
+  return out;}
+
 let lastLakeCheck=0;
 $('#here').onclick=e=>{if(e.target.tagName==='BUTTON')return;const h=$('#here');h.classList.toggle('min');store.set('hereMin',h.classList.contains('min'));};
 if(store.get('hereMin',false))$('#here').classList.add('min');
@@ -399,8 +422,7 @@ function updateMe(){
     el.innerHTML=`<div class="row"><div class="d">${at.unsurveyed?'~':''}${at.depth.toFixed(0)} ft</div><div class="sub" style="text-align:right">under you${trend}<span class="more"><br>${accTxt}</span></div></div>
       <div class="more"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
       ${ice!=null?`<div>Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}
-      ${(()=>{const m=channelMask();return m&&m[Math.floor(at.gy)*grid.W+Math.floor(at.gx)]?'<div style="color:#ff2d6f"><b>On the old river channel:</b> current runs here all winter.</div>':''})()}
-      ${at.caution?'<div class="warn"><b>Caution zone:</b> current under the ice here, often much thinner.</div>':''}
+      </div>${hazardHTML(at)}<div class="more">
       ${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}</div>`;
   }
   draw3D(); drawMap(); drawFish();
