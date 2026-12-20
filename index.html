@@ -422,8 +422,9 @@ async function renderIce(){
   for(let i=0;i<D.time.length;i++){ if(D.time[i]>today)break; if(!iceStart||D.time[i]<iceStart)continue;
     afdd=Math.max(0,afdd+32-mean(i)); snowSince+=D.snowfall_sum[i]||0;
     if(cal&&D.time[i]<=cal.measDate) calA=afdd; }
+  const FL=await riverFlow(), ff=FL?FL.factor:1;
   const snowy=snowSince>=4;
-  const Clake=snowy?[0.5,0.7]:[0.6,0.8], Criver=[0.3,0.5];
+  const Clake=snowy?[0.5,0.7]:[0.6,0.8], Criver=[0.3*ff,0.5*ff];
   // modified Stefan equation: inches = C * sqrt(AFDD °F-days). With a measurement h0 at AFDD a0: h = sqrt(h0^2 + C^2 (AFDD - a0))
   const th=(C,A=afdd)=>{if(cal){const dA=Math.max(0,A-calA);return Math.sqrt(cal.meas*cal.meas+C*C*dA);}return C*Math.sqrt(A);};
   const lo=iceStart?th(Clake[0]):0, hi=iceStart?th(Clake[1]):0, rlo=iceStart?(cal?th(Criver[0])*Criver[0]/Clake[0]:th(Criver[0])):0, rhi=iceStart?(cal?th(Criver[1])*Criver[1]/Clake[1]:th(Criver[1])):0;
@@ -442,6 +443,8 @@ async function renderIce(){
   <div class="muted">Plan around the <b>low</b> number. ${afdd.toFixed(0)} freezing degree-days (°F) since freeze-up on ${iceStart}${opts.iceOn?' (your date)':' (estimated)'}; ${snowSince.toFixed(1)}" snow since${snowy?' — snow slows growth, lower coefficient used':''}.${cal?` Calibrated to your ${cal.meas}" measurement on ${cal.measDate}.`:''}</div>`:`<div class="big">Can't estimate yet</div><div class="muted">From the weather, the app doesn't think ${lake.name} has frozen over yet. If there <b>is</b> ice, enter the date it froze in the box just below and the estimate starts from that day. If you only know roughly, pick a later date: that gives a thinner, safer number. This is not a measurement of the ice.</div>`}</div>${iceStart?'':ADJ}
   <div class="card warn"><h3>Caution zones (orange stripes on the Depth Map)</h3><div class="big">${fmt(rlo)}–${fmt(rhi)} in</div>
   <div class="muted">Marked from the map: narrows, river inlets and outlets, the dam outlet, and on flowages the old river channel (traced along the deepest water from the river inlet to the dam) — places with current under the ice. These are often far thinner than the estimate — or open. Stay well clear of the dams.</div></div>
+  ${FL?`<div class="card ${FL.factor<1?'warn':''}"><h3>River flow</h3><div class="big">${Math.round(FL.q).toLocaleString()} cfs</div>
+   <div class="muted">${FL.name}, <b>${FL.level}</b> for today (typical ${Math.round(FL.p25).toLocaleString()}–${Math.round(FL.p75).toLocaleString()} cfs, ${FL.years} records). ${FL.factor<1?`<b style="color:var(--warn)">Higher flow wears ice from below, so the channel and current areas are shaded thinner than usual.</b>`:'Flow is not adding extra thinning right now; the channel still grows ice at about half the normal rate.'} Live from USGS${FL.age>0?`, checked ${FL.age<60?FL.age+' min':Math.round(FL.age/60)+' h'} ago`:''}.</div></div>`:''}
   ${iceStart?ADJ:''}
   ${iceStart?`<div class="card"><h3>Ice map</h3><div class="muted" style="margin-bottom:6px">Estimated thickness across the lake. Drag to move through the days since freeze-up and into the 7-day forecast.</div>
    <canvas id="iceMap" style="width:100%;border-radius:8px;background:#06121b;image-rendering:auto"></canvas>
@@ -454,6 +457,28 @@ async function renderIce(){
   if(iceStart) setupIceMap(D,iceStart,mean,th,Clake[0],Criver[0]);
   $('#saveIce').onclick=()=>{const o={iceOn:$('#iceOn').value||null,meas:parseFloat($('#meas').value)||null,measDate:$('#measDate').value||null};store.set('ice_'+lake.id,o);renderIce();toast('Saved');};
   $('#clearIce').onclick=()=>{store.set('ice_'+lake.id,{});renderIce();};
+}
+
+
+// ---------- Live river flow (USGS) for flowages ----------
+let GAUGES=null;
+async function riverFlow(){
+  if(!GAUGES){try{GAUGES=await (await fetch('gauges.json')).json();}catch(e){return null;}}
+  const sites=GAUGES.lakes?.[lake.id]; if(!sites)return null;
+  const key='flow_'+sites.join('_'); let c=store.get(key,null);
+  if(!(c&&Date.now()-c.t<3600e3)&&navigator.onLine!==false){
+    try{const j=await (await fetch(`https://waterservices.usgs.gov/nwis/iv/?sites=${sites.join(',')}&parameterCd=00060&format=json`)).json();
+      const v={}; for(const ts of j.value.timeSeries){const p=ts.values[0].value.slice(-1)[0]; const x=p?parseFloat(p.value):NaN;
+        if(isFinite(x)&&x>=0)v[ts.sourceInfo.siteCode[0].value]={q:x,at:p.dateTime};}
+      c={t:Date.now(),v}; store.set(key,c);}catch(e){}
+  }
+  if(!c)return null;
+  const site=sites.find(s=>c.v[s]); if(!site)return null;
+  const g=GAUGES.gauges[site], now=new Date(), md=String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const st=g.daily[md]; if(!st)return null; const [p10,p25,p50,p75]=st, q=c.v[site].q, ratio=q/p50;
+  const level=q<p25?'below normal':q<=p75?'normal':ratio>=2?'very high':'above normal';
+  const factor=ratio>=2.5?0.65:ratio>=1.5?0.8:q>p75?0.9:1;
+  return {site,name:g.name,q,at:c.v[site].at,p25,p50,p75,ratio,level,factor,age:Math.round((Date.now()-c.t)/60000),years:g.years};
 }
 
 // ---------- Ice map: estimated thickness across the lake, with a day slider ----------
