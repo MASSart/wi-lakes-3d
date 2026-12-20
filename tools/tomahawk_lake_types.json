@@ -1,0 +1,779 @@
+{
+ "1528300": {
+  "name": "Willow Flowage",
+  "mi": 15.8,
+  "acres": 4229,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1516500": {
+  "name": "Lake Nokomis",
+  "mi": 4.5,
+  "acres": 2315,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1515400": {
+  "name": "Lake Mohawksin",
+  "mi": 0.3,
+  "acres": 1508,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1555900": {
+  "name": "Lake Alice",
+  "mi": 2.5,
+  "acres": 1438,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1580100": {
+  "name": "Rhinelander Flowage",
+  "mi": 18.5,
+  "acres": 1372,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1494600": {
+  "name": "Alexander Lake",
+  "mi": 17.5,
+  "acres": 618,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1564200": {
+  "name": "Crescent Lake",
+  "mi": 13.2,
+  "acres": 616,
+  "type": "SPRING",
+  "map": true
+ },
+ "1516000": {
+  "name": "Jersey City Flowage",
+  "mi": 1.8,
+  "acres": 423,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1516800": {
+  "name": "Bridge Lake",
+  "mi": 5.3,
+  "acres": 419,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1547700": {
+  "name": "Somo Lake",
+  "mi": 6.5,
+  "acres": 404,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1523600": {
+  "name": "Bearskin Lake",
+  "mi": 17.5,
+  "acres": 403,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1019500": {
+  "name": "Squash Lake",
+  "mi": 11.8,
+  "acres": 398,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1580200": {
+  "name": "Boom Lake",
+  "mi": 19.3,
+  "acres": 365,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1567325": {
+  "name": "Hat Rapids Flowage",
+  "mi": 14.0,
+  "acres": 295,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1522400": {
+  "name": "Swamp Lake",
+  "mi": 11.3,
+  "acres": 293,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1520900": {
+  "name": "Killarney Lake",
+  "mi": 8.8,
+  "acres": 293,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1481100": {
+  "name": "Merrill Flowage",
+  "mi": 19.6,
+  "acres": 284,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1490300": {
+  "name": "Seven Island Lake",
+  "mi": 12.7,
+  "acres": 270,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1517900": {
+  "name": "Hancock Lake",
+  "mi": 10.5,
+  "acres": 259,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1555400": {
+  "name": "Clear Lake",
+  "mi": 3.9,
+  "acres": 259,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1518200": {
+  "name": "Oneida Lake",
+  "mi": 11.8,
+  "acres": 255,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "995000": {
+  "name": "Lake Julia",
+  "mi": 17.3,
+  "acres": 241,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1517200": {
+  "name": "Manson Lake",
+  "mi": 7.4,
+  "acres": 236,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "983500": {
+  "name": "Emma Lake",
+  "mi": 13.5,
+  "acres": 227,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "979100": {
+  "name": "Crystal Lake",
+  "mi": 4.8,
+  "acres": 210,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1503000": {
+  "name": "Grandmother Flowage",
+  "mi": 5.6,
+  "acres": 208,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "968100": {
+  "name": "Alva Lake",
+  "mi": 17.4,
+  "acres": 199,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1523800": {
+  "name": "Birch Lake",
+  "mi": 17.7,
+  "acres": 198,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1560400": {
+  "name": "Harrison Lake",
+  "mi": 11.1,
+  "acres": 194,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1523000": {
+  "name": "East Horsehead Lake",
+  "mi": 16.3,
+  "acres": 191,
+  "type": "SPRING",
+  "map": true
+ },
+ "1523500": {
+  "name": "Little Bearskin Lake",
+  "mi": 16.4,
+  "acres": 184,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1580300": {
+  "name": "Bass Lake T37n R09e S30",
+  "mi": 19.1,
+  "acres": 184,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1502400": {
+  "name": "Grandfather Flowage",
+  "mi": 9.3,
+  "acres": 184,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1004600": {
+  "name": "Mildred Lake",
+  "mi": 16.8,
+  "acres": 168,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1525500": {
+  "name": "Rocky Run Flowage",
+  "mi": 15.8,
+  "acres": 165,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1555500": {
+  "name": "Muskellunge Lake",
+  "mi": 4.2,
+  "acres": 160,
+  "type": "DRAINED",
+  "map": true
+ },
+ "1482400": {
+  "name": "Tug Lake",
+  "mi": 11.4,
+  "acres": 151,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1519600": {
+  "name": "Deer Lake",
+  "mi": 5.1,
+  "acres": 150,
+  "type": "SPRING",
+  "map": true
+ },
+ "975000": {
+  "name": "Burrows Lake",
+  "mi": 12.6,
+  "acres": 149,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1481600": {
+  "name": "Lake Pesobic",
+  "mi": 17.8,
+  "acres": 147,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1522900": {
+  "name": "West Horsehead Lake",
+  "mi": 16.0,
+  "acres": 145,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1559200": {
+  "name": "Pickerel Lake",
+  "mi": 8.9,
+  "acres": 144,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1018900": {
+  "name": "Soo Lake",
+  "mi": 15.2,
+  "acres": 133,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1012100": {
+  "name": "Pine Lake",
+  "mi": 14.1,
+  "acres": 132,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1533200": {
+  "name": "Skunk Lake",
+  "mi": 19.4,
+  "acres": 128,
+  "type": "DRAINED",
+  "map": false
+ },
+ "1587600": {
+  "name": "McNaughton Lake",
+  "mi": 19.8,
+  "acres": 121,
+  "type": "SPRING",
+  "map": true
+ },
+ "1001000": {
+  "name": "Long Lake",
+  "mi": 12.3,
+  "acres": 119,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1013000": {
+  "name": "Prairie Lake",
+  "mi": 8.9,
+  "acres": 118,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "986600": {
+  "name": "Garth Lake",
+  "mi": 19.6,
+  "acres": 116,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1001300": {
+  "name": "Long Lake",
+  "mi": 17.7,
+  "acres": 113,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1526600": {
+  "name": "McCormick Lake",
+  "mi": 18.0,
+  "acres": 113,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "985300": {
+  "name": "Flannery Lake",
+  "mi": 16.9,
+  "acres": 107,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "969600": {
+  "name": "Bass Lake",
+  "mi": 11.8,
+  "acres": 106,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "988000": {
+  "name": "Halfmoon Lake",
+  "mi": 3.3,
+  "acres": 102,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1009100": {
+  "name": "Oscar-Jenny Lake",
+  "mi": 10.5,
+  "acres": 101,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1558400": {
+  "name": "Pickerel Lake",
+  "mi": 11.2,
+  "acres": 98,
+  "type": "DRAINED",
+  "map": true
+ },
+ "1565600": {
+  "name": "De Marce Lake",
+  "mi": 17.0,
+  "acres": 97,
+  "type": "SPRING",
+  "map": false
+ },
+ "979300": {
+  "name": "Currie Lake",
+  "mi": 15.3,
+  "acres": 95,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1563200": {
+  "name": "Wolf Lake",
+  "mi": 10.4,
+  "acres": 87,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1178000": {
+  "name": "Washburn Lake",
+  "mi": 12.8,
+  "acres": 85,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "994700": {
+  "name": "Lake Clara",
+  "mi": 8.1,
+  "acres": 84,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1505900": {
+  "name": "Twin Lakes",
+  "mi": 4.1,
+  "acres": 83,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1564400": {
+  "name": "Wisconsin Lake",
+  "mi": 12.6,
+  "acres": 82,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1526200": {
+  "name": "Hughitt Lake",
+  "mi": 18.1,
+  "acres": 81,
+  "type": "SPRING",
+  "map": false
+ },
+ "1491400": {
+  "name": "Fish Lake",
+  "mi": 13.8,
+  "acres": 81,
+  "type": "DRAINED",
+  "map": false
+ },
+ "1017400": {
+  "name": "Silver Lake",
+  "mi": 6.5,
+  "acres": 80,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1506200": {
+  "name": "Road Lake",
+  "mi": 2.6,
+  "acres": 79,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1176700": {
+  "name": "Virgin Lake",
+  "mi": 8.3,
+  "acres": 77,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1015100": {
+  "name": "South Blue Lake",
+  "mi": 19.7,
+  "acres": 76,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1557000": {
+  "name": "Otter Lake",
+  "mi": 9.0,
+  "acres": 68,
+  "type": "DRAINED",
+  "map": false
+ },
+ "1504600": {
+  "name": "Skanawan Lake",
+  "mi": 4.7,
+  "acres": 67,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1003300": {
+  "name": "Maud Lake",
+  "mi": 16.8,
+  "acres": 67,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "987800": {
+  "name": "Green Bass Lake",
+  "mi": 14.1,
+  "acres": 66,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1001100": {
+  "name": "Long Lake",
+  "mi": 12.1,
+  "acres": 65,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1517300": {
+  "name": "Stag Lake",
+  "mi": 8.6,
+  "acres": 64,
+  "type": "SPRING",
+  "map": false
+ },
+ "1518700": {
+  "name": "Goodyear Lake",
+  "mi": 15.0,
+  "acres": 63,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1467100": {
+  "name": "Wood Lake",
+  "mi": 19.1,
+  "acres": 62,
+  "type": "DRAINAGE",
+  "map": true
+ },
+ "1023100": {
+  "name": "Townline Lake",
+  "mi": 17.6,
+  "acres": 61,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1564600": {
+  "name": "Hilts Lake",
+  "mi": 13.0,
+  "acres": 61,
+  "type": "SPRING",
+  "map": true
+ },
+ "969700": {
+  "name": "Bass Lake",
+  "mi": 12.5,
+  "acres": 60,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "974000": {
+  "name": "Buck Lake",
+  "mi": 17.1,
+  "acres": 59,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1017800": {
+  "name": "Silverbass Lake",
+  "mi": 18.8,
+  "acres": 59,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "990100": {
+  "name": "Hilderbrand Lake",
+  "mi": 15.2,
+  "acres": 59,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1568900": {
+  "name": "Hixon Lake",
+  "mi": 17.2,
+  "acres": 58,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1177400": {
+  "name": "Twin Lakes",
+  "mi": 19.7,
+  "acres": 56,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1488400": {
+  "name": "Echo Lake",
+  "mi": 14.8,
+  "acres": 55,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1177200": {
+  "name": "West Mitchell Lake",
+  "mi": 12.2,
+  "acres": 55,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1506000": {
+  "name": "Twin Lakes",
+  "mi": 3.6,
+  "acres": 55,
+  "type": "DRAINED",
+  "map": true
+ },
+ "1178600": {
+  "name": "Wildwood Lake",
+  "mi": 19.4,
+  "acres": 54,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "994400": {
+  "name": "Lake Buteau",
+  "mi": 12.4,
+  "acres": 51,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "995500": {
+  "name": "Lake Mary",
+  "mi": 12.1,
+  "acres": 51,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1019400": {
+  "name": "Spur Lake",
+  "mi": 14.5,
+  "acres": 49,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1583500": {
+  "name": "Langley Lake",
+  "mi": 16.9,
+  "acres": 49,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1002800": {
+  "name": "Lumen Lake",
+  "mi": 19.0,
+  "acres": 48,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1524300": {
+  "name": "Muskie Lake",
+  "mi": 18.5,
+  "acres": 46,
+  "type": "SPRING",
+  "map": true
+ },
+ "1500900": {
+  "name": "Krueger Lake",
+  "mi": 12.4,
+  "acres": 45,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "977700": {
+  "name": "Cook Lake",
+  "mi": 14.0,
+  "acres": 45,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1567200": {
+  "name": "Shingle Mill Lake",
+  "mi": 17.8,
+  "acres": 44,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1517500": {
+  "name": "Gary Lake",
+  "mi": 8.6,
+  "acres": 44,
+  "type": "DRAINAGE",
+  "map": false
+ },
+ "1525200": {
+  "name": "Rocky Run",
+  "mi": 17.2,
+  "acres": 44,
+  "type": null,
+  "map": false
+ },
+ "982400": {
+  "name": "Twin Lakes",
+  "mi": 19.8,
+  "acres": 44,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1010800": {
+  "name": "Perch Lake",
+  "mi": 13.2,
+  "acres": 43,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "974900": {
+  "name": "Burnham Lake",
+  "mi": 19.1,
+  "acres": 43,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "997900": {
+  "name": "Lily Lake",
+  "mi": 14.1,
+  "acres": 43,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1008200": {
+  "name": "Nose Lake",
+  "mi": 11.6,
+  "acres": 43,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "997800": {
+  "name": "Lily Lake",
+  "mi": 5.6,
+  "acres": 42,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "993200": {
+  "name": "Josie Lake",
+  "mi": 14.2,
+  "acres": 42,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "984300": {
+  "name": "Fawn Lake",
+  "mi": 19.3,
+  "acres": 42,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "1008800": {
+  "name": "Ole Lake",
+  "mi": 17.6,
+  "acres": 41,
+  "type": "SEEPAGE",
+  "map": false
+ },
+ "977200": {
+  "name": "Clear Lake",
+  "mi": 16.7,
+  "acres": 41,
+  "type": "SEEPAGE",
+  "map": true
+ },
+ "1516400": {
+  "name": "Rice River Flowage*(Nokomis)",
+  "mi": 5.3,
+  "acres": 764,
+  "type": "DRAINAGE",
+  "map": true
+ }
+}

@@ -248,6 +248,6 @@ def finish_grid(cfg,D,lake,unk,hy,x0,y1,px,out_dir):
     meta=dict(id=lid,name=cfg['name'],county=cfg['county'],wbic=cfg['wbic'],dnrAcres=cfg.get('dnrAcres'),dnrMaxFt=maxD,
               surveyYear=cfg.get('year'),grid=dict(file=f'{lid}.png',w=W,h=H,x0=round(x0,3),y0=round(y1,3),px=px,scale=scale),
               center=dict(lat=lat,lon=lon),modelMaxFt=float(np.nanmax(D)),modelAcres=float(acres),
-              unsurveyedAcres=int(round(unk_ac)) if unk_ac>max(10,0.02*acres) else 0)
+              hydroType=cfg.get('hydroType'),unsurveyedAcres=int(round(unk_ac)) if unk_ac>max(10,0.02*acres) else 0)
     json.dump(meta,open(f'{out_dir}/{lid}.json','w'),indent=1)
     return meta, D, img, c

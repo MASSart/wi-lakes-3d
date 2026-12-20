@@ -189,6 +189,24 @@
     "note": "Unimproved carry-in. Run by Town of Bradley. Carry-in launch is located at the public beach."
    }
   ],
-  "clara": []
+  "clara": [],
+  "deer": [
+   {
+    "type": "landing",
+    "name": "Deer/Bridge Lake Access",
+    "lat": 45.55182158,
+    "lon": -89.69221512,
+    "note": "Gravel ramp, 1 lane, parking for 1-5 trailers. Run by Wisconsin Valley Improvement Co.. Located off Deer Lake Road."
+   }
+  ],
+  "manson": [
+   {
+    "type": "landing",
+    "name": "Manson Lake Access",
+    "lat": 45.56798202,
+    "lon": -89.63104572,
+    "note": "Concrete plank ramp, 1 lane, parking for 1-5 trailers. Run by Town of Woodboro. Located off Hwy 8."
+   }
+  ]
  }
 }

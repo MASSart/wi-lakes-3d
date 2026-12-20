@@ -224,5 +224,6 @@
   10,
   15
  ],
- "dams3857": []
+ "dams3857": [],
+ "hydroType": "DRAINAGE"
 }

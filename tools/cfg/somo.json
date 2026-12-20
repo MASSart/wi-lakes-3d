@@ -14,5 +14,6 @@
   "Largemouth Bass": "Present",
   "Smallmouth Bass": "Present",
   "Walleye": "Present"
- }
+ },
+ "hydroType": "DRAINAGE"
 }

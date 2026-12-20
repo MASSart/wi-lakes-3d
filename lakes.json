@@ -18,9 +18,21 @@
   "ready": true
  },
  {
+  "id": "deer",
+  "name": "Deer Lake",
+  "county": "Lincoln",
+  "ready": true
+ },
+ {
   "id": "halfmoon",
   "name": "Halfmoon Lake",
   "county": "Lincoln",
+  "ready": true
+ },
+ {
+  "id": "manson",
+  "name": "Manson Lake",
+  "county": "Oneida",
   "ready": true
  },
  {

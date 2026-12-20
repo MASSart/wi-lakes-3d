@@ -6,6 +6,7 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 - **Depth Map**: color depth map with 5 ft lines; tap to read the depth, GPS dot shows where you are.
 - **Ice**: estimated ice thickness from recent weather (modified Stefan equation, USACE coefficients), caution zones for current, and a way to calibrate with your own drilled measurement. **An estimate only — always drill and check.**
 - **Fish**: the fish the DNR lists for each lake, and a live map of where each species is most likely to be right now (depth, drop-offs vs flats, sun height, cloud, pressure trend, days of ice). Drag the time slider to see them move through the day. A habitat model to pick where to drill first, not a fish finder.
+- **Lake type**: the DNR's hydrologic type (spring, seepage, drainage or drained) on the About tab.
 - **Landings & dams**: DNR public boat landings and the dam on each lake, on the Depth Map and Fish maps. Tap one for details; the About tab lists them with directions.
 - **Live bait**: for each fish, which live baits work, how to rig them and what the bite looks like.
 - Works offline after the first load.
@@ -20,13 +21,15 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 | Crystal Lake | 1974, 1 sheet | 105 / 106 | 22 / 22 ft |
 | Halfmoon Lake | 1972, 1 sheet | 102 / 104 | 14 / 14 ft |
 | Lake Clara | 1939, 1 sheet | 84 / 84 | 37 / 37 ft |
+| Deer Lake | 1977, 1 sheet | 150 / 151 | 62 / 62 ft |
+| Manson Lake | 1939, 1 sheet | 236 / 238 | 54 / 54 ft |
 
 Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 
 \*Model includes connected backwaters mapped on the DNR sheets.
 
 ## How the depths were made
-Lakes added Dec 20 2026 (Bridge, Crystal, Halfmoon, Clara): the scanned DNR map was lined up to the DNR shoreline automatically (and, for the 1939 WPA map of Lake Clara, gently bent to it, since those hand-drawn maps are stretched in places). Each printed depth line was then given its printed value, and the bottom between lines was filled with a smooth surface. Spot soundings on the maps (like "X 14'") set the deepest points.
+Lakes added Dec 20 2026 (Bridge, Crystal, Deer, Halfmoon, Clara, Manson): the scanned DNR map was lined up to the DNR shoreline automatically (and, for the 1939 WPA maps of Lake Clara and Manson Lake, gently bent to it, since those hand-drawn maps are stretched in places). Each printed depth line was then given its printed value, and the bottom between lines was filled with a smooth surface. Spot soundings on the maps (like "X 14'") set the deepest points.
 
 DNR scanned lake survey maps were lined up to the DNR 1:24,000 hydrography shoreline (true size and position), the depth lines were traced and read at their printed values, and the bottom between lines was interpolated. Expect ±2–3 ft between lines. About 290 acres of Nokomis weren't on the sheets that lined up and are hatched as rough estimates. Not for navigation.
 

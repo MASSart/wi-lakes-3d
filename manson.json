@@ -1,0 +1,26 @@
+{
+ "id": "manson",
+ "name": "Manson Lake",
+ "county": "Oneida",
+ "wbic": 1517200,
+ "dnrAcres": 236.0,
+ "dnrMaxFt": 54.0,
+ "surveyYear": 1939,
+ "grid": {
+  "file": "manson.png",
+  "w": 700,
+  "h": 520,
+  "x0": -9979065.704,
+  "y0": 5711423.138,
+  "px": 3.41,
+  "scale": 4.63
+ },
+ "center": {
+  "lat": 45.562487251213476,
+  "lon": -89.63291015696505
+ },
+ "modelMaxFt": 54.0,
+ "modelAcres": 238.225826221974,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

@@ -21,5 +21,6 @@
  },
  "modelMaxFt": 23.206178547469527,
  "modelAcres": 1685.5288930245094,
- "unsurveyedAcres": 0
+ "unsurveyedAcres": 0,
+ "hydroType": "DRAINAGE"
 }

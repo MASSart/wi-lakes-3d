@@ -8,6 +8,8 @@
     "bridge":    {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
     "halfmoon":  {"clarity": "clear", "weedMaxFt": 14, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Present"}},
     "crystal":   {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Panfish": "Present", "Northern Pike": "Present", "Walleye": "Present"}},
-    "clara":     {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Panfish": "Present", "Northern Pike": "Present"}}
+    "clara":     {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Largemouth Bass": "Common", "Panfish": "Present", "Northern Pike": "Present"}},
+    "deer":      {"clarity": "clear", "weedMaxFt": 15, "dnr": {"Panfish": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
+    "manson":    {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Musky": "Common", "Panfish": "Common", "Walleye": "Common", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Northern Pike": "Present"}}
   }
 }

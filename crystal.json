@@ -21,5 +21,6 @@
  },
  "modelMaxFt": 22.0,
  "modelAcres": 105.80087424083054,
+ "hydroType": "SEEPAGE",
  "unsurveyedAcres": 0
 }

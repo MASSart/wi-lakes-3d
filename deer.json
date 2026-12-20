@@ -1,0 +1,26 @@
+{
+ "id": "deer",
+ "name": "Deer Lake",
+ "county": "Lincoln",
+ "wbic": 1519600,
+ "dnrAcres": 150.0,
+ "dnrMaxFt": 62.0,
+ "surveyYear": 1977,
+ "grid": {
+  "file": "deer.png",
+  "w": 379,
+  "h": 700,
+  "x0": -9985440.357,
+  "y0": 5709068.924,
+  "px": 3.05,
+  "scale": 4.032
+ },
+ "center": {
+  "lat": 45.546726518602675,
+  "lon": -89.6950557395434
+ },
+ "modelMaxFt": 62.0,
+ "modelAcres": 151.20615105264864,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}
