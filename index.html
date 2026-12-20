@@ -25,7 +25,7 @@ main{position:fixed;inset:0;padding-top:calc(env(safe-area-inset-top) + 54px);pa
 .view.active{display:block}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#081520;border-top:1px solid #1b3346;padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:8px 0 10px}
+nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-size:12px;padding:8px 0 10px}
 nav button b{display:block;font-size:19px;line-height:1.1}
 nav button.active{color:var(--accent)}
 .hud{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
@@ -34,7 +34,16 @@ nav button.active{color:var(--accent)}
 .legend{position:absolute;right:10px;top:10px;background:rgba(10,24,36,.88);border:1px solid #23445c;border-radius:10px;padding:6px 8px;font-size:12px}
 .legend div{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:10px;display:inline-block;border-radius:2px}
 input[type=range]{width:110px;vertical-align:middle}
-#ice{overflow:auto;padding:12px 14px 30px}
+/* Scrolling panels: they must have a fixed height to scroll (the old version grew taller than the screen and was clipped) */
+#ice,#info,#fishPanel{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:12px 14px 30px}
+#vfish .mapwrap{position:absolute;left:0;right:0;top:0;height:50%}
+#vfish #fishPanel{position:absolute;left:0;right:0;top:50%;bottom:0;height:auto;border-top:1px solid #1b3346;padding-top:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
+.chips button{font:inherit;font-size:13px;white-space:nowrap;border:1px solid #23445c;background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 11px}
+.chips button.on{background:var(--accent);color:#04121c;border-color:var(--accent);font-weight:700}
+.meter{height:8px;border-radius:4px;background:#0b1a26;overflow:hidden;margin:6px 0 2px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#3a7bd5,#ffb020,#ff5a4f)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+table.sp{width:100%;border-collapse:collapse;font-size:13px}table.sp td{padding:4px 2px;border-top:1px solid #1e3c52}
 .card{background:var(--panel);border:1px solid #1e3c52;border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .card h3{margin:0 0 6px;font-size:15px;color:var(--muted);font-weight:600}
 .big{font-size:34px;font-weight:800;letter-spacing:-.5px}
@@ -43,7 +52,6 @@ input[type=range]{width:110px;vertical-align:middle}
 .muted{color:var(--muted);font-size:13px}
 button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-radius:10px;padding:9px 14px;font-weight:700}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);background:#1d3a50;border:1px solid #2f5a78;padding:8px 14px;border-radius:12px;font-size:13px;display:none;z-index:9;max-width:90%}
-#info{overflow:auto;padding:12px 14px 30px}
 </style>
 </head>
 <body>
@@ -70,12 +78,18 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
   </div>
 </section>
 
+<section id="vfish" class="view">
+  <div class="mapwrap"><canvas id="fmap"></canvas>
+    <div class="hud" style="bottom:6px"><div class="chip" id="fTap">Tap the map to rate a spot</div></div></div>
+  <div id="fishPanel"></div>
+</section>
 <section id="vice" class="view"><div id="ice"></div></section>
 <section id="vinfo" class="view"><div id="info"></div></section>
 
 <nav>
   <button data-v="v3d" class="active"><b>⛰︎</b>3D Bottom</button>
   <button data-v="vmap"><b>🗺︎</b>Depth Map</button>
+  <button data-v="vfish"><b>🐟</b>Fish</button>
   <button data-v="vice"><b>❄︎</b>Ice</button>
   <button data-v="vinfo"><b>ⓘ</b>About</button>
 </nav>
@@ -111,7 +125,7 @@ async function loadLake(id){
   let u=null;if(meta.unsurveyedAcres){try{const id3=await loadImageData(`${id}_u.png`);u=new Uint8Array(W*H);for(let i=0;i<W*H;i++)u[i]=id3.data[i*4]>127?1:0;}catch(e){}}
   lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c;
   store.set('lastLake',id);
-  build3D(); buildMap(); renderIce(); renderInfo(); updateMe();
+  build3D(); buildMap(); renderIce(); renderInfo(); updateMe(); buildFish();
 }
 function depthAtMerc(X,Y){ if(!grid)return null; const g=lake.grid;
   const gx=(X-g.x0)/g.px, gy=(g.y0-Y)/g.px; const ix=Math.floor(gx), iy=Math.floor(gy);
@@ -285,10 +299,26 @@ function updateMe(){
   if(!me||!me.at){el.style.display='none';}
   else{el.style.display='block';
     el.innerHTML=me.at.out?'You are outside this lake map':(me.at.depth==null?'You are on land / unmapped spot':`Under you: <big>${me.at.unsurveyed?'~':''}${me.at.depth.toFixed(0)} ft</big> ±${Math.round(me.acc)} m${me.at.unsurveyed?' · rough guess':''}${me.at.caution?' · <span style="color:var(--warn)">caution zone</span>':''}`);}
-  draw3D(); drawMap();
+  draw3D(); drawMap(); drawFish();
 }
 
 // ---------- Ice estimate ----------
+const ICE_ON={};
+function localDate(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);}
+// Lake-cooling model: the lake's mixed water (Tw) follows the daily air temperature with a lag that grows with depth.
+// Once the whole lake has cooled to ~39 °F (fall turnover done), the surface skims over after a short calm cold spell
+// (~25 °F freezing degree-days). Returns the estimated ice-on date or null.
+function iceOnDate(D,l,today){
+  const mean=i=>D.temperature_2m_mean[i]??(D.temperature_2m_min[i]+D.temperature_2m_max[i])/2;
+  const n=D.time.length; if(!n)return null;
+  const tau=Math.min(15,Math.max(5,(l.dnrMaxFt||25)*0.35));           // days of lag
+  let k0=Math.min(n,10),s=0;for(let i=0;i<k0;i++)s+=mean(i);
+  let Tw=s/k0+8, fdd=0;                                                // early fall water runs ~8 °F above air
+  for(let i=0;i<n&&D.time[i]<=today;i++){const Ta=mean(i);
+    Tw=Math.max(32,Tw+(Ta-Tw)/tau);
+    if(Tw<=39.5){fdd=Math.max(0,fdd+32-Ta); if(fdd>=25) return D.time[i];} else fdd=0;}
+  return null;
+}
 async function renderIce(){
   const box=$('#ice'); if(!lake)return;
   const key='wx_'+lake.id; let wx=store.get(key,null);
@@ -300,13 +330,14 @@ async function renderIce(){
   }
   const body=$('#iceBody');
   if(!wx){body.innerHTML='<div class="card warn">No weather data yet. Open this tab once with signal and it will be saved for offline use.</div>';return;}
-  const D=wx.d, today=new Date().toISOString().slice(0,10);
+  const D=wx.d, today=localDate();
   const opts=store.get('ice_'+lake.id,{});
   const mean=i=>D.temperature_2m_mean[i]??(D.temperature_2m_min[i]+D.temperature_2m_max[i])/2;
-  // Freeze-up: user's date if given; otherwise the first day after a sustained cold spell
-  // (net cooling of 150 °F-days below 32 °F with no reset) — a cautious stand-in for the weeks a lake takes to cool and skim over.
-  let iceStart=opts.iceOn||null;
-  if(!iceStart){let acc=0;for(let i=0;i<D.time.length&&D.time[i]<=today;i++){acc=Math.max(0,acc+32-mean(i));if(acc>=150){iceStart=D.time[i];break;}}}
+  // Freeze-up: user's date if given; otherwise estimated with a simple lake-cooling model (iceOnDate).
+  // The old rule waited for 150 °F freezing degree-days *after* the fall had already cooled the water,
+  // which is far more cold than these flowages need, so it kept saying "can't estimate" on frozen lakes.
+  let iceStart=opts.iceOn||iceOnDate(D,lake,today);
+  ICE_ON[lake.id]=iceStart;
   let afdd=0, snowSince=0;
   const cal=opts.meas&&opts.measDate? opts:null; let calA=0;
   for(let i=0;i<D.time.length;i++){ if(D.time[i]>today)break; if(!iceStart||D.time[i]<iceStart)continue;
@@ -321,21 +352,200 @@ async function renderIce(){
   let fA=afdd; for(let i=0;i<D.time.length;i++){if(D.time[i]<=today)continue;fA=Math.max(0,fA+32-mean(i));}
   const flo=iceStart?th(Clake[0],fA):0;
   const age=Math.round((Date.now()-wx.t)/3600e3);
-  body.innerHTML=`
-  <div class="card"><h3>Estimated ice — open water of ${lake.name}</h3>${iceStart?`<div class="big">${fmt(lo)}–${fmt(hi)} in</div>
-  <div class="muted">Plan around the <b>low</b> number. ${afdd.toFixed(0)} freezing degree-days (°F) since freeze-up on ${iceStart}${opts.iceOn?' (your date)':' (estimated)'}; ${snowSince.toFixed(1)}" snow since${snowy?' — snow slows growth, lower coefficient used':''}.${cal?` Calibrated to your ${cal.meas}" measurement on ${cal.measDate}.`:''}</div>`:`<div class="big">Can't estimate yet</div><div class="muted">The last 3 months of air temperatures here haven't added up to a long enough cold spell for the app to assume the lake froze over (it waits for about 150 °F freezing degree-days, roughly 10 days averaging 17 °F). If the lake has iced over, enter the date it froze below and the estimate will start from that day. This is not a measurement of the ice.</div>`}</div>
-  <div class="card warn"><h3>Caution zones (orange stripes on the Depth Map)</h3><div class="big">${fmt(rlo)}–${fmt(rhi)} in</div>
-  <div class="muted">Marked from the map: narrows, river inlets and outlets, the dam outlet, and around bridges and causeways — places with current under the ice. Also be wary along the old river channel (the deep line on the 3D view). These are often far thinner than the estimate — or open. Stay well clear of the dams.</div></div>
-  <div class="card"><h3>Make it more accurate</h3>
+  const ADJ=`  <div class="card"><h3>Make it more accurate</h3>
    <label class="muted">Date the lake froze over (if you know it)<br><input type="date" id="iceOn" value="${opts.iceOn||''}" style="font:inherit;margin:4px 0 10px;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)"></label><br>
    <label class="muted">Ice you drilled and measured (inches) and the date<br>
    <input type="number" id="meas" min="0" max="60" step="0.5" value="${opts.meas||''}" placeholder="in" style="width:80px;font:inherit;margin:4px 6px 0 0;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)">
    <input type="date" id="measDate" value="${opts.measDate||''}" style="font:inherit;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)"></label><br>
-   <button class="act" id="saveIce" style="margin-top:10px">Update estimate</button> <button class="act" id="clearIce" style="margin-top:10px;background:#23445c;color:var(--ink)">Clear</button></div>
+   <button class="act" id="saveIce" style="margin-top:10px">Update estimate</button> <button class="act" id="clearIce" style="margin-top:10px;background:#23445c;color:var(--ink)">Clear</button></div>`;
+  body.innerHTML=`
+  <div class="card"><h3>Estimated ice — open water of ${lake.name}</h3>${iceStart?`<div class="big">${fmt(lo)}–${fmt(hi)} in</div>
+  <div class="muted">Plan around the <b>low</b> number. ${afdd.toFixed(0)} freezing degree-days (°F) since freeze-up on ${iceStart}${opts.iceOn?' (your date)':' (estimated)'}; ${snowSince.toFixed(1)}" snow since${snowy?' — snow slows growth, lower coefficient used':''}.${cal?` Calibrated to your ${cal.meas}" measurement on ${cal.measDate}.`:''}</div>`:`<div class="big">Can't estimate yet</div><div class="muted">From the weather, the app doesn't think ${lake.name} has frozen over yet. If there <b>is</b> ice, enter the date it froze in the box just below and the estimate starts from that day. If you only know roughly, pick a later date: that gives a thinner, safer number. This is not a measurement of the ice.</div>`}</div>${iceStart?'':ADJ}
+  <div class="card warn"><h3>Caution zones (orange stripes on the Depth Map)</h3><div class="big">${fmt(rlo)}–${fmt(rhi)} in</div>
+  <div class="muted">Marked from the map: narrows, river inlets and outlets, the dam outlet, and around bridges and causeways — places with current under the ice. Also be wary along the old river channel (the deep line on the 3D view). These are often far thinner than the estimate — or open. Stay well clear of the dams.</div></div>
+  ${iceStart?ADJ:''}
   <div class="card"><h3>Next 7 days</h3>Low-end estimate moves to about <b>${fmt(flo)} in</b> by ${D.time[D.time.length-1]} if the forecast holds.</div>
-  <div class="card"><h3>How this is worked out</h3><div class="muted">Modified Stefan equation used by the U.S. Army Corps of Engineers: thickness (in) = C × √(accumulated freezing degree-days, °F). C ≈ 0.6–0.8 for a lake with little snow, 0.5–0.7 with snow, and 0.3–0.5 for rivers/current. Daily temperatures from Open-Meteo for the lake's location, saved ${age<1?'just now':age+' h ago'}. Freeze-up is estimated as the day after a sustained cold spell unless you enter it. Early-season ice, ice after a thaw, and slushy snow-ice are usually weaker than the number suggests.</div></div>`;
+  <div class="card"><h3>How this is worked out</h3><div class="muted">Modified Stefan equation used by the U.S. Army Corps of Engineers: thickness (in) = C × √(accumulated freezing degree-days, °F). C ≈ 0.6–0.8 for a lake with little snow, 0.5–0.7 with snow, and 0.3–0.5 for rivers/current. Daily temperatures from Open-Meteo for the lake's location, saved ${age<1?'just now':age+' h ago'}. Freeze-up is estimated from a lake-cooling model (the water lags the air by about a week, longer for deeper lakes; once it has cooled to about 39 °F a short cold, calm spell skims it over) unless you enter the date. Early-season ice, ice after a thaw, and slushy snow-ice are usually weaker than the number suggests.</div></div>`;
   $('#saveIce').onclick=()=>{const o={iceOn:$('#iceOn').value||null,meas:parseFloat($('#meas').value)||null,measDate:$('#measDate').value||null};store.set('ice_'+lake.id,o);renderIce();toast('Saved');};
   $('#clearIce').onclick=()=>{store.set('ice_'+lake.id,{});renderIce();};
+}
+
+// ---------- Fish: where they're likely to be right now ----------
+// A habitat model, not a fish finder. Each species gets a depth band and a liking for drop-offs or flats that
+// shifts between low light (dawn, dusk, night) and full daylight, based on published winter behavior.
+// Activity comes from sun height, cloud cover, the 6-hour pressure trend and how long the lake has been iced.
+let FISHDB=null;
+const SPECIES=[
+ {id:'walleye',name:'Walleye',dnr:'Walleye',
+  act:{night:.45,tw:1,day:.15,cloudDay:.35},
+  low:{lo:6,hi:14,brk:1.6,flat:.2}, day:{lo:14,hi:99,rel:.6,brk:1.2,flat:.5},
+  why:'Low-light feeder. Moves up onto the tops and edges of drop-offs at dawn and dusk (the 90 minutes around sunset are prime), then slides back down to deeper water and nearby mud flats when the sun is up. Overcast days help midday.'},
+ {id:'pike',name:'Northern Pike',dnr:'Northern Pike',
+  act:{night:.05,tw:.65,day:.85,cloudDay:0},
+  low:{lo:3,hi:'w+2',brk:.8,flat:.4}, day:{lo:3,hi:'w+3',brk:.8,flat:.4},
+  why:'Daytime hunter that bites all day, often best late morning to afternoon. Holds on shallow weed flats and the weed edge (here the weeds stop around the depth shown below), ambushing perch and shiners.'},
+ {id:'perch',name:'Yellow Perch',dnr:'Panfish',
+  act:{night:.02,tw:.6,day:.85,cloudDay:0},
+  low:{lo:6,hi:16,brk:.5,flat:.8}, day:{lo:10,hi:22,brk:.6,flat:1},
+  why:'Feeds by day in schools, best mid-morning and afternoon, and rests on the bottom at night. Look on soft-bottom flats and where a flat tapers into the basin; they roam, so move until you find the school.'},
+ {id:'crappie',name:'Black Crappie',dnr:'Panfish',
+  act:{night:.75,tw:1,day:.3,cloudDay:.1},
+  low:{lo:12,hi:99,rel:.55,brk:.5,flat:.9}, day:{lo:14,hi:99,rel:.7,brk:.3,flat:1.1},
+  why:'Basin fish in winter. By day they sit low over the deepest soft-bottom area; at dusk and after dark they rise and suspend higher in the water to chase plankton and insect larvae, so check the whole water column.'},
+ {id:'bluegill',name:'Bluegill',dnr:'Panfish',
+  act:{night:.05,tw:.45,day:.7,cloudDay:0},
+  low:{lo:4,hi:'w+2',brk:.6,flat:.5}, day:{lo:'w-3',hi:'w+3',brk:.9,flat:.4},
+  why:'Sticks to the last green weeds and the deep weed edge, mostly a midday bite. As winter goes on and the weeds die back they slide a little deeper onto nearby flats.'},
+ {id:'lmb',name:'Largemouth Bass',dnr:'Largemouth Bass',
+  act:{night:.05,tw:.3,day:.4,cloudDay:0},
+  low:{lo:5,hi:'w+3',brk:.8,flat:.4}, day:{lo:'w-2',hi:'w+5',brk:1,flat:.3},
+  why:'Slow in cold water and bites lightly, mostly midday on sunny afternoons, around weed edges near deeper water.'},
+ {id:'smb',name:'Smallmouth Bass',dnr:'Smallmouth Bass',
+  act:{night:.05,tw:.3,day:.35,cloudDay:0},
+  low:{lo:12,hi:99,rel:.55,brk:1.4,flat:.2}, day:{lo:14,hi:99,rel:.6,brk:1.4,flat:.2},
+  why:'Goes deep and slow in winter, tight to steep, hard-bottom drop-offs and the old river channel edges.'},
+ {id:'musky',name:'Musky',dnr:'Musky',
+  act:{night:.02,tw:.4,day:.55,cloudDay:0},
+  low:{lo:6,hi:'w+5',brk:1.1,flat:.3}, day:{lo:6,hi:'w+6',brk:1.1,flat:.3},
+  why:'Few around and rarely caught through the ice; when they are, it\'s usually midday on weed edges and the first drop-off. Check Wisconsin season dates before keeping one.'}
+];
+const fs={sp:'walleye',live:true,min:null,timer:null,st:{},wx:null};
+function sunAlt(t,lat,lon){const d=t/864e5-10957.5,rad=Math.PI/180,g=(357.529+.98560028*d)*rad,q=280.459+.98564736*d,
+  L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,e=(23.439-3.6e-7*d)*rad,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),
+  dec=Math.asin(Math.sin(e)*Math.sin(L)),gm=(18.697374558+24.06570982441908*d)%24,H=(gm*15+lon)*rad-ra,la=lat*rad;
+  return Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(H))/rad;}
+function sunTimes(day,lat,lon){const t0=new Date(day+'T00:00:00').getTime();let rise=null,set=null,prev=sunAlt(t0,lat,lon);
+  for(let m=5;m<=1440;m+=5){const a=sunAlt(t0+m*6e4,lat,lon);if(prev<-.83&&a>=-.83)rise=t0+m*6e4;if(prev>=-.83&&a<-.83)set=t0+m*6e4;prev=a;}return{rise,set};}
+const hm=t=>t?new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'—';
+function fishTime(){if(fs.live||fs.min==null)return Date.now();const d=new Date();d.setHours(0,0,0,0);return d.getTime()+fs.min*6e4;}
+function wxAt(t){const w=fs.wx;if(!w)return{cloud:.5,dp:0,ok:false};const T=w.time;let i=0;
+  const ts=T.map(s=>new Date(s).getTime());while(i<ts.length-1&&ts[i+1]<=t)i++;
+  const j=Math.max(0,i-6);return{cloud:(w.cloud_cover[i]??50)/100,dp:(w.surface_pressure[i]-w.surface_pressure[j])||0,temp:w.temperature_2m[i],ok:ts[0]<=t&&t<=ts[ts.length-1]+36e5};}
+function lightAt(t){const alt=sunAlt(t,lake.center.lat,lake.center.lon),w=wxAt(t);
+  const tw=Math.exp(-Math.pow(alt/7,2)), day=Math.min(1,Math.max(0,(alt-4)/14)), night=alt<-9?1:0;
+  return{alt,tw,day,night,cloud:w.cloud,dp:w.dp,w};}
+function iceDays(){const s=ICE_ON[lake.id]||store.get('ice_'+lake.id,{}).iceOn;if(!s)return null;return Math.floor((Date.now()-new Date(s+'T00:00:00').getTime())/864e5);}
+function activity(sp,Lt){const a=sp.act;let v=a.night*Lt.night+a.tw*Lt.tw+(a.day+a.cloudDay*Lt.cloud)*Lt.day*(1-Lt.tw*.5);
+  let notes=[];
+  if(Lt.dp<=-1.5){v*=1.15;notes.push('pressure falling (often a better bite)');}
+  else if(Lt.dp>=2){v*=.75;notes.push('pressure rising fast (post-front, often slow)');}
+  else if(Lt.w.ok)notes.push('pressure steady');
+  const id=iceDays();
+  if(id!=null){if(id<=21){v*=1.15;notes.push('first-ice period');}else if(id>=45&&id<=80){v*=.85;notes.push('mid-winter slowdown');}else if(id>80){v*=1.1;notes.push('late-ice feeding');}}
+  return{v:Math.max(0,Math.min(1,v)),notes};}
+function fishPrep(){ // per-lake derived grids: drop-off strength (slope) smoothed
+  const{W,H,d}=grid,sl=new Float32Array(W*H);
+  for(let j=1;j<H-1;j++)for(let i=1;i<W-1;i++){const k=j*W+i;if(isNaN(d[k]))continue;
+    const g=(a,b)=>isNaN(a)?(isNaN(b)?0:b-d[k]):isNaN(b)?d[k]-a:(b-a)/2;
+    sl[k]=Math.hypot(g(d[k-1],d[k+1]),g(d[k-W],d[k+W]));}       // ft per 11 m cell
+  const blur=(a,r)=>{const o=new Float32Array(W*H),t=new Float32Array(W*H);
+    for(let j=0;j<H;j++){let s=0;for(let i=-r;i<W;i++){if(i+r<W)s+=a[j*W+i+r];if(i-r-1>=0)s-=a[j*W+i-r-1];if(i>=0)t[j*W+i]=s;}}
+    for(let i=0;i<W;i++){let s=0;for(let j=-r;j<H;j++){if(j+r<H)s+=t[(j+r)*W+i];if(j-r-1>=0)s-=t[(j-r-1)*W+i];if(j>=0)o[j*W+i]=s/((2*r+1)**2);}}return o;};
+  const b=blur(sl,3);const vals=[];for(let k=0;k<W*H;k+=7)if(!isNaN(d[k]))vals.push(b[k]);vals.sort((x,y)=>x-y);
+  const p95=vals[Math.floor(vals.length*.95)]||1;for(let k=0;k<W*H;k++)b[k]=Math.min(1,b[k]/p95);
+  fs.brk=b; fs.score=new Float32Array(W*H); fs.key='';
+}
+function bandV(v,lo,hi,soft){if(v<lo)return Math.exp(-(((lo-v)/soft)**2));if(v>hi)return Math.exp(-(((v-hi)/soft)**2));return 1;}
+function resolveBand(b){const wm=FISHDB?.lakes?.[lake.id]?.weedMaxFt||9,mx=grid.max;
+  const r=x=>typeof x==='string'?wm+parseFloat(x.slice(1)):x;let lo=r(b.lo),hi=r(b.hi);
+  if(b.rel){lo=Math.min(Math.max(lo,mx*b.rel),mx-4);hi=99;}  // "deep" means deep for this lake
+  return{lo:Math.max(1,lo),hi};}
+function fishScore(sp,Lt){
+  const key=sp.id+'|'+(Lt.tw+Lt.night).toFixed(2)+'|'+iceDays();if(fs.key===key)return fs.score;fs.key=key;
+  const{W,H,d}=grid,S=fs.score,brk=fs.brk,low=Math.min(1,Lt.tw+Lt.night),A=resolveBand(sp.low),B=resolveBand(sp.day),id=iceDays()||0,mx=grid.max;
+  let top=0;
+  for(let k=0;k<W*H;k++){const v=d[k];if(isNaN(v)){S[k]=0;continue;}
+    const f=(b,p)=>bandV(v,b.lo,b.hi,3)*(.35+p.brk*brk[k]+p.flat*(1-brk[k]));
+    let s=low*f(A,sp.low)+(1-low)*f(B,sp.day);
+    if(id>60&&v>mx*.8)s*=.6;                  // late-winter low oxygen in the deepest holes of shallow flowages
+    if(v<2.5)s*=.3;                            // too shallow under the ice
+    S[k]=s;if(s>top)top=s;}
+  if(top>0)for(let k=0;k<W*H;k++)S[k]/=top;
+  // percentile table for tap ratings
+  const smp=[];for(let k=0;k<W*H;k+=5)if(!isNaN(d[k]))smp.push(S[k]);smp.sort((a,b)=>a-b);fs.smp=smp;
+  return S;}
+function pctRank(v){const a=fs.smp;if(!a||!a.length)return 0;let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<v)lo=m+1;else hi=m;}return lo/a.length;}
+function heatColor(t){const st=[[0,[40,90,200]],[.5,[255,200,40]],[1,[255,60,40]]];for(let i=0;i<2;i++){const[a,ca]=st[i],[b,cb]=st[i+1];if(t<=b){const u=(t-a)/(b-a);return ca.map((c,z)=>c+(cb[z]-c)*u);}}return st[2][1];}
+function buildFishImg(sp,Lt){const{W,H,d}=grid,S=fishScore(sp,Lt);
+  if(!fs.off){fs.off=document.createElement('canvas');}fs.off.width=W;fs.off.height=H;const x=fs.off.getContext('2d'),im=x.createImageData(W,H);
+  for(let k=0;k<W*H;k++){const v=d[k];if(isNaN(v)){im.data.set([44,52,48,255],k*4);continue;}
+    const base=depthColor(v).map(c=>c*.35+30),s=Math.pow(S[k],1.6),hc=heatColor(S[k]),a=Math.min(1,s*1.25);
+    im.data.set([base[0]*(1-a)+hc[0]*a,base[1]*(1-a)+hc[1]*a,base[2]*(1-a)+hc[2]*a,255],k*4);}
+  x.putImageData(im,0,0);}
+function attachPanZoom(cv,st,draw,tap){const pts=new Map();let last=null,moved=0;
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=null;moved=0;});
+  cv.addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pts.size===0&&moved<8)tap(e);last=null;});
+  cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);last=null;});
+  cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const a=[...pts.values()];
+    if(a.length===1){const[x,y]=a[0];if(last&&last.n===1){st.ox+=x-last.x;st.oy+=y-last.y;moved+=Math.abs(x-last.x)+Math.abs(y-last.y);}last={n:1,x,y};}
+    else{const[x1,y1]=a[0],[x2,y2]=a[1];const mx=(x1+x2)/2,my=(y1+y2)/2,dd=Math.hypot(x2-x1,y2-y1);
+      if(last&&last.n===2){const r=cv.getBoundingClientRect(),cx=mx-r.left,cy=my-r.top,f=dd/last.d;
+        st.ox=cx-(cx-st.ox)*f+(mx-last.x);st.oy=cy-(cy-st.oy)*f+(my-last.y);st.s*=f;moved+=99;}last={n:2,x:mx,y:my,d:dd};}
+    draw();});
+  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,f=Math.exp(-e.deltaY*.0015);st.ox=cx-(cx-st.ox)*f;st.oy=cy-(cy-st.oy)*f;st.s*=f;draw();},{passive:false});
+  new ResizeObserver(()=>{fitFish();draw();}).observe(cv);}
+function fitFish(){const cv=$('#fmap'),st=fs.st;if(!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;st.s=Math.min(w/grid.W,h/grid.H)*.95;st.ox=(w-grid.W*st.s)/2;st.oy=(h-grid.H*st.s)/2;}
+function drawFish(){const cv=$('#fmap'),st=fs.st;if(!fs.off||!grid)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+  if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr;}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+  x.fillStyle='#2c3430';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=st.s<2;x.drawImage(fs.off,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
+  if(mp.cimg)x.drawImage(mp.cimg,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
+  if(fs.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(st.ox+fs.tap[0]*st.s,st.oy+fs.tap[1]*st.s,7,0,7);x.stroke();}
+  if(me&&me.at&&!me.at.out){const px=st.ox+me.at.gx*st.s,py=st.oy+me.at.gy*st.s;x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
+  x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,128,40);const g=x.createLinearGradient(14,0,128,0);g.addColorStop(0,'rgb(40,90,200)');g.addColorStop(.5,'rgb(255,200,40)');g.addColorStop(1,'rgb(255,60,40)');
+  x.fillStyle=g;x.fillRect(14,30,116,8);x.fillStyle='#fff';x.font='11px -apple-system,sans-serif';x.fillText('less likely   →   more likely',14,24);}
+function spotRating(gx,gy){const ix=gx|0,iy=gy|0;if(ix<0||iy<0||ix>=grid.W||iy>=grid.H)return null;const k=iy*grid.W+ix,v=grid.d[k];if(isNaN(v))return{land:true};
+  const t=fishTime(),Lt=lightAt(t),cur=SPECIES.find(s=>s.id===fs.sp),out=[];
+  for(const sp of fishList()){const S=fishScore(sp,Lt);out.push({sp,p:pctRank(S[k]),a:activity(sp,Lt).v});}
+  fishScore(cur,Lt); return{depth:v,list:out.sort((a,b)=>b.p*(.5+b.a)-a.p*(.5+a.a))};}
+const pLabel=p=>p>=.95?'top 5%':p>=.85?'top 15%':p>=.65?'good':p>=.4?'fair':'unlikely';
+function tapFish(e){const r=$('#fmap').getBoundingClientRect(),st=fs.st,gx=(e.clientX-r.left-st.ox)/st.s,gy=(e.clientY-r.top-st.oy)/st.s;const R=spotRating(gx,gy);if(!R)return;
+  fs.tap=[gx,gy];if(R.land){$('#fTap').textContent='Land / not mapped';drawFish();return;}
+  const sp=R.list.find(o=>o.sp.id===fs.sp)||R.list[0];
+  $('#fTap').innerHTML=`<big>${R.depth.toFixed(0)} ft</big> · ${sp.sp.name}: <b>${pLabel(sp.p)}</b> spot · best here now: ${R.list[0].sp.name}`;drawFish();}
+function fishList(){const L=FISHDB?.lakes?.[lake.id]?.dnr||{};return SPECIES.filter(s=>L[s.dnr]);}
+async function fishWeather(){const key='fx_'+lake.id;let w=store.get(key,null);
+  if(!(w&&Date.now()-w.t<45*6e4)&&navigator.onLine!==false){try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lake.center.lat.toFixed(4)}&longitude=${lake.center.lon.toFixed(4)}&hourly=cloud_cover,surface_pressure,temperature_2m&past_days=1&forecast_days=2&temperature_unit=fahrenheit&timezone=America%2FChicago`;
+    const j=await (await fetch(u)).json();if(j.hourly){w={t:Date.now(),h:j.hourly};store.set(key,w);}}catch(e){}}
+  fs.wx=w?w.h:null;fs.wxT=w?w.t:null;}
+async function buildFish(){
+  if(!FISHDB){try{FISHDB=await (await fetch('fish.json')).json();}catch(e){FISHDB={lakes:{}};}}
+  fishPrep(); fs.tap=null; const list=fishList(); if(!list.find(s=>s.id===fs.sp)&&list[0])fs.sp=list[0].id;
+  if(!fs.init){fs.init=1;attachPanZoom($('#fmap'),fs.st,drawFish,tapFish);}
+  fitFish(); await fishWeather(); renderFish();
+}
+function renderFish(){
+  if(!grid||!fs.brk)return;const t=fishTime(),Lt=lightAt(t),list=fishList(),sp=SPECIES.find(s=>s.id===fs.sp);if(!sp)return;
+  buildFishImg(sp,Lt);drawFish();
+  const ac=activity(sp,Lt),A=resolveBand(sp.low),B=resolveBand(sp.day),low=Math.min(1,Lt.tw+Lt.night);
+  const band=low>.5?A:B, bandTxt=band.hi>=99?`${band.lo.toFixed(0)}+ ft (deepest water here: ${grid.max.toFixed(0)} ft)`:`${band.lo.toFixed(0)}–${band.hi.toFixed(0)} ft`;
+  const prefBrk=(low>.5?sp.low:sp.day).brk>=1?'on and along drop-offs':(low>.5?sp.low:sp.day).flat>=.8?'on flats and gentle slopes':'on weed flats and edges';
+  const day=localDate(new Date(t)),stt=sunTimes(day,lake.center.lat,lake.center.lon);
+  const phase=Lt.night?'Night':Lt.tw>.35?(new Date(t).getHours()<12?'Dawn':'Dusk'):Lt.day>.5?'Daylight':'Low light';
+  const lvl=v=>v>=.75?'Hot':v>=.5?'Good':v>=.28?'Fair':'Slow';
+  const nowMin=(()=>{const d=new Date(t);return d.getHours()*60+d.getMinutes();})();
+  // best windows today for this species (by activity)
+  const d0=new Date(day+'T00:00:00').getTime();let best=[];for(let m=0;m<1440;m+=20){best.push([m,activity(sp,lightAt(d0+m*6e4)).v]);}
+  const mxA=Math.max(...best.map(b=>b[1]));const win=[];let cur=null;for(const[m,v]of best){if(v>=mxA*.8){if(cur&&m-cur[1]<=20){cur[1]=m+20;}else{if(cur)win.push(cur);cur=[m,m+20];}}}if(cur)win.push(cur);
+  const mm=m=>hm(d0+m*6e4);
+  const di=FISHDB?.lakes?.[lake.id]||{};
+  const id=iceDays();
+  $('#fishPanel').innerHTML=`
+  <div class="chips">${list.map(s=>`<button data-sp="${s.id}" class="${s.id===fs.sp?'on':''}">${s.name}</button>`).join('')}</div>
+  <div class="card"><div class="row"><h3 style="margin:0">${sp.name} · ${phase} ${fs.live?'(live)':''}</h3><span class="muted">${hm(t)}</span></div>
+   <div class="row" style="margin-top:4px"><div class="big" style="font-size:26px">${lvl(ac.v)}</div><div class="muted" style="text-align:right">activity ${Math.round(ac.v*100)}/100</div></div>
+   <div class="meter"><i style="width:${Math.round(ac.v*100)}%"></i></div>
+   <div class="muted">Most likely ${bandTxt}, ${prefBrk}. Red on the map = best odds right now.${ac.notes.length?' '+ac.notes.join(' · ').replace(/^./,c=>c.toUpperCase())+'.':''}${Lt.w.ok?` ${Math.round(Lt.cloud*100)}% cloud.`:' No live weather saved, using time of day only.'}</div></div>
+  <div class="card"><h3>Time</h3>
+   <div class="row"><input type="range" id="fMin" min="0" max="1435" step="5" value="${nowMin}" style="flex:1;width:auto"> <button class="act" id="fLive" style="padding:6px 10px;${fs.live?'':'background:#23445c;color:var(--ink)'}">Live</button></div>
+   <div class="muted">Sunrise ${hm(stt.rise)} · sunset ${hm(stt.set)}. Best ${sp.name.toLowerCase()} windows today: <b>${win.map(w=>mm(w[0])+'–'+mm(Math.min(1435,w[1]))).join(', ')}</b>. Drag to see how they move through the day.</div></div>
+  <div class="card"><h3>How ${sp.name.toLowerCase()} behave in winter</h3><div class="muted">${sp.why}${(sp.id==='pike'||sp.id==='bluegill'||sp.id==='lmb'||sp.id==='musky')?` In ${lake.name} (${di.clarity||'stained'} water) weeds are assumed to grow to about ${di.weedMaxFt||9} ft.`:''}</div></div>
+  <div class="card"><h3>Fish in ${lake.name} (DNR)</h3><table class="sp">${Object.entries(di.dnr||{}).map(([k,v])=>`<tr><td>${k}${k==='Panfish'?' <span class="muted">(bluegill, crappie, perch)</span>':''}</td><td style="text-align:right" class="muted">${v}</td></tr>`).join('')}</table></div>
+  <div class="card"><h3>How the odds are worked out</h3><div class="muted">A habitat model, not a fish finder. Each square of the lake gets a score from its depth (traced DNR map), how steep the bottom is there (drop-offs vs flats), and each species' known winter habits, which shift between low light and full daylight. Activity uses the sun's height for this lake, cloud cover and the 6-hour air-pressure trend from Open-Meteo${fs.wxT?' (saved '+Math.max(0,Math.round((Date.now()-fs.wxT)/6e4))+' min ago)':''}, and how long the lake has been iced${id!=null?` (${id} days)`:''}. It can't see weeds, rock, wood, springs or fishing pressure, so use it to pick where to drill first, then let your flasher decide. Late in winter the deepest holes of shallow flowages can run low on oxygen, so those are scored down after about 60 days of ice.</div></div>`;
+  $('#fishPanel').querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{fs.sp=b.dataset.sp;fs.key='';fs.tap=null;$('#fTap').textContent='Tap the map to rate a spot';renderFish();});
+  const r=$('#fMin');r.oninput=()=>{fs.live=false;fs.min=+r.value;const T=fishTime(),L2=lightAt(T);buildFishImg(sp,L2);drawFish();};
+  r.onchange=()=>renderFish();
+  $('#fLive').onclick=()=>{fs.live=true;fs.min=null;renderFish();};
+  clearInterval(fs.timer);if(fs.live)fs.timer=setInterval(()=>{if($('#vfish').classList.contains('active')&&fs.live)renderFish();},120000);
 }
 
 // ---------- Info ----------
@@ -344,14 +554,14 @@ function renderInfo(){
   $('#info').innerHTML=`<div class="card"><h3>${l.name} · ${l.county} County</h3>
   DNR water body ID ${l.wbic}. DNR lists ${l.dnrAcres} acres, max depth ${l.dnrMaxFt} ft.</div>
   <div class="card"><h3>Where the depths come from</h3><div class="muted">Traced from the Wisconsin DNR's ${l.surveyYear} sonar lake survey map (scanned paper sheets), lined up to the DNR's current 1:24,000 shoreline so sizes and positions are true to scale. Depth lines were read at their printed values (5 ft steps); the bottom between lines is interpolated, so expect ±2–3 ft between lines and more where the old map had no lines. Model max depth ${l.modelMaxFt.toFixed(0)} ft (DNR: ${l.dnrMaxFt} ft) — the very deepest holes and the steepest drop-offs come out a little softened, and shallow flats near shore read a bit shallower than the DNR's survey stats.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the sheets I could line up, so depths there are a rough guess from nearby lines.`:''} The lake bottom can have shifted since ${l.surveyYear}. Not for navigation.</div></div>
-  <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate needs signal once to fetch weather; it then keeps the last copy.</div></div>
+  <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate and the Fish tab's live weather need signal once; they then keep the last copy (the Fish tab still works offline from the time of day).</div></div>
   <div class="card"><h3>Add to Home Screen</h3><div class="muted">In Safari tap Share → Add to Home Screen. It opens full-screen like an app.</div></div>`;
 }
 
 // ---------- tabs / boot ----------
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===b.dataset.v));
-  if(b.dataset.v==='vmap'){fitMap();drawMap();} if(b.dataset.v==='v3d')draw3D(); if(b.dataset.v==='vice')renderIce();});
+  if(b.dataset.v==='vmap'){fitMap();drawMap();} if(b.dataset.v==='v3d')draw3D(); if(b.dataset.v==='vice')renderIce(); if(b.dataset.v==='vfish'){fitFish();renderFish();}});
 (async()=>{
   LAKES=await (await fetch('lakes.json')).json();
   const sel=$('#lakeSel'); sel.innerHTML=LAKES.map(l=>`<option value="${l.id}" ${l.ready?'':'disabled'}>${l.name}${l.ready?'':' (coming soon)'}</option>`).join('');

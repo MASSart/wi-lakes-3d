@@ -1,8 +1,8 @@
 // Offline cache for WI Lakes 3D. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v3';
+const VERSION = 'wi-lakes-v4';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png',
-  'lakes.json',
+  'lakes.json', 'fish.json',
   'mohawksin.json', 'mohawksin.png', 'mohawksin_c.png',
   'spirit.json', 'spirit.png', 'spirit_c.png',
   'nokomis.json', 'nokomis.png', 'nokomis_c.png', 'nokomis_u.png'

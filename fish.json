@@ -1,0 +1,8 @@
+{
+  "source": "Wisconsin DNR Lake Pages (apps.dnr.wi.gov/lakes/lakepages), fish abundance checked Dec 2026",
+  "lakes": {
+    "nokomis":   {"clarity": "stained", "weedMaxFt": 9,  "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}},
+    "mohawksin": {"clarity": "low",     "weedMaxFt": 7,  "dnr": {"Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Panfish": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
+    "spirit":    {"clarity": "stained", "weedMaxFt": 9,  "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}}
+  }
+}
