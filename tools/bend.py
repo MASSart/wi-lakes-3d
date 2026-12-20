@@ -5,7 +5,7 @@ lid=sys.argv[1]; cfg=run.prep(lid); w=cfg['wbic']; hy=json.load(open(f'/home/cla
 for p in cfg.get('pages',B.pages(w)):
     g=B.scan(w,p); M=np.load(f'/home/claude/work/hydro/{w}_p{p}_M.npy')
     tl=list(rings(hy['lake'])); ext=max(np.ptp(np.vstack(tl),0)); T=np.vstack([densify(r,ext/800) for r in tl])
-    tp=tps.fit(g,M,T); json.dump(tp,open(f'/home/claude/work/hydro/{w}_p{p}_tps.json','w'))
+    bold=int(cfg.get('bold',0)); R=float(cfg.get('bendR',40)); tp=tps.fit(g,M,T,R=R,bold=bold); json.dump(tp,open(f'/home/claude/work/hydro/{w}_p{p}_tps.json','w'))
     P=np.array(tp['P']); D=np.array(tp['D'])
     # quality: distance of bent shoreline to ink
     dark=(g<128).astype(np.uint8); dt=cv2.distanceTransform(1-dark,cv2.DIST_L2,3)

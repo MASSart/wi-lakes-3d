@@ -1,0 +1,26 @@
+{
+ "id": "silver",
+ "name": "Silver Lake",
+ "county": "Lincoln",
+ "wbic": 1017400,
+ "dnrAcres": 80.0,
+ "dnrMaxFt": 39.0,
+ "surveyYear": 1940,
+ "grid": {
+  "file": "silver.png",
+  "w": 381,
+  "h": 463,
+  "x0": -9977344.396,
+  "y0": 5686985.428,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.409564257491056,
+  "lon": -89.62313901216943
+ },
+ "modelMaxFt": 38.0,
+ "modelAcres": 79.96604383201284,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

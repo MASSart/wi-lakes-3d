@@ -22,6 +22,9 @@
     "pine":          {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Northern Pike": "Abundant", "Panfish": "Common", "Walleye": "Common", "Musky": "Present", "Largemouth Bass": "Present"}},
     "wood":          {"clarity": "low", "weedMaxFt": 5, "dnr": {"Panfish": "Abundant", "Largemouth Bass": "Abundant"}},
     "jerseycity":    {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Panfish": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present"}},
-    "rice":          {"clarity": "stained", "weedMaxFt": 10, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}}
+    "rice":          {"clarity": "stained", "weedMaxFt": 10, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Common", "Walleye": "Common", "Musky": "Present", "Smallmouth Bass": "Present"}},
+    "muskellunge":   {"clarity": "stained", "weedMaxFt": 9, "dnr": {"Largemouth Bass": "Common", "Northern Pike": "Common", "Musky": "Present", "Panfish": "Present", "Walleye": "Present"}},
+    "silver":        {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Walleye": "Common", "Panfish": "Present", "Largemouth Bass": "Present", "Northern Pike": "Present"}},
+    "clear":         {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Northern Pike": "Present", "Walleye": "Present"}}
   }
 }

@@ -1,0 +1,26 @@
+{
+ "id": "clear",
+ "name": "Clear Lake",
+ "county": "Lincoln",
+ "wbic": 1555400,
+ "dnrAcres": 259.0,
+ "dnrMaxFt": 45.0,
+ "surveyYear": 1941,
+ "grid": {
+  "file": "clear.png",
+  "w": 701,
+  "h": 656,
+  "x0": -9988994.482,
+  "y0": 5706685.049,
+  "px": 3.044,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.53224863696902,
+  "lon": -89.7225121802561
+ },
+ "modelMaxFt": 45.0,
+ "modelAcres": 260.1452465531971,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

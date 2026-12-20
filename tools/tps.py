@@ -2,9 +2,11 @@
 import numpy as np, cv2, json, math, os
 from scipy.interpolate import RBFInterpolator
 from georef import apply
-def fit(gray, M, target_pts, iters=4, R=40, thick=True):
+def fit(gray, M, target_pts, iters=4, R=40, thick=True, bold=0):
     dark=(gray<128).astype(np.uint8)
-    if thick:
+    if bold:
+        dark=cv2.morphologyEx(dark,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(bold,bold)))
+    elif thick:
         t=cv2.morphologyEx(dark,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))
         if t.sum()>0.2*dark.sum()*0.1: dark=t
     dt,lab=cv2.distanceTransformWithLabels(1-dark,cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)

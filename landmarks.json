@@ -321,6 +321,33 @@
     "lon": -89.76539996,
     "note": "Gravel carry-in. Run by Town of Nokomis. Located at the intersection of Hwy Y and Camp Rice Point Road."
    }
+  ],
+  "muskellunge": [
+   {
+    "type": "landing",
+    "name": "Muskellunge Lake Access 1",
+    "lat": 45.53263831,
+    "lon": -89.67980113,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Bradley. Located at the end of Cottage Road."
+   }
+  ],
+  "silver": [
+   {
+    "type": "landing",
+    "name": "Silver Lake Access",
+    "lat": 45.40951384,
+    "lon": -89.62755571,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Skanawan. Located at the end of West Silver Lake Road."
+   }
+  ],
+  "clear": [
+   {
+    "type": "dam",
+    "name": "Robert Stebbins Dam",
+    "lat": 45.527455,
+    "lon": -89.715247,
+    "note": "Small dam owned by Rust, Charles. Current near a dam keeps ice thin or open, so stay well back."
+   }
   ]
  }
 }
