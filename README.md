@@ -41,6 +41,7 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 | Muskellunge Lake | 1938, 1 sheet | 160 / 162 | 26 / 26 ft |
 | Silver Lake | 1940, 1 sheet | 80 / 80 | 39 / 38 ft |
 | Clear Lake | 1941, 1 sheet | 259 / 260 | 45 / 45 ft |
+| Willow Flowage | 1983, 4 sheets | 4,217 / 4,402 | 30 / 30 ft |
 
 Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 
@@ -49,7 +50,7 @@ Lake Alice is listed as coming soon: the DNR has no contour map for it, so there
 ## How the depths were made
 The 1938–41 hand-drawn WPA maps (Muskellunge, Silver, Clear and others) were lined up by matching the whole lake shape drawn on the map to the GPS outline, then gently bent so the old shoreline lands on today's.
 
-Multi-sheet flowages (Jersey City, Rice River) were lined up using the section corners printed on the DNR sheets, matched to their GPS positions in the DNR's Public Land Survey section layer, so every sheet lands in its true place.
+Multi-sheet flowages (Jersey City, Rice River, Willow) were lined up using the section corners printed on the DNR sheets, matched to their GPS positions in the DNR's Public Land Survey section layer, so every sheet lands in its true place.
 
 Lakes added Dec 20 2026 (Bridge, Crystal, Deer, Halfmoon, Clara, Manson): the scanned DNR map was lined up to the DNR shoreline automatically (and, for the 1939 WPA maps of Lake Clara and Manson Lake, gently bent to it, since those hand-drawn maps are stretched in places). Each printed depth line was then given its printed value, and the bottom between lines was filled with a smooth surface. Spot soundings on the maps (like "X 14'") set the deepest points. For the bigger lakes with many tightly packed lines (Crescent, Squash, Seven Island, Bearskin, Little Bearskin, Pesobic), line values were assigned by counting lines in from the shore and checked against the printed labels, so small areas may be off by one line (5 ft).
 

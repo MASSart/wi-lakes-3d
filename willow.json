@@ -1,0 +1,26 @@
+{
+ "id": "willow",
+ "name": "Willow Flowage",
+ "county": "Oneida",
+ "wbic": 1528300,
+ "dnrAcres": 4217.0,
+ "dnrMaxFt": 30.0,
+ "surveyYear": 1983,
+ "grid": {
+  "file": "willow.png",
+  "w": 634,
+  "h": 700,
+  "x0": -10012302.199,
+  "y0": 5742650.864,
+  "px": 18.423,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.71961230242847,
+  "lon": -89.88119936271929
+ },
+ "modelMaxFt": 30.0,
+ "modelAcres": 4401.97740443727,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

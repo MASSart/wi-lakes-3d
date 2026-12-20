@@ -138,6 +138,12 @@
   "ready": true
  },
  {
+  "id": "willow",
+  "name": "Willow Flowage",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
   "id": "wood",
   "name": "Wood Lake",
   "county": "Taylor",

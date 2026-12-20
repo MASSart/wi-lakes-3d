@@ -348,6 +348,43 @@
     "lon": -89.715247,
     "note": "Small dam owned by Rust, Charles. Current near a dam keeps ice thin or open, so stay well back."
    }
+  ],
+  "willow": [
+   {
+    "type": "landing",
+    "name": "Willow Flowage Access 1",
+    "lat": 45.71283924,
+    "lon": -89.84543819,
+    "note": "Concrete ramp, 2 lanes, parking for 21-25 trailers. Run by Forester. Located by the dam off of Willow Dam Road."
+   },
+   {
+    "type": "landing",
+    "name": "Sportsmans Landing",
+    "lat": 45.71339805,
+    "lon": -89.93529559,
+    "note": "Concrete ramp, 1 lane, parking for 1-5 trailers. Run by Forester. Located at the end of an unnamed, one lane road, off Flowage Road, approximately two miles north of the Willow Road and Flowage Road intersection."
+   },
+   {
+    "type": "landing",
+    "name": "McCord Landing",
+    "lat": 45.70366508,
+    "lon": -89.93424608,
+    "note": "Unimproved ramp, 1 lane, parking for 1-5 trailers. Run by Forester. Located at the end of McCord Road."
+   },
+   {
+    "type": "landing",
+    "name": "Willow Reservoir Access 2",
+    "lat": 45.71608888,
+    "lon": -89.84617915,
+    "note": "Concrete panels ramp, 1 lane, parking for 11-15 trailers. Run by Forester. Located off of Willow Dam Road, north of Access 1."
+   },
+   {
+    "type": "dam",
+    "name": "Willow Reservoir Dam",
+    "lat": 45.712421,
+    "lon": -89.844701,
+    "note": "Large dam owned by Wisconsin Valley Improvement Company. Current near a dam keeps ice thin or open, so stay well back."
+   }
   ]
  }
 }
