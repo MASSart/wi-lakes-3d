@@ -142,7 +142,7 @@ async function loadLake(id){
   for(let i=0;i<W*H;i++){const v=id1.data[i*4];d[i]=v===255?NaN:v/meta.grid.scale;}
   let c=null;try{const id2=await loadImageData(`${id}_c.png`);c=new Uint8Array(W*H);for(let i=0;i<W*H;i++)c[i]=id2.data[i*4]>127?1:0;}catch(e){}
   let u=null;if(meta.unsurveyedAcres){try{const id3=await loadImageData(`${id}_u.png`);u=new Uint8Array(W*H);for(let i=0;i<W*H;i++)u[i]=id3.data[i*4]>127?1:0;}catch(e){}}
-  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[]; CHMASK=null;
+  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[]; CHMASK=null; CH_ON=true;
   if(!LMDB){try{LMDB=await (await fetch('landmarks.json')).json();}catch(e){LMDB={lakes:{}};}}
   lms=(LMDB.lakes[id]||[]).map(m=>{const[X,Y]=toMerc(m.lat,m.lon);return{...m,gx:(X-meta.grid.x0)/meta.grid.px,gy:(meta.grid.y0-Y)/meta.grid.px};});
   store.set('lastLake',id);
@@ -348,9 +348,9 @@ function drawChannel(x,ox,oy,s){ if(!lake||!lake.channel||!showCh())return;
   path();x.strokeStyle='rgba(255,40,90,.28)';x.lineWidth=Math.max(6,lake.channel.widthPx*s);x.stroke();
   path();x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=4;x.stroke();
   path();x.strokeStyle='#ff2d6f';x.lineWidth=2.5;x.setLineDash([8,6]);x.stroke();x.restore();}
-const showCh=()=>store.get('showCh',true);
+let CH_ON=true; const showCh=()=>CH_ON;   // not saved: turns back on for every lake and every time the app opens
 function syncChToggles(){document.querySelectorAll('.chChip').forEach(c=>c.style.display=lake&&lake.channel?'':'none');
-  document.querySelectorAll('.chTog').forEach(t=>{t.checked=showCh(); if(!t.dataset.w){t.dataset.w=1;t.addEventListener('change',()=>{store.set('showCh',t.checked);syncChToggles();
+  document.querySelectorAll('.chTog').forEach(t=>{t.checked=showCh(); const lb=t.parentElement; if(lb){let n=lb.querySelector('.chOff'); if(!n){n=document.createElement('b');n.className='chOff';n.style.cssText='color:var(--warn);margin-left:4px';lb.appendChild(n);} n.textContent=showCh()?'':'hidden';} if(!t.dataset.w){t.dataset.w=1;t.addEventListener('change',()=>{CH_ON=t.checked;syncChToggles();
     drawMap();drawFish();build3D(true); if(window.redrawIce)window.redrawIce();});}});}
 
 // ---------- GPS ----------
