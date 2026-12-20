@@ -7,6 +7,7 @@ An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wi
 - **3D Bottom**: spin and zoom a 3D model of the lake bottom.
 - **Depth Map**: color depth map with 5 ft lines; tap to read the depth, GPS dot shows where you are.
 - **Ice**: estimated ice thickness from recent weather (modified Stefan equation, USACE coefficients), caution zones for current, and a way to calibrate with your own drilled measurement. **An estimate only — always drill and check.**
+- **Ice map**: estimated ice thickness across the whole lake, colored by safety band, with a slider to step day by day from freeze-up into the 7-day forecast. Deep water starts later, current and dam areas grow slower.
 - **Fish**: the fish the DNR lists for each lake, and a live map of where each species is most likely to be right now (depth, drop-offs vs flats, sun height, cloud, pressure trend, days of ice). Drag the time slider to see them move through the day. A habitat model to pick where to drill first, not a fish finder.
 - **Lake type**: the DNR's hydrologic type (spring, seepage, drainage or drained) on the About tab.
 - **Landings & dams**: DNR public boat landings and the dam on each lake, on the Depth Map and Fish maps. Tap one for details; the About tab lists them with directions.

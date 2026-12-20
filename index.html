@@ -391,10 +391,64 @@ async function renderIce(){
   <div class="card warn"><h3>Caution zones (orange stripes on the Depth Map)</h3><div class="big">${fmt(rlo)}–${fmt(rhi)} in</div>
   <div class="muted">Marked from the map: narrows, river inlets and outlets, the dam outlet, and around bridges and causeways — places with current under the ice. Also be wary along the old river channel (the deep line on the 3D view). These are often far thinner than the estimate — or open. Stay well clear of the dams.</div></div>
   ${iceStart?ADJ:''}
+  ${iceStart?`<div class="card"><h3>Ice map</h3><div class="muted" style="margin-bottom:6px">Estimated thickness across the lake. Drag to move through the days since freeze-up and into the 7-day forecast.</div>
+   <canvas id="iceMap" style="width:100%;border-radius:8px;background:#06121b;image-rendering:auto"></canvas>
+   <input type="range" id="iceDay" style="width:100%;margin-top:8px">
+   <div id="iceDayLbl" style="display:flex;justify-content:space-between;align-items:baseline"></div>
+   <div style="display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px">${ICE_BANDS.map(b=>`<span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;background:rgb(${b.c})"></span> ${b.t}</span>`).join('')}</div>
+   <div class="muted" style="margin-top:8px">Built from the low-end estimate. Deep water freezes over later than shallow bays, so it starts behind; spots with current (narrows, inlets, outlets, near dams) grow ice at about half the rate and thin out the ice around them.${lake.hydroType==='SPRING'?' This is a spring lake, so everything is shaded a bit thinner, but the springs themselves are not on the map.':''} It can't see springs, pressure ridges or slush. <b>Drill and check.</b></div></div>`:''}
   <div class="card"><h3>Next 7 days</h3>Low-end estimate moves to about <b>${fmt(flo)} in</b> by ${D.time[D.time.length-1]} if the forecast holds.</div>
   <div class="card"><h3>How this is worked out</h3><div class="muted">Modified Stefan equation used by the U.S. Army Corps of Engineers: thickness (in) = C × √(accumulated freezing degree-days, °F). C ≈ 0.6–0.8 for a lake with little snow, 0.5–0.7 with snow, and 0.3–0.5 for rivers/current. Daily temperatures from Open-Meteo for the lake's location, saved ${age<1?'just now':age+' h ago'}. Freeze-up is estimated from a lake-cooling model (the water lags the air by about a week, longer for deeper lakes; once it has cooled to about 39 °F a short cold, calm spell skims it over) unless you enter the date. Early-season ice, ice after a thaw, and slushy snow-ice are usually weaker than the number suggests.</div></div>`;
+  if(iceStart) setupIceMap(D,iceStart,mean,th,Clake[0],Criver[0]);
   $('#saveIce').onclick=()=>{const o={iceOn:$('#iceOn').value||null,meas:parseFloat($('#meas').value)||null,measDate:$('#measDate').value||null};store.set('ice_'+lake.id,o);renderIce();toast('Saved');};
   $('#clearIce').onclick=()=>{store.set('ice_'+lake.id,{});renderIce();};
+}
+
+// ---------- Ice map: estimated thickness across the lake, with a day slider ----------
+const ICE_BANDS=[{max:2,c:'120,20,30',t:'under 2" stay off'},{max:4,c:'220,70,40',t:'2–4"'},{max:6,c:'235,190,60',t:'4–6" walking'},
+ {max:8,c:'150,210,90',t:'6–8"'},{max:12,c:'60,170,110',t:'8–12" sled / ATV'},{max:999,c:'40,130,170',t:'12"+'}];
+let ICEDIST=null; // per-lake: distance (m) to the nearest caution zone
+function cautionDist(){
+  if(ICEDIST&&ICEDIST.id===lake.id)return ICEDIST.d;
+  const W=grid.W,H=grid.H,d=new Float32Array(W*H),INF=1e9,px=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180);
+  for(let i=0;i<W*H;i++)d[i]=caution&&caution[i]?0:INF;
+  const a=1,b=1.4142;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;let v=d[k];
+    if(x>0)v=Math.min(v,d[k-1]+a); if(y>0){v=Math.min(v,d[k-W]+a); if(x>0)v=Math.min(v,d[k-W-1]+b); if(x<W-1)v=Math.min(v,d[k-W+1]+b);} d[k]=v;}
+  for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const k=y*W+x;let v=d[k];
+    if(x<W-1)v=Math.min(v,d[k+1]+a); if(y<H-1){v=Math.min(v,d[k+W]+a); if(x<W-1)v=Math.min(v,d[k+W+1]+b); if(x>0)v=Math.min(v,d[k+W-1]+b);} d[k]=v;}
+  for(let i=0;i<W*H;i++)d[i]*=px;
+  ICEDIST={id:lake.id,d}; return d;
+}
+function setupIceMap(D,iceStart,mean,th,C,Cr){
+  const cv=$('#iceMap'),sl=$('#iceDay'); if(!cv||!grid)return;
+  const W=grid.W,H=grid.H; cv.width=W; cv.height=H;
+  const ctx=cv.getContext('2d'), img=ctx.createImageData(W,H), dist=cautionDist();
+  const spring=lake.hydroType==='SPRING'?0.9:1, today=localDate();
+  // freezing degree-days since ice-on, for each day
+  const days=[],A=[]; let a=0;
+  for(let i=0;i<D.time.length;i++){ if(D.time[i]<iceStart)continue; a=Math.max(0,a+32-mean(i)); days.push(D.time[i]); A.push(a); }
+  if(!days.length)return;
+  sl.min=0; sl.max=days.length-1; sl.step=1; let ti=days.indexOf(today); if(ti<0)ti=days.length-1; sl.value=ti;
+  const band=h=>{for(const b of ICE_BANDS) if(h<b.max) return b.c.split(',').map(Number); return [40,130,170];};
+  function draw(){
+    const k=+sl.value, Ak=A[k]; let n=0,ok=0;
+    for(let i=0;i<W*H;i++){const dpt=grid.d[i]; const o=i*4;
+      if(isNaN(dpt)){img.data[o+3]=0;continue;}
+      // deep water skims over later: up to ~60 °F-days behind in the deepest basins
+      const lag=60*Math.min(1,Math.max(0,(dpt-5)/30)), Al=Math.max(0,Ak-lag);
+      let h=th(C,Al)*spring;
+      const dm=dist[i];
+      if(dm<250){const hr=th(Cr,Al)*spring, f=dm<=0?1:Math.max(0,1-dm/250); h=h*(1-f)+hr*f;}
+      if(Al<=0)h=0;
+      const c=band(h); img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255; n++; if(h>=4)ok++;}
+    ctx.putImageData(img,0,0);
+    // landings and dams as small markers
+    for(const m of lms){ctx.beginPath();ctx.arc(m.gx,m.gy,Math.max(3,W/120),0,7);ctx.fillStyle=m.type==='dam'?'#ff5a5a':'#fff';ctx.fill();ctx.lineWidth=Math.max(1,W/400);ctx.strokeStyle='#000';ctx.stroke();}
+    const d=days[k], fut=d>today;
+    $('#iceDayLbl').innerHTML=`<span><b>${new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</b>${d===today?' · today':fut?' · forecast':''}</span><span class="muted">${Math.round(100*ok/Math.max(1,n))}% of lake 4"+</span>`;
+  }
+  sl.oninput=draw; draw();
 }
 
 // ---------- Fish: where they're likely to be right now ----------
