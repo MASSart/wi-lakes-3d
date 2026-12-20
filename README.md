@@ -2,7 +2,7 @@
 
 Wisconsin ice fishing: 3D lake bottoms from DNR maps. (Formerly WI Lakes 3D.)
 
-An iPhone web app (add it to your Home Screen from Safari) for ice fishing on Wisconsin lakes:
+A phone web app for iPhone and Android (add it to your Home Screen from Safari on iPhone, or Chrome's ⋮ menu → Install app on Android) for ice fishing on Wisconsin lakes:
 
 - **3D Bottom**: spin and zoom a 3D model of the lake bottom.
 - **Depth Map**: color depth map with 5 ft lines; tap to read the depth, GPS dot shows where you are.

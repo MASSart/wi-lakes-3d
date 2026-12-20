@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b1a26">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WISice">
-<meta name="theme-color" content="#0b1a26">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>WISice</title>
@@ -140,7 +141,7 @@ function depthAtMerc(X,Y){ if(!grid)return null; const g=lake.grid;
 const gl3={};
 function initGL(){
   const cv=$('#gl'); const gl=cv.getContext('webgl2',{antialias:true});
-  if(!gl){toast('3D needs WebGL2 (iOS 15+)');return false;}
+  if(!gl){toast('3D needs WebGL2 (iOS 15+ or a recent Chrome)');return false;}
   gl3.gl=gl; gl3.cv=cv;
   const vs=`#version 300 es
   in vec3 p; in vec3 n; in vec3 c; uniform mat4 M; out vec3 vn; out vec3 vc; out float vz;
@@ -318,7 +319,7 @@ $('#gpsBtn').onclick=()=>{
   if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;me=null;$('#gpsBtn').classList.remove('on');updateMe();return;}
   if(!navigator.geolocation){toast('Location not available on this device');return;}
   watchId=navigator.geolocation.watchPosition(p=>{me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};$('#gpsBtn').classList.add('on');updateMe();},
-    err=>{toast(err.code===1?'Location permission was declined. You can allow it in Settings › Safari › Location.':'Could not get your location yet');},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+    err=>{toast(err.code===1?'Location permission was declined. Allow it in your browser\'s site settings (iPhone: Settings › Safari › Location).':'Could not get your location yet');},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
 };
 function updateMe(){
   if(me&&lake){const[X,Y]=toMerc(me.lat,me.lon);me.at=depthAtMerc(X,Y);}
@@ -653,7 +654,7 @@ function renderInfo(){
   <div class="card"><h3>Where the depths come from</h3><div class="muted">Traced from the Wisconsin DNR's ${l.surveyYear} lake survey map (scanned paper sheets), lined up to the DNR's current 1:24,000 shoreline so sizes and positions are true to scale. Depth lines were read at their printed values; the bottom between lines is interpolated, so expect ±2–3 ft between lines and more where the old map had no lines. Model max depth ${l.modelMaxFt.toFixed(0)} ft (DNR: ${l.dnrMaxFt} ft) — the very deepest holes and the steepest drop-offs come out a little softened, and shallow flats near shore read a bit shallower than the DNR's survey stats.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the sheets I could line up, so depths there are a rough guess from nearby lines.`:''} The lake bottom can have shifted since ${l.surveyYear}. Not for navigation.</div></div>
   ${lms.length?`<div class="card"><h3>Landings &amp; dams</h3><table class="sp">${lms.map(m=>`<tr><td>${m.type==='dam'?'🟧':'🟢'} <b>${m.name}</b><br><span class="muted">${m.note}</span></td><td style="text-align:right;vertical-align:top"><a href="https://maps.apple.com/?daddr=${m.lat},${m.lon}" style="color:var(--accent)">Directions</a></td></tr>`).join('')}</table><div class="muted" style="margin-top:6px">From the DNR's public boat access list. Landings can be unplowed in winter.</div></div>`:''}
   <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate and the Fish tab's live weather need signal once; they then keep the last copy (the Fish tab still works offline from the time of day).</div></div>
-  <div class="card"><h3>Add to Home Screen</h3><div class="muted">In Safari tap Share → Add to Home Screen. It opens full-screen like an app.</div></div>`;
+  <div class="card"><h3>Add to Home Screen</h3><div class="muted"><b>iPhone:</b> in Safari tap Share → Add to Home Screen.<br><b>Android:</b> in Chrome tap the ⋮ menu → Add to Home screen (or Install app). It opens full-screen like an app and works offline.</div></div>`;
 }
 
 // ---------- tabs / boot ----------
