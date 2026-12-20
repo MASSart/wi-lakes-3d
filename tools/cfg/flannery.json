@@ -1,0 +1,16 @@
+{
+ "id": "flannery",
+ "wbic": 985300,
+ "name": "Flannery Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815377",
+ "flowage": false,
+ "hydroType": "SEEPAGE",
+ "nt": 1,
+ "dnrAcres": 107.0,
+ "maxD": 35.0,
+ "county": "Oneida",
+ "fish": {
+  "Panfish": "Common",
+  "Largemouth Bass": "Common"
+ }
+}

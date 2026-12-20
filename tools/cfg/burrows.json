@@ -1,0 +1,17 @@
+{
+ "id": "burrows",
+ "wbic": 975000,
+ "name": "Burrows Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815345",
+ "flowage": false,
+ "hydroType": "SEEPAGE",
+ "nt": 1,
+ "dnrAcres": 149.0,
+ "maxD": 28.0,
+ "county": "Oneida",
+ "fish": {
+  "Panfish": "Abundant",
+  "Largemouth Bass": "Common",
+  "Musky": "Present"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "oneida",
+ "wbic": 1518200,
+ "name": "Oneida Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815701",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 255.0,
+ "maxD": 34.0,
+ "county": "Oneida",
+ "fish": {
+  "Musky": "Common",
+  "Panfish": "Common",
+  "Walleye": "Common",
+  "Largemouth Bass": "Present",
+  "Smallmouth Bass": "Present",
+  "Northern Pike": "Present"
+ },
+ "bold": 14,
+ "bendR": 194.9,
+ "minlen": 134,
+ "inkthr": 40,
+ "values": [
+  0,
+  5,
+  10,
+  15,
+  20,
+  25,
+  30
+ ],
+ "autovals": [
+  5,
+  10,
+  15,
+  20,
+  25,
+  30
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "id": "tug",
+ "wbic": 1482400,
+ "name": "Tug Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815661",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 151.0,
+ "maxD": 21.0,
+ "county": "Lincoln",
+ "fish": {
+  "Panfish": "Common",
+  "Northern Pike": "Common",
+  "Walleye": "Common",
+  "Musky": "Present",
+  "Largemouth Bass": "Present"
+ }
+}

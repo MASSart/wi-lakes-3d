@@ -46,6 +46,9 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Silver Lake | 1940, 1 sheet | 80 / 80 | 39 / 38 ft |
 | Clear Lake | 1941, 1 sheet | 259 / 260 | 45 / 45 ft |
 | Willow Flowage | 1983, 4 sheets | 4,217 / 4,402 | 30 / 30 ft |
+| East Horsehead Lake | 1941, 1 sheet | 191 / 195 | 27 / 27 ft |
+| West Horsehead Lake | 1941, 1 sheet | 145 / 148 | 23 / 23 ft |
+| Washburn Lake | 1940, 1 sheet | 85 / 86 | 27 / 27 ft |
 
 Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 

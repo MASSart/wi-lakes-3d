@@ -385,6 +385,25 @@
     "lon": -89.844701,
     "note": "Large dam owned by Wisconsin Valley Improvement Company. Current near a dam keeps ice thin or open, so stay well back."
    }
-  ]
+  ],
+  "easthorsehead": [
+   {
+    "type": "landing",
+    "name": "East Horsehead Lake Access",
+    "lat": 45.70061039,
+    "lon": -89.61437825,
+    "note": "Concrete plank ramp, 1 lane, parking for 1-5 trailers. Run by Town of Cassian. Located off Jimmy Lane, off Wild Rose Road."
+   }
+  ],
+  "westhorsehead": [
+   {
+    "type": "landing",
+    "name": "West Horsehead Lake Access",
+    "lat": 45.69586672,
+    "lon": -89.62860005,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Cassian. Located off Little Horsehead Landing Road."
+   }
+  ],
+  "washburn": []
  }
 }

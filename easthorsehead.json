@@ -1,0 +1,26 @@
+{
+ "id": "easthorsehead",
+ "name": "East Horsehead Lake",
+ "county": "Oneida",
+ "wbic": 1523000,
+ "dnrAcres": 191.0,
+ "dnrMaxFt": 27.0,
+ "surveyYear": 1941,
+ "grid": {
+  "file": "easthorsehead.png",
+  "w": 337,
+  "h": 700,
+  "x0": -9976042.71,
+  "y0": 5733873.462,
+  "px": 3.833,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.70016572641698,
+  "lon": -89.61110658227248
+ },
+ "modelMaxFt": 27.0,
+ "modelAcres": 194.65743101148288,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}

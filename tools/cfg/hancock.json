@@ -1,0 +1,19 @@
+{
+ "id": "hancock",
+ "wbic": 1517900,
+ "name": "Hancock Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815699",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 259.0,
+ "maxD": 22.0,
+ "county": "Oneida",
+ "fish": {
+  "Musky": "Common",
+  "Largemouth Bass": "Common",
+  "Northern Pike": "Common",
+  "Panfish": "Present",
+  "Walleye": "Present"
+ }
+}

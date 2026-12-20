@@ -1,0 +1,26 @@
+{
+ "id": "westhorsehead",
+ "name": "West Horsehead Lake",
+ "county": "Oneida",
+ "wbic": 1522900,
+ "dnrAcres": 145.0,
+ "dnrMaxFt": 23.0,
+ "surveyYear": 1941,
+ "grid": {
+  "file": "westhorsehead.png",
+  "w": 428,
+  "h": 701,
+  "x0": -9977548.36,
+  "y0": 5733167.052,
+  "px": 3.309,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.69744719401064,
+  "lon": -89.6233308349923
+ },
+ "modelMaxFt": 22.93172264099121,
+ "modelAcres": 147.55875064368013,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

@@ -1,0 +1,26 @@
+{
+ "id": "washburn",
+ "name": "Washburn Lake",
+ "county": "Oneida",
+ "wbic": 1178000,
+ "dnrAcres": 85.0,
+ "dnrMaxFt": 27.0,
+ "surveyYear": 1940,
+ "grid": {
+  "file": "washburn.png",
+  "w": 505,
+  "h": 556,
+  "x0": -9970551.786,
+  "y0": 5719803.36,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.61654054442244,
+  "lon": -89.55923533055699
+ },
+ "modelMaxFt": 27.0,
+ "modelAcres": 86.36739168641793,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

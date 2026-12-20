@@ -1,0 +1,29 @@
+{
+ "id": "swamp",
+ "wbic": 1522400,
+ "name": "Swamp Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815705",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 293.0,
+ "maxD": 8.0,
+ "county": "Oneida",
+ "fish": {
+  "Northern Pike": "Abundant",
+  "Panfish": "Common",
+  "Largemouth Bass": "Common",
+  "Walleye": "Present"
+ },
+ "bold": 14,
+ "bendR": 194.9,
+ "minlen": 134,
+ "inkthr": 40,
+ "values": [
+  0,
+  5
+ ],
+ "autovals": [
+  5
+ ]
+}

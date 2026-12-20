@@ -1,0 +1,18 @@
+{
+ "id": "longlake",
+ "wbic": 1001000,
+ "name": "Long Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815443",
+ "flowage": false,
+ "hydroType": "SEEPAGE",
+ "nt": 1,
+ "dnrAcres": 119.0,
+ "maxD": 64.0,
+ "county": "Lincoln",
+ "fish": {
+  "Panfish": "Common",
+  "Largemouth Bass": "Common",
+  "Northern Pike": "Common",
+  "Musky": "Present"
+ }
+}
