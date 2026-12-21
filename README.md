@@ -63,6 +63,8 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Gunlock Lake | 1970, 1 sheet | 264 / 271 | 26 / 26 ft |
 | Little Arbor Vitae Lake | 1976, 1 sheet | 480 / 552 | 32 / 30 ft |
 | Prairie Lake | Bud Chippewa sonar chart (no DNR map) | 59 / 60 | 10 / 12 ft |
+| Mercer Lake | 1974, 1 sheet | 255 / 260 | 23 / 23 ft |
+| Lake Julia | 1938, 1 sheet | 241 / 244 | 19 / 19 ft |
 
 Lake Alice: built from the Lake Alice Association's depth chart (1 ft lines), lined up to the GPS positions of the DNR boat landings and checked against the DNR shoreline. About 180 acres at the far east end weren't on the chart and are hatched as rough estimates.
 

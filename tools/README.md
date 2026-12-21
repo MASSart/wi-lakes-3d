@@ -11,6 +11,6 @@ Scripts used to turn DNR scanned lake maps into the app's depth grids (expects a
 `tomahawk_survey.json` lists every lake over 40 acres within 20 miles of Tomahawk and whether the DNR has a map for it.
 
 ## Where we left off (Dec 20 2026)
-- 38 lakes live. Not done: Tomahawk Lake (3 sheets; sheets 1 and 3 pinned by section corners in cfg/tomahawklake.json, sheet 2 has no clear corners), Squirrel and Katherine (multi-sheet), Carrol, Mercer, Twin, Julia, Garth, Currie, Birch, Swamp, Emma, Oneida, McCormick.
+- 42 lakes live (Prairie, Mercer and Julia added Dec 21 2026; Mercer needed an `init` box and merged shore lines split by distance from shore in mercer_fix.py). Not done: Tomahawk Lake (3 sheets; sheets 1 and 3 pinned by section corners in cfg/tomahawklake.json, sheet 2 has no clear corners), Squirrel and Katherine (multi-sheet), Carrol, Twin, Garth, Currie, Birch (georef + bend done, lines merged with weed-bed dots and shore hatching; needs hand splitting like Mercer), Swamp, Emma, Oneida, McCormick.
 - Surveys: tomahawk_survey.json, minocqua_survey.json. Skip Lac du Flambeau reservation lakes (tribal rules).
 - Each season: run stocking.py and regs.py to refresh stocking.json and regs.json; lakestats.py after adding lakes; channels.py for new river flowages.

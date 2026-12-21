@@ -90,6 +90,12 @@
   "ready": true
  },
  {
+  "id": "julia",
+  "name": "Lake Julia",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
   "id": "kawaguesaga",
   "name": "Kawaguesaga Lake",
   "county": "Oneida",
@@ -128,6 +134,12 @@
  {
   "id": "mcnaughton",
   "name": "McNaughton Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
+  "id": "mercer",
+  "name": "Mercer Lake",
   "county": "Oneida",
   "ready": true
  },

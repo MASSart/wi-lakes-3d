@@ -1,0 +1,26 @@
+{
+ "id": "julia",
+ "name": "Lake Julia",
+ "county": "Oneida",
+ "wbic": 995000,
+ "dnrAcres": 241.0,
+ "dnrMaxFt": 19.0,
+ "surveyYear": 1938,
+ "grid": {
+  "file": "julia.png",
+  "w": 422,
+  "h": 700,
+  "x0": -9956089.077,
+  "y0": 5720082.778,
+  "px": 3.707,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.61400304072825,
+  "lon": -89.43035905858997
+ },
+ "modelMaxFt": 19.0,
+ "modelAcres": 243.64033055952768,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

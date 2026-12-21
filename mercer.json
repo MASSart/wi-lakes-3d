@@ -1,0 +1,26 @@
+{
+ "id": "mercer",
+ "name": "Mercer Lake",
+ "county": "Oneida",
+ "wbic": 1538900,
+ "dnrAcres": 255.0,
+ "dnrMaxFt": 23.0,
+ "surveyYear": 1974,
+ "grid": {
+  "file": "mercer.png",
+  "w": 701,
+  "h": 533,
+  "x0": -9998988.715,
+  "y0": 5760310.092,
+  "px": 3.96,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.86858692001959,
+  "lon": -89.81133230553874
+ },
+ "modelMaxFt": 23.0,
+ "modelAcres": 260.0038152293014,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

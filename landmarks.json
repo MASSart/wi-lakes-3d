@@ -549,6 +549,16 @@
     "note": "Small dam owned by Town Of Arbor Vitae. Current near a dam keeps ice thin or open, so stay well back."
    }
   ],
-  "prairie": []
+  "prairie": [],
+  "mercer": [],
+  "julia": [
+   {
+    "type": "landing",
+    "name": "Julia Lake Access",
+    "lat": 45.6145888,
+    "lon": -89.43559441,
+    "note": "Gravel ramp, 1 lane, parking for 1-5 trailers. Run by Town of Crescent. Located off Timber Lodge Road."
+   }
+  ]
  }
 }

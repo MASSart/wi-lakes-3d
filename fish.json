@@ -40,6 +40,8 @@
     "bluelake":      {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Panfish": "Common", "Smallmouth Bass": "Common", "Walleye": "Common", "Largemouth Bass": "Present"}},
     "gunlock":       {"clarity": "stained", "weedMaxFt": 13, "dnr": {"Panfish": "Abundant", "Musky": "Common", "Largemouth Bass": "Common", "Smallmouth Bass": "Present", "Northern Pike": "Present", "Walleye": "Present"}},
     "littlearborvitae":{"clarity": "stained", "weedMaxFt": 10, "dnr": {"Musky": "Common", "Panfish": "Common", "Largemouth Bass": "Common", "Walleye": "Common"}},
-    "prairie":       {"clarity": "clear", "weedMaxFt": 15, "dnr": {"Panfish": "Present", "Largemouth Bass": "Present", "Northern Pike": "Present", "Walleye": "Present"}}
+    "prairie":       {"clarity": "clear", "weedMaxFt": 15, "dnr": {"Panfish": "Present", "Largemouth Bass": "Present", "Northern Pike": "Present", "Walleye": "Present"}},
+    "mercer":        {"clarity": "low", "weedMaxFt": 7, "dnr": {"Musky": "Common", "Walleye": "Common", "Panfish": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Northern Pike": "Present"}},
+    "julia":         {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Panfish": "Abundant", "Musky": "Present", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Northern Pike": "Present", "Walleye": "Present"}}
   }
 }
