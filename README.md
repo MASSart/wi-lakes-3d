@@ -62,8 +62,11 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Blue Lake | 1972, 1 sheet | 441 / 450 | 49 / 45 ft |
 | Gunlock Lake | 1970, 1 sheet | 264 / 271 | 26 / 26 ft |
 | Little Arbor Vitae Lake | 1976, 1 sheet | 480 / 552 | 32 / 30 ft |
+| Prairie Lake | Bud Chippewa sonar chart (no DNR map) | 59 / 60 | 10 / 12 ft |
 
 Lake Alice: built from the Lake Alice Association's depth chart (1 ft lines), lined up to the GPS positions of the DNR boat landings and checked against the DNR shoreline. About 180 acres at the far east end weren't on the chart and are hatched as rough estimates.
+
+Prairie Lake (Oneida County): the DNR has no depth map for it. Built from Bud Chippewa's sonar depth chart (1 ft lines, 5 screenshots), lined up to the DNR shoreline and the GPS position of Lylas Road at the north tip, with every printed depth checked (within 0.3 ft on average). About 7 acres the chart didn't reach (a stretch below the north tip and a thin strip along the east shore) are hatched as rough estimates.
 
 \*Model includes connected backwaters mapped on the DNR sheets.
 

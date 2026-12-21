@@ -1,5 +1,5 @@
 // Offline cache for WISice. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v34';
+const VERSION = 'wi-lakes-v35';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'lakes.json', 'fish.json', 'landmarks.json', 'lakestats.json', 'regs.json', 'stocking.json', 'gauges.json',
@@ -15,7 +15,8 @@ const CORE = [
   'easthorsehead.json', 'easthorsehead.png', 'easthorsehead_c.png', 'westhorsehead.json', 'westhorsehead.png', 'westhorsehead_c.png', 'washburn.json', 'washburn.png', 'washburn_c.png',
   'minocqua.json', 'minocqua.png', 'minocqua_c.png', 'midlake.json', 'midlake.png', 'midlake_c.png', 'bigarborvitae.json', 'bigarborvitae.png', 'bigarborvitae_c.png', 'booth.json', 'booth.png', 'booth_c.png', 'madeline.json', 'madeline.png', 'madeline_c.png',
   'kawaguesaga.json', 'kawaguesaga.png', 'kawaguesaga_c.png', 'littletomahawk.json', 'littletomahawk.png', 'littletomahawk_c.png', 'bluelake.json', 'bluelake.png', 'bluelake_c.png', 'gunlock.json', 'gunlock.png', 'gunlock_c.png', 'littlearborvitae.json', 'littlearborvitae.png', 'littlearborvitae_c.png',
-  'alice.json', 'alice.png', 'alice_c.png', 'alice_u.png'
+  'alice.json', 'alice.png', 'alice_c.png', 'alice_u.png',
+  'prairie.json', 'prairie.png', 'prairie_c.png', 'prairie_u.png'
 ];
 
 // Download every file fresh (bypassing the browser's HTTP cache), so a new version never

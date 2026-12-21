@@ -1,0 +1,27 @@
+{
+ "id": "prairie",
+ "name": "Prairie Lake",
+ "county": "Oneida",
+ "wbic": 1013000,
+ "dnrAcres": 59.0,
+ "dnrMaxFt": 10.0,
+ "surveyYear": "Bud Chippewa",
+ "grid": {
+  "file": "prairie.png",
+  "w": 208,
+  "h": 495,
+  "x0": -9992305.538,
+  "y0": 5717572.513,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.60167374585982,
+  "lon": -89.7600108023329
+ },
+ "modelMaxFt": 12.44482438468401,
+ "modelAcres": 59.752468707529374,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 7,
+ "source": "Sonar depth chart (1 ft lines) provided by Bud Chippewa, lined up to the DNR shoreline and the GPS position of Lylas Road"
+}
