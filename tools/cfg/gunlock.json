@@ -1,0 +1,20 @@
+{
+ "id": "gunlock",
+ "wbic": 1539700,
+ "name": "Gunlock Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815747",
+ "flowage": false,
+ "hydroType": "SPRING",
+ "nt": 1,
+ "dnrAcres": 264.0,
+ "maxD": 26.0,
+ "county": "Vilas",
+ "fish": {
+  "Panfish": "Abundant",
+  "Musky": "Common",
+  "Largemouth Bass": "Common",
+  "Smallmouth Bass": "Present",
+  "Northern Pike": "Present",
+  "Walleye": "Present"
+ }
+}

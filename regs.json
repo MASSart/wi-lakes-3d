@@ -1985,6 +1985,363 @@
    ],
    "winterkill": null,
    "shallow": false
+  },
+  "minocqua": {
+   "url": "https://apps.dnr.wi.gov/fisheriesmanagement/Public/LakeRegulation/Details?WBIC=1542400",
+   "general": [
+    "Bag limits are for fish caught in all lakes in the MINOCQUA CHAIN including KAWAGUESAGA LAKE, LITTLE TOMAHAWK LAKE, MID LAKE, MUD LAKE, TOMAHAWK LAKE",
+    "Catch and release fishing for largemouth and smallmouth bass is open year round unless otherwise noted.",
+    "Motor Trolling is allowed with 1 hook, bait, or lure per angler, and 3 hooks, baits, or lures maximum per boat."
+   ],
+   "rows": [
+    [
+     "Bullheads",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Catfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Cisco And Whitefish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Lake Sturgeon",
+     "Closed",
+     "No fishing allowed."
+    ],
+    [
+     "Largemouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Largemouth Bass And Smallmouth Bass",
+     "June 20, 2026 to March 7, 2027",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Muskellunge And Hybrids",
+     "May 2, 2026 to December 31, 2026 on open water",
+     "The minimum length limit is 50\" and the daily bag limit is 1."
+    ],
+    [
+     "Northern Pike",
+     "May 2, 2026 to March 7, 2027",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Panfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 25."
+    ],
+    [
+     "Rock, Yellow, And White Bass",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Smallmouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "Fish may not be harvested (catch and release only)."
+    ],
+    [
+     "Walleye, Sauger, And Hybrids",
+     "May 2, 2026 to March 7, 2027",
+     "A daily bag limit of one walleye that is at least 18 inches in length, but fish between 22 and 28 inches cannot be kept."
+    ]
+   ],
+   "winterkill": null,
+   "shallow": false
+  },
+  "midlake": {
+   "url": "https://apps.dnr.wi.gov/fisheriesmanagement/Public/LakeRegulation/Details?WBIC=1542600",
+   "general": [
+    "Bag limits are for fish caught in all lakes in the MINOCQUA CHAIN including KAWAGUESAGA LAKE, LITTLE TOMAHAWK LAKE, MINOCQUA LAKE, MUD LAKE, TOMAHAWK LAKE",
+    "Catch and release fishing for largemouth and smallmouth bass is open year round unless otherwise noted.",
+    "Motor Trolling is allowed with 1 hook, bait, or lure per angler, and 3 hooks, baits, or lures maximum per boat."
+   ],
+   "rows": [
+    [
+     "Bullheads",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Catfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Cisco And Whitefish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Lake Sturgeon",
+     "Closed",
+     "No fishing allowed."
+    ],
+    [
+     "Largemouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Largemouth Bass And Smallmouth Bass",
+     "June 20, 2026 to March 7, 2027",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Muskellunge And Hybrids",
+     "May 2, 2026 to December 31, 2026 on open water",
+     "The minimum length limit is 50\" and the daily bag limit is 1."
+    ],
+    [
+     "Northern Pike",
+     "May 2, 2026 to March 7, 2027",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Panfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 25."
+    ],
+    [
+     "Rock, Yellow, And White Bass",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Smallmouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "Fish may not be harvested (catch and release only)."
+    ],
+    [
+     "Walleye, Sauger, And Hybrids",
+     "May 2, 2026 to March 7, 2027",
+     "A daily bag limit of one walleye that is at least 18 inches in length, but fish between 22 and 28 inches cannot be kept."
+    ]
+   ],
+   "winterkill": null,
+   "shallow": true
+  },
+  "bigarborvitae": {
+   "url": "https://apps.dnr.wi.gov/fisheriesmanagement/Public/LakeRegulation/Details?WBIC=1545600",
+   "general": [
+    "Catch and release fishing for largemouth and smallmouth bass is open year round unless otherwise noted.",
+    "Motor Trolling is allowed with 1 hook, bait, or lure per angler, and 3 hooks, baits, or lures maximum per boat."
+   ],
+   "rows": [
+    [
+     "Bullheads",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Catfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Cisco And Whitefish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Lake Sturgeon",
+     "Closed",
+     "No fishing allowed."
+    ],
+    [
+     "Largemouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "The minimum length limit is 14\" and the daily bag limit is 5."
+    ],
+    [
+     "Largemouth Bass And Smallmouth Bass",
+     "June 20, 2026 to March 7, 2027",
+     "The minimum length limit is 14\" and the daily bag limit is 5."
+    ],
+    [
+     "Muskellunge And Hybrids",
+     "May 2, 2026 to December 31, 2026 on open water",
+     "The minimum length limit is 40\" and the daily bag limit is 1."
+    ],
+    [
+     "Northern Pike",
+     "May 2, 2026 to March 7, 2027",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Panfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 25."
+    ],
+    [
+     "Rock, Yellow, And White Bass",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Smallmouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "Fish may not be harvested (catch and release only)."
+    ],
+    [
+     "Walleye, Sauger, And Hybrids",
+     "May 2, 2026 to March 7, 2027",
+     "The minimum length is 15\", but walleye, sauger, and hybrids from 20\" to 24\" may not be kept, and only 1 fish over 24\" is allowed. The daily bag limit is 3."
+    ]
+   ],
+   "winterkill": null,
+   "shallow": false
+  },
+  "booth": {
+   "url": "https://apps.dnr.wi.gov/fisheriesmanagement/Public/LakeRegulation/Details?WBIC=1537800",
+   "general": [
+    "Catch and release fishing for largemouth and smallmouth bass is open year round unless otherwise noted.",
+    "Motor Trolling is allowed with 1 hook, bait, or lure per angler, and 3 hooks, baits, or lures maximum per boat."
+   ],
+   "rows": [
+    [
+     "Bullheads",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Catfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Cisco And Whitefish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Lake Sturgeon",
+     "Closed",
+     "No fishing allowed."
+    ],
+    [
+     "Largemouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "The minimum length limit is 14\" and the daily bag limit is 5."
+    ],
+    [
+     "Largemouth Bass And Smallmouth Bass",
+     "June 20, 2026 to March 7, 2027",
+     "The minimum length limit is 14\" and the daily bag limit is 5."
+    ],
+    [
+     "Muskellunge And Hybrids",
+     "May 2, 2026 to December 31, 2026 on open water",
+     "The minimum length limit is 28\" and the daily bag limit is 1."
+    ],
+    [
+     "Northern Pike",
+     "May 2, 2026 to March 7, 2027",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Panfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 25."
+    ],
+    [
+     "Rock, Yellow, And White Bass",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Smallmouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "Fish may not be harvested (catch and release only)."
+    ],
+    [
+     "Walleye, Sauger, And Hybrids",
+     "May 2, 2026 to March 7, 2027",
+     "The minimum length is 15\", but walleye, sauger, and hybrids from 20\" to 24\" may not be kept, and only 1 fish over 24\" is allowed. The daily bag limit is 3."
+    ]
+   ],
+   "winterkill": null,
+   "shallow": false
+  },
+  "madeline": {
+   "url": "https://apps.dnr.wi.gov/fisheriesmanagement/Public/LakeRegulation/Details?WBIC=1544700",
+   "general": [
+    "Catch and release fishing for largemouth and smallmouth bass is open year round unless otherwise noted.",
+    "Motor Trolling is allowed with 1 hook, bait, or lure per angler, and 3 hooks, baits, or lures maximum per boat."
+   ],
+   "rows": [
+    [
+     "Bullheads",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Catfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Cisco And Whitefish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 10."
+    ],
+    [
+     "Lake Sturgeon",
+     "Closed",
+     "No fishing allowed."
+    ],
+    [
+     "Largemouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "The minimum length limit is 14\" and the daily bag limit is 5."
+    ],
+    [
+     "Largemouth Bass And Smallmouth Bass",
+     "June 20, 2026 to March 7, 2027",
+     "The minimum length limit is 14\" and the daily bag limit is 5."
+    ],
+    [
+     "Muskellunge And Hybrids",
+     "May 2, 2026 to December 31, 2026 on open water",
+     "The minimum length limit is 40\" and the daily bag limit is 1."
+    ],
+    [
+     "Northern Pike",
+     "May 2, 2026 to March 7, 2027",
+     "No minimum length limit and the daily bag limit is 5."
+    ],
+    [
+     "Panfish",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is 25."
+    ],
+    [
+     "Rock, Yellow, And White Bass",
+     "Open All Year",
+     "No minimum length limit and the daily bag limit is unlimited."
+    ],
+    [
+     "Smallmouth Bass",
+     "May 2, 2026 to June 19, 2026",
+     "Fish may not be harvested (catch and release only)."
+    ],
+    [
+     "Walleye, Sauger, And Hybrids",
+     "May 2, 2026 to March 7, 2027",
+     "The minimum length is 15\", but walleye, sauger, and hybrids from 20\" to 24\" may not be kept, and only 1 fish over 24\" is allowed. The daily bag limit is 3."
+    ]
+   ],
+   "winterkill": null,
+   "shallow": false
   }
  }
 }

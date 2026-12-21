@@ -1,0 +1,26 @@
+{
+ "id": "minocqua",
+ "name": "Minocqua Lake",
+ "county": "Oneida",
+ "wbic": 1542400,
+ "dnrAcres": 1339.0,
+ "dnrMaxFt": 60.0,
+ "surveyYear": 1972,
+ "grid": {
+  "file": "minocqua.png",
+  "w": 701,
+  "h": 567,
+  "x0": -9987619.038,
+  "y0": 5762379.345,
+  "px": 9.13,
+  "scale": 4.167
+ },
+ "center": {
+  "lat": 45.87190772436409,
+  "lon": -89.69694864545403
+ },
+ "modelMaxFt": 55.0,
+ "modelAcres": 1375.3738266417267,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

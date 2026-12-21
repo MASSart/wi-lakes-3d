@@ -52,6 +52,11 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | East Horsehead Lake | 1941, 1 sheet | 191 / 195 | 27 / 27 ft |
 | West Horsehead Lake | 1941, 1 sheet | 145 / 148 | 23 / 23 ft |
 | Washburn Lake | 1940, 1 sheet | 85 / 86 | 27 / 27 ft |
+| Minocqua Lake | 1972, 1 sheet | 1,339 / 1,375 | 60 / 55 ft |
+| Mid Lake | 1976, 1 sheet | 221 / 225 | 12 / 12 ft |
+| Big Arbor Vitae Lake | 1971, 1 sheet | 1,070 / 1,094 | 41 / 40 ft |
+| Booth Lake | 1941, 1 sheet | 204 / 209 | 34 / 30 ft |
+| Madeline Lake | 1969, 1 sheet | 172 / 175 | 17 / 17 ft |
 
 Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 

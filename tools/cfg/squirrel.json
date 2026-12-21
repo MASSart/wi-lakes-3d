@@ -1,0 +1,9 @@
+{
+ "id": "squirrel",
+ "wbic": 1536300,
+ "name": "Squirrel Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815735",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1
+}

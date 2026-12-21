@@ -1,0 +1,26 @@
+{
+ "id": "bigarborvitae",
+ "name": "Big Arbor Vitae Lake",
+ "county": "Vilas",
+ "wbic": 1545600,
+ "dnrAcres": 1070.0,
+ "dnrMaxFt": 41.0,
+ "surveyYear": 1971,
+ "grid": {
+  "file": "bigarborvitae.png",
+  "w": 701,
+  "h": 663,
+  "x0": -9981787.902,
+  "y0": 5771363.719,
+  "px": 6.426,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.930241557424104,
+  "lon": -89.64970519401182
+ },
+ "modelMaxFt": 40.0,
+ "modelAcres": 1094.2103234095189,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

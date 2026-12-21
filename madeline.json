@@ -1,0 +1,26 @@
+{
+ "id": "madeline",
+ "name": "Madeline Lake",
+ "county": "Oneida/Vilas",
+ "wbic": 1544700,
+ "dnrAcres": 172.0,
+ "dnrMaxFt": 17.0,
+ "surveyYear": 1969,
+ "grid": {
+  "file": "madeline.png",
+  "w": 624,
+  "h": 700,
+  "x0": -9980021.106,
+  "y0": 5764414.77,
+  "px": 3.118,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.894639467211405,
+  "lon": -89.64318061868207
+ },
+ "modelMaxFt": 17.0,
+ "modelAcres": 175.33841346173196,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

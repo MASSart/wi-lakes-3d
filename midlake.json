@@ -1,0 +1,26 @@
+{
+ "id": "midlake",
+ "name": "Mid Lake",
+ "county": "Oneida",
+ "wbic": 1542600,
+ "dnrAcres": 221.0,
+ "dnrMaxFt": 12.0,
+ "surveyYear": 1976,
+ "grid": {
+  "file": "midlake.png",
+  "w": 560,
+  "h": 701,
+  "x0": -9982121.775,
+  "y0": 5758771.994,
+  "px": 3.068,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.85790380529949,
+  "lon": -89.66367190435173
+ },
+ "modelMaxFt": 11.954482078552246,
+ "modelAcres": 225.25095953010262,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}

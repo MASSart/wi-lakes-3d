@@ -1,0 +1,9 @@
+{
+ "id": "tomahawklake",
+ "wbic": 1542700,
+ "name": "Tomahawk Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815767",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1
+}

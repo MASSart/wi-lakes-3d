@@ -1,5 +1,5 @@
 // Offline cache for WISice. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v28';
+const VERSION = 'wi-lakes-v29';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'lakes.json', 'fish.json', 'landmarks.json', 'lakestats.json', 'regs.json', 'stocking.json', 'gauges.json',
@@ -12,7 +12,8 @@ const CORE = [
   'jerseycity.json', 'jerseycity.png', 'jerseycity_c.png', 'rice.json', 'rice.png', 'rice_c.png',
   'muskellunge.json', 'muskellunge.png', 'muskellunge_c.png', 'silver.json', 'silver.png', 'silver_c.png', 'clear.json', 'clear.png', 'clear_c.png',
   'willow.json', 'willow.png', 'willow_c.png',
-  'easthorsehead.json', 'easthorsehead.png', 'easthorsehead_c.png', 'westhorsehead.json', 'westhorsehead.png', 'westhorsehead_c.png', 'washburn.json', 'washburn.png', 'washburn_c.png'
+  'easthorsehead.json', 'easthorsehead.png', 'easthorsehead_c.png', 'westhorsehead.json', 'westhorsehead.png', 'westhorsehead_c.png', 'washburn.json', 'washburn.png', 'washburn_c.png',
+  'minocqua.json', 'minocqua.png', 'minocqua_c.png', 'midlake.json', 'midlake.png', 'midlake_c.png', 'bigarborvitae.json', 'bigarborvitae.png', 'bigarborvitae_c.png', 'booth.json', 'booth.png', 'booth_c.png', 'madeline.json', 'madeline.png', 'madeline_c.png'
 ];
 
 // Download every file fresh (bypassing the browser's HTTP cache), so a new version never

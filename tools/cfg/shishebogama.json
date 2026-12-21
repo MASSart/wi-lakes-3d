@@ -1,0 +1,20 @@
+{
+ "id": "shishebogama",
+ "wbic": 1539600,
+ "name": "Shishebogama Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815745",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 700.0,
+ "maxD": 42.0,
+ "county": "Oneida/Vilas",
+ "fish": {
+  "Musky": "Common",
+  "Panfish": "Common",
+  "Largemouth Bass": "Common",
+  "Walleye": "Common",
+  "Smallmouth Bass": "Present",
+  "Northern Pike": "Present"
+ }
+}

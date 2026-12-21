@@ -1,0 +1,18 @@
+{
+ "id": "bluelake",
+ "wbic": 1538600,
+ "name": "Blue Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815741",
+ "flowage": false,
+ "hydroType": "SEEPAGE",
+ "nt": 1,
+ "dnrAcres": 441.0,
+ "maxD": 49.0,
+ "county": "Oneida",
+ "fish": {
+  "Panfish": "Common",
+  "Smallmouth Bass": "Common",
+  "Walleye": "Common",
+  "Largemouth Bass": "Present"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "id": "carrol",
+ "wbic": 1544800,
+ "name": "Carrol Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815777",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 330.0,
+ "maxD": 27.0,
+ "county": "Oneida/Vilas",
+ "fish": {
+  "Panfish": "Abundant",
+  "Musky": "Common",
+  "Largemouth Bass": "Common",
+  "Northern Pike": "Present",
+  "Walleye": "Present"
+ }
+}

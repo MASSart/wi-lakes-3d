@@ -1,0 +1,70 @@
+{
+ "id": "mercer",
+ "wbic": 1538900,
+ "name": "Mercer Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815743",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 255.0,
+ "maxD": 23.0,
+ "county": "Oneida",
+ "fish": {
+  "Musky": "Common",
+  "Walleye": "Common",
+  "Panfish": "Present",
+  "Largemouth Bass": "Present",
+  "Smallmouth Bass": "Present",
+  "Northern Pike": "Present"
+ },
+ "bold": 6,
+ "bendR": 82.4,
+ "minlen": 60,
+ "inkthr": 40,
+ "values": [
+  0,
+  5,
+  10,
+  15,
+  20
+ ],
+ "autovals": [
+  5,
+  10,
+  15,
+  20
+ ],
+ "lines": {
+  "0": {
+   "146": 5.0,
+   "36": 10.0,
+   "170": 15.0,
+   "179": 10.0,
+   "141": 10.0,
+   "142": 15.0,
+   "1": 5.0,
+   "29": 5.0,
+   "35": 5.0,
+   "85": 5.0,
+   "153": 5.0,
+   "164": 10.0,
+   "168": 5.0,
+   "237": 10.0,
+   "257": 5.0,
+   "370": 5.0,
+   "375": 10.0,
+   "376": 5.0,
+   "305": 5.0,
+   "213": 10.0,
+   "350": 5.0,
+   "363": 5.0,
+   "228": 5.0,
+   "311": 5.0,
+   "232": 5.0,
+   "238": 5.0,
+   "54": 5.0,
+   "16": 5.0,
+   "19": 5.0
+  }
+ }
+}

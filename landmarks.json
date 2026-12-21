@@ -404,6 +404,93 @@
     "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Cassian. Located off Little Horsehead Landing Road."
    }
   ],
-  "washburn": []
+  "washburn": [],
+  "minocqua": [
+   {
+    "type": "landing",
+    "name": "Cedar Street Ramp",
+    "lat": 45.87428199,
+    "lon": -89.70095507,
+    "note": "Gravel ramp, 1 lane. Run by Town of Minocqua. Located at the end of Cedar Street."
+   },
+   {
+    "type": "landing",
+    "name": "Stacks Bay Landing",
+    "lat": 45.87202365,
+    "lon": -89.67342518,
+    "note": "Paved ramp, 1 lane, parking for 16-20 trailers. Run by Program Supervisor. Located at the end of Brunswick Road."
+   },
+   {
+    "type": "landing",
+    "name": "Chicago Avenue Access",
+    "lat": 45.8698452,
+    "lon": -89.70591732,
+    "note": "Paved ramp, 1 lane, parking for 16-20 trailers. Run by Town of Minocqua. Located near the intersection of Chicago Ave."
+   },
+   {
+    "type": "landing",
+    "name": "Park Street Access",
+    "lat": 45.87036477,
+    "lon": -89.71371929,
+    "note": "Paved ramp, 2 lanes, parking for 6-10 trailers. Run by Town of Minocqua. Located near the intersection of Park and Milwaukee Streets."
+   }
+  ],
+  "midlake": [
+   {
+    "type": "landing",
+    "name": "Mid Lake Access",
+    "lat": 45.85856157,
+    "lon": -89.66919944,
+    "note": "Unimproved carry-in, 1 lane. Run by NHAL Recreation Team Leader. Located at the end of Grundy Point Road."
+   }
+  ],
+  "bigarborvitae": [
+   {
+    "type": "landing",
+    "name": "Big Arbor Vitae Lake Boat Launch - North",
+    "lat": 45.94356348,
+    "lon": -89.65760725,
+    "note": "Concrete panels ramp, 1 lane, parking for 6-10 trailers. Run by NHAL Recreation Team Leader. Blacktop to concrete panels to lake bottom launch."
+   },
+   {
+    "type": "landing",
+    "name": "Big Arbor Vitae Lake Boat Launch - South",
+    "lat": 45.9185061,
+    "lon": -89.63670736,
+    "note": "Concrete plank ramp, 1 lane, parking for 6-10 trailers. Run by NHAL Recreation Team Leader. There is a loop road at the launch site."
+   },
+   {
+    "type": "dam",
+    "name": "Lake Property Owners Dam",
+    "lat": 45.917669,
+    "lon": -89.65612,
+    "note": "Small dam owned by Lake Property Own Assoc. Current near a dam keeps ice thin or open, so stay well back."
+   }
+  ],
+  "booth": [
+   {
+    "type": "landing",
+    "name": "Booth Lake Access",
+    "lat": 45.89587785,
+    "lon": -89.91849638,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Town of Minocqua. Located off Forest Lane."
+   }
+  ],
+  "madeline": [
+   {
+    "type": "landing",
+    "name": "Arthur A. Oehmcke Fish Hatchery Landing",
+    "lat": 45.88924687,
+    "lon": -89.64813533,
+    "note": "Concrete plank ramp, 1 lane, parking for 6-10 trailers. Run by NHAL Recreation Team Leader. Located at the end of Boat Landing Road."
+   },
+   {
+    "type": "dam",
+    "name": "Fish Hatchery Dam",
+    "lat": 45.887268,
+    "lon": -89.649418,
+    "note": "Large dam owned by Wisconsin Department Of Natural Resources. Current near a dam keeps ice thin or open, so stay well back."
+   }
+  ]
  }
 }

@@ -1,0 +1,26 @@
+{
+ "id": "booth",
+ "name": "Booth Lake",
+ "county": "Oneida",
+ "wbic": 1537800,
+ "dnrAcres": 204.0,
+ "dnrMaxFt": 34.0,
+ "surveyYear": 1941,
+ "grid": {
+  "file": "booth.png",
+  "w": 700,
+  "h": 700,
+  "x0": -10010032.33,
+  "y0": 5763732.471,
+  "px": 3.38,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.88932185507681,
+  "lon": -89.91473690019248
+ },
+ "modelMaxFt": 30.0,
+ "modelAcres": 208.74898598333127,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}

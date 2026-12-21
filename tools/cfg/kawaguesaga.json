@@ -1,0 +1,21 @@
+{
+ "id": "kawaguesaga",
+ "wbic": 1542300,
+ "name": "Kawaguesaga Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815761",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 700.0,
+ "maxD": 44.0,
+ "county": "Oneida",
+ "fish": {
+  "Panfish": "Abundant",
+  "Musky": "Common",
+  "Smallmouth Bass": "Common",
+  "Walleye": "Common",
+  "Largemouth Bass": "Present",
+  "Northern Pike": "Present"
+ },
+ "k": 0.365764447695684
+}

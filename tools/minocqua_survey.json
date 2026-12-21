@@ -1,0 +1,937 @@
+[
+ {
+  "wbic": 1528300,
+  "name": "Willow Flowage",
+  "acres": 4229,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815723",
+  "maxD": 30.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 2331600,
+  "name": "Trout Lake",
+  "acres": 3864,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825943",
+  "maxD": 117.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Smallmouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 2323000,
+  "name": "Fence Lake",
+  "acres": 3483,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29817015",
+  "maxD": 86.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Smallmouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1542700,
+  "name": "Tomahawk Lake",
+  "acres": 3462,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815767",
+  "maxD": 84.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1595300,
+  "name": "Rainbow Flowage",
+  "acres": 3153,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825819",
+  "maxD": 28.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1591100,
+  "name": "Big Saint Germain Lake",
+  "acres": 1622,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815861",
+  "maxD": 42.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 2322800,
+  "name": "Crawling Stone Lake",
+  "acres": 1483,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29817011",
+  "maxD": 87.0,
+  "fish": {
+   "Panfish": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 2321800,
+  "name": "Ike Walton Lake",
+  "acres": 1417,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29817009",
+  "maxD": 61.0,
+  "fish": {
+   "Musky": "Present",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1542400,
+  "name": "Minocqua Lake",
+  "acres": 1339,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815763",
+  "maxD": 60.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1536300,
+  "name": "Squirrel Lake*",
+  "acres": 1309,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815735",
+  "maxD": 46.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 2321100,
+  "name": "White Sand Lake",
+  "acres": 1181,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29817001",
+  "maxD": 63.0,
+  "fish": {
+   "Musky": "Common",
+   "Walleye": "Common",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 2320500,
+  "name": "Flambeau Lake",
+  "acres": 1166,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29816997",
+  "maxD": 78.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1545600,
+  "name": "Big Arbor Vitae Lake",
+  "acres": 1070,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815781",
+  "maxD": 41.0,
+  "fish": {
+   "Musky": "Abundant",
+   "Walleye": "Abundant",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common"
+  }
+ },
+ {
+  "wbic": 1592400,
+  "name": "Plum Lake",
+  "acres": 1057,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815863",
+  "maxD": 57.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 2320800,
+  "name": "Pokegama Lake",
+  "acres": 1041,
+  "map": null,
+  "maxD": 65.0,
+  "fish": {
+   "Panfish": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1596300,
+  "name": "Little Saint Germain Lake",
+  "acres": 972,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815875",
+  "maxD": 53.0,
+  "fish": {
+   "Northern Pike": "Abundant",
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common",
+   "Smallmouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1835300,
+  "name": "Big Muskellunge Lake",
+  "acres": 897,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29816129",
+  "maxD": 70.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 977500,
+  "name": "Clear Lake",
+  "acres": 873,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815353",
+  "maxD": 95.0,
+  "fish": {
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Musky": "Present"
+  }
+ },
+ {
+  "wbic": 1588200,
+  "name": "Two Sisters Lake",
+  "acres": 719,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815853",
+  "maxD": 63.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1539600,
+  "name": "Shishebogama Lake",
+  "acres": 700,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815745",
+  "maxD": 42.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1542300,
+  "name": "Kawaguesaga Lake",
+  "acres": 700,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815761",
+  "maxD": 44.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 2272600,
+  "name": "Buckskin Lake",
+  "acres": 642,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29816901",
+  "maxD": 22.0,
+  "fish": {
+   "Panfish": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1590400,
+  "name": "Pickerel Lake",
+  "acres": 581,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815859",
+  "maxD": 17.0,
+  "fish": {
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Musky": "Present",
+   "Smallmouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1545300,
+  "name": "Little Arbor Vitae Lake",
+  "acres": 540,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815779",
+  "maxD": 32.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common"
+  }
+ },
+ {
+  "wbic": 1593400,
+  "name": "Lost Lake",
+  "acres": 539,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815867",
+  "maxD": 20.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common"
+  }
+ },
+ {
+  "wbic": 1543300,
+  "name": "Katherine Lake",
+  "acres": 524,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815769",
+  "maxD": 30.0,
+  "fish": {
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Panfish": "Present"
+  }
+ },
+ {
+  "wbic": 1595800,
+  "name": "North Nokomis Lake",
+  "acres": 470,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815873",
+  "maxD": 73.0,
+  "fish": {
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1538600,
+  "name": "Blue Lake",
+  "acres": 441,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815741",
+  "maxD": 49.0,
+  "fish": {
+   "Panfish": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 2332400,
+  "name": "Allequash Lake",
+  "acres": 406,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29817049",
+  "maxD": 24.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Smallmouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1523600,
+  "name": "Bearskin Lake",
+  "acres": 403,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815713",
+  "maxD": 26.0,
+  "fish": {
+   "Musky": "Common",
+   "Walleye": "Common",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 2322300,
+  "name": "Long Interlaken Lake",
+  "acres": 380,
+  "map": null,
+  "maxD": 65.0,
+  "fish": {
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Musky": "Present",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1588000,
+  "name": "Horsehead Lake",
+  "acres": 377,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815851",
+  "maxD": 11.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common"
+  }
+ },
+ {
+  "wbic": 1544800,
+  "name": "Carrol Lake",
+  "acres": 330,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815777",
+  "maxD": 27.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1589300,
+  "name": "Gilmore Lake",
+  "acres": 314,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815857",
+  "maxD": 24.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1589100,
+  "name": "Hasbrook Lake",
+  "acres": 307,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815855",
+  "maxD": 50.0,
+  "fish": {
+   "Panfish": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1527800,
+  "name": "Bear Lake",
+  "acres": 295,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815721",
+  "maxD": 20.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Smallmouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1595600,
+  "name": "Muskellunge Lake",
+  "acres": 287,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815871",
+  "maxD": 24.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1539700,
+  "name": "Gunlock Lake",
+  "acres": 264,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815747",
+  "maxD": 26.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1538900,
+  "name": "Mercer Lake",
+  "acres": 255,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815743",
+  "maxD": 23.0,
+  "fish": {
+   "Musky": "Common",
+   "Walleye": "Common",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 2332000,
+  "name": "Mann Lake",
+  "acres": 253,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29817047",
+  "maxD": 18.0,
+  "fish": {
+   "Panfish": "Common",
+   "Northern Pike": "Common"
+  }
+ },
+ {
+  "wbic": 1592000,
+  "name": "Lake Content",
+  "acres": 239,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=38160800",
+  "maxD": 14.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Northern Pike": "Abundant",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 2323600,
+  "name": "Stearns Lake",
+  "acres": 232,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29817017",
+  "maxD": 16.0,
+  "fish": {
+   "Musky": "Present",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1540400,
+  "name": "Little Spider Lake",
+  "acres": 223,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815749",
+  "maxD": 23.0,
+  "fish": {
+   "Panfish": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1015500,
+  "name": "South Two Lakes",
+  "acres": 221,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815501",
+  "maxD": 69.0,
+  "fish": {
+   "Panfish": "Common",
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1542600,
+  "name": "Mid Lake",
+  "acres": 221,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815765",
+  "maxD": 12.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Common",
+   "Northern Pike": "Common",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1875100,
+  "name": "Plummer Lake",
+  "acres": 219,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29816425",
+  "maxD": 85.0,
+  "fish": {
+   "Musky": "Common",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 2272555,
+  "name": "Clear Lake",
+  "acres": 214,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29816899",
+  "maxD": 23.0,
+  "fish": {}
+ },
+ {
+  "wbic": 971600,
+  "name": "Big Carr Lake",
+  "acres": 209,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815333",
+  "maxD": 75.0,
+  "fish": {
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Musky": "Present",
+   "Panfish": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1883800,
+  "name": "Statenaker Lake",
+  "acres": 204,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29816479",
+  "maxD": 77.0,
+  "fish": {
+   "Panfish": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1012200,
+  "name": "Pine Lake",
+  "acres": 204,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815489",
+  "maxD": 24.0,
+  "fish": {
+   "Walleye": "Common",
+   "Musky": "Present",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 1537800,
+  "name": "Booth Lake",
+  "acres": 204,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815739",
+  "maxD": 34.0,
+  "fish": {
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Musky": "Present",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 2324300,
+  "name": "Whitefish Lake",
+  "acres": 200,
+  "map": null,
+  "maxD": 40.0,
+  "fish": {
+   "Musky": "Present",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1534800,
+  "name": "Lower Kaubashine Lake",
+  "acres": 198,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815731",
+  "maxD": 36.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1523800,
+  "name": "Birch Lake",
+  "acres": 198,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815715",
+  "maxD": 27.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Musky": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1589600,
+  "name": "Sweeny Lake",
+  "acres": 191,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825817",
+  "maxD": 18.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Northern Pike": "Common",
+   "Walleye": "Common",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 2322500,
+  "name": "Moss Lake",
+  "acres": 185,
+  "map": null,
+  "maxD": 29.0,
+  "fish": {
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Musky": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1523500,
+  "name": "Little Bearskin Lake",
+  "acres": 184,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815711",
+  "maxD": 27.0,
+  "fish": {
+   "Panfish": "Common",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Musky": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1535000,
+  "name": "Upper Kaubashine Lake",
+  "acres": 181,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815733",
+  "maxD": 56.0,
+  "fish": {
+   "Panfish": "Common",
+   "Smallmouth Bass": "Common",
+   "Musky": "Present",
+   "Largemouth Bass": "Present",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1178900,
+  "name": "Wind Pudding Lake",
+  "acres": 180,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815557",
+  "maxD": 35.0,
+  "fish": {
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 996100,
+  "name": "Lake Seventeen",
+  "acres": 176,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815421",
+  "maxD": 37.0,
+  "fish": {
+   "Northern Pike": "Common",
+   "Musky": "Present",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1544700,
+  "name": "Madeline Lake",
+  "acres": 172,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815775",
+  "maxD": 17.0,
+  "fish": {
+   "Panfish": "Abundant",
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Present",
+   "Walleye": "Present"
+  }
+ },
+ {
+  "wbic": 1525500,
+  "name": "Rocky Run Flowage",
+  "acres": 165,
+  "map": null,
+  "maxD": 11.0,
+  "fish": {
+   "Largemouth Bass": "Common",
+   "Northern Pike": "Common",
+   "Panfish": "Present"
+  }
+ },
+ {
+  "wbic": 1543900,
+  "name": "Little Tomahawk Lake",
+  "acres": 163,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815771",
+  "maxD": 48.0,
+  "fish": {
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Panfish": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 986000,
+  "name": "Franklin Lake",
+  "acres": 159,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815381",
+  "maxD": 25.0,
+  "fish": {
+   "Musky": "Present",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ },
+ {
+  "wbic": 1881900,
+  "name": "Sparkling Lake",
+  "acres": 157,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825857",
+  "maxD": 60.0,
+  "fish": {
+   "Musky": "Common",
+   "Smallmouth Bass": "Common",
+   "Walleye": "Common",
+   "Panfish": "Present",
+   "Largemouth Bass": "Present"
+  }
+ },
+ {
+  "wbic": 2332300,
+  "name": "Little John Lake",
+  "acres": 151,
+  "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29825945",
+  "maxD": 19.0,
+  "fish": {
+   "Musky": "Common",
+   "Largemouth Bass": "Common",
+   "Walleye": "Common",
+   "Smallmouth Bass": "Present",
+   "Northern Pike": "Present"
+  }
+ }
+]

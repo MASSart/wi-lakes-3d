@@ -1,0 +1,21 @@
+{
+ "id": "littletomahawk",
+ "wbic": 1543900,
+ "name": "Little Tomahawk Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815771",
+ "flowage": false,
+ "hydroType": "SPRING",
+ "nt": 1,
+ "dnrAcres": 163.0,
+ "maxD": 48.0,
+ "county": "Oneida",
+ "fish": {
+  "Musky": "Common",
+  "Largemouth Bass": "Common",
+  "Smallmouth Bass": "Common",
+  "Walleye": "Common",
+  "Panfish": "Present",
+  "Northern Pike": "Present"
+ },
+ "k": 0.37285607755406414
+}

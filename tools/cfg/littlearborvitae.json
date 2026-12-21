@@ -1,0 +1,18 @@
+{
+ "id": "littlearborvitae",
+ "wbic": 1545300,
+ "name": "Little Arbor Vitae Lake",
+ "map": "https://apps.dnr.wi.gov/swims/Documents/DownloadDocument?id=29815779",
+ "flowage": true,
+ "hydroType": "DRAINAGE",
+ "nt": 1,
+ "dnrAcres": 480.0,
+ "maxD": 32.0,
+ "county": "Vilas",
+ "fish": {
+  "Musky": "Common",
+  "Panfish": "Common",
+  "Largemouth Bass": "Common",
+  "Walleye": "Common"
+ }
+}
