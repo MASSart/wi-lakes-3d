@@ -2,6 +2,8 @@ import numpy as np,cv2,json,sys,math,collections
 sys.path.insert(0,'/home/claude/work/pipe'); import lines as LN, build as B
 z=np.load('ranked.npz'); V=z['V']; y0,y1,x0,x1=z['box']; water=z['water']
 labels=json.load(open('labels.json'))
+IM=np.load('iconmask.npy')[y0:y1,x0:x1]
+labels=[(v,x,y) for v,x,y in labels if not IM[min(int(y),IM.shape[0]-1),min(int(x),IM.shape[1]-1)]]
 n,comp=cv2.connectedComponents((V>0).astype(np.uint8),connectivity=8)
 cntv=np.zeros(n); 
 for k in range(1,n):
@@ -16,7 +18,6 @@ for v,x,y in labels:
     xi,yi=int(x),int(y)
     if not(0<=yi<V.shape[0] and 0<=xi<V.shape[1]) or not water[yi,xi]: continue
     if dist[yi,xi]<=22: lab_for[lutc[near[yi,xi]]].append(v)
-    else: spots.append((xi,yi,v))
 fixed=np.zeros(n); keep=np.zeros(n,bool)
 for c,vs in lab_for.items(): fixed[c]=np.median(vs); keep[c]=True
 for c in range(1,n):
