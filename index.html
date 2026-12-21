@@ -495,7 +495,7 @@ async function renderIce(){
   ${iceStart?ADJ:''}
   ${iceStart?`<div class="card"><h3>Ice map</h3><div class="muted" style="margin-bottom:6px">Estimated thickness across the lake. Drag to move through the days since freeze-up and into the 7-day forecast.</div>
    <canvas id="iceMap" style="width:100%;border-radius:8px;background:#06121b;image-rendering:auto"></canvas>${lake.channel?`<label class="muted" style="display:block;margin-top:6px"><input type="checkbox" class="chTog" ${showCh()?'checked':''}> <span style="color:#ff2d6f">- - -</span> Show river channel</label>`:''}
-   <input type="range" id="iceDay" style="width:100%;margin-top:8px">
+   <div class="row" style="margin-top:8px"><input type="range" id="iceDay" style="flex:1;width:auto"> <button class="act" id="iceToday" style="padding:6px 10px">Live</button></div>
    <div id="iceDayLbl" style="display:flex;justify-content:space-between;align-items:baseline"></div>
    <div style="display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:8px;font-size:13px">${ICE_BANDS.map(b=>`<span><span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;background:rgb(${b.c})"></span> ${b.t}</span>`).join('')}</div>
    <div class="muted" style="margin-top:8px">Built from the low-end estimate. Deep water freezes over later than shallow bays, so it starts behind; spots with current (the old river channel on flowages, narrows, inlets, outlets, near dams) grow ice at about half the rate and thin out the ice around them.${lake.hydroType==='SPRING'?' This is a spring lake, so everything is shaded a bit thinner, but the springs themselves are not on the map.':''} It can't see springs, pressure ridges or slush. <b>Drill and check.</b></div></div>`:''}
@@ -574,7 +574,10 @@ function setupIceMap(D,iceStart,mean,th,C,Cr){
     const d=days[k], fut=d>today;
     $('#iceDayLbl').innerHTML=`<span><b>${new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</b>${d===today?' · today':fut?' · forecast':''}</span><span class="muted">${Math.round(100*ok/Math.max(1,n))}% of lake 4"+</span>`;
   }
-  sl.oninput=draw; draw(); window.redrawIce=draw; syncChToggles();
+  const tb=$('#iceToday'), tIdx=()=>{const t=days.indexOf(today);return t<0?days.length-1:t;};
+  const paint=()=>{const on=+sl.value===tIdx();tb.style.background=on?'':'#23445c';tb.style.color=on?'':'var(--ink)';};
+  tb.onclick=()=>{sl.value=tIdx();draw();paint();};
+  sl.oninput=()=>{draw();paint();}; draw(); paint(); window.redrawIce=draw; syncChToggles();
   // thickness at one map cell for today, used by the location panel
   const tk=Math.max(0,days.indexOf(today)>=0?days.indexOf(today):days.length-1), lakeId=lake.id;
   window.iceAtIdx=i=>{ if(!lake||lake.id!==lakeId)return null; const dpt=grid.d[i]; if(isNaN(dpt))return null;
