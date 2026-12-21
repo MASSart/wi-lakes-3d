@@ -1,0 +1,26 @@
+{
+ "id": "bluelake",
+ "name": "Blue Lake",
+ "county": "Oneida",
+ "wbic": 1538600,
+ "dnrAcres": 441.0,
+ "dnrMaxFt": 49.0,
+ "surveyYear": 1972,
+ "grid": {
+  "file": "bluelake.png",
+  "w": 701,
+  "h": 583,
+  "x0": -9993375.818,
+  "y0": 5755865.772,
+  "px": 4.601,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.83921620022054,
+  "lon": -89.75800678997484
+ },
+ "modelMaxFt": 45.0,
+ "modelAcres": 450.2835973744763,
+ "hydroType": "SEEPAGE",
+ "unsurveyedAcres": 0
+}

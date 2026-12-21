@@ -15,5 +15,18 @@
   "Largemouth Bass": "Common",
   "Northern Pike": "Present",
   "Walleye": "Present"
+ },
+ "k": 0.29931158335827596,
+ "init": {
+  "0": [
+   40,
+   135,
+   745,
+   615,
+   0.29931158335827596,
+   [
+    0
+   ]
+  ]
  }
 }

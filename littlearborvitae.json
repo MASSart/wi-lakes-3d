@@ -1,0 +1,26 @@
+{
+ "id": "littlearborvitae",
+ "name": "Little Arbor Vitae Lake",
+ "county": "Vilas",
+ "wbic": 1545300,
+ "dnrAcres": 480.0,
+ "dnrMaxFt": 32.0,
+ "surveyYear": 1976,
+ "grid": {
+  "file": "littlearborvitae.png",
+  "w": 701,
+  "h": 598,
+  "x0": -9978154.153,
+  "y0": 5767702.479,
+  "px": 4.772,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.91207533451729,
+  "lon": -89.62120600685935
+ },
+ "modelMaxFt": 30.0,
+ "modelAcres": 552.3257019861729,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

@@ -34,6 +34,11 @@
     "midlake":       {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Musky": "Common", "Panfish": "Common", "Northern Pike": "Common", "Largemouth Bass": "Present", "Smallmouth Bass": "Present", "Walleye": "Present"}},
     "bigarborvitae": {"clarity": "stained", "weedMaxFt": 11, "dnr": {"Musky": "Abundant", "Walleye": "Abundant", "Panfish": "Common", "Largemouth Bass": "Common"}},
     "booth":         {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Panfish": "Common", "Largemouth Bass": "Common", "Musky": "Present", "Northern Pike": "Present", "Walleye": "Present"}},
-    "madeline":      {"clarity": "stained", "weedMaxFt": 13, "dnr": {"Panfish": "Abundant", "Musky": "Common", "Largemouth Bass": "Common", "Northern Pike": "Present", "Walleye": "Present"}}
+    "madeline":      {"clarity": "stained", "weedMaxFt": 13, "dnr": {"Panfish": "Abundant", "Musky": "Common", "Largemouth Bass": "Common", "Northern Pike": "Present", "Walleye": "Present"}},
+    "kawaguesaga":   {"clarity": "clear", "weedMaxFt": 15, "dnr": {"Panfish": "Abundant", "Musky": "Common", "Smallmouth Bass": "Common", "Walleye": "Common", "Largemouth Bass": "Present", "Northern Pike": "Present"}},
+    "littletomahawk":{"clarity": "clear", "weedMaxFt": 16, "dnr": {"Musky": "Common", "Largemouth Bass": "Common", "Smallmouth Bass": "Common", "Walleye": "Common", "Panfish": "Present", "Northern Pike": "Present"}},
+    "bluelake":      {"clarity": "clear", "weedMaxFt": 16, "dnr": {"Panfish": "Common", "Smallmouth Bass": "Common", "Walleye": "Common", "Largemouth Bass": "Present"}},
+    "gunlock":       {"clarity": "stained", "weedMaxFt": 13, "dnr": {"Panfish": "Abundant", "Musky": "Common", "Largemouth Bass": "Common", "Smallmouth Bass": "Present", "Northern Pike": "Present", "Walleye": "Present"}},
+    "littlearborvitae":{"clarity": "stained", "weedMaxFt": 10, "dnr": {"Musky": "Common", "Panfish": "Common", "Largemouth Bass": "Common", "Walleye": "Common"}}
   }
 }

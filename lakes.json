@@ -12,6 +12,12 @@
   "ready": true
  },
  {
+  "id": "bluelake",
+  "name": "Blue Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
   "id": "booth",
   "name": "Booth Lake",
   "county": "Oneida",
@@ -60,6 +66,12 @@
   "ready": true
  },
  {
+  "id": "gunlock",
+  "name": "Gunlock Lake",
+  "county": "Vilas",
+  "ready": true
+ },
+ {
   "id": "halfmoon",
   "name": "Halfmoon Lake",
   "county": "Lincoln",
@@ -72,8 +84,26 @@
   "ready": true
  },
  {
+  "id": "kawaguesaga",
+  "name": "Kawaguesaga Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
+  "id": "littlearborvitae",
+  "name": "Little Arbor Vitae Lake",
+  "county": "Vilas",
+  "ready": true
+ },
+ {
   "id": "littlebearskin",
   "name": "Little Bearskin Lake",
+  "county": "Oneida",
+  "ready": true
+ },
+ {
+  "id": "littletomahawk",
+  "name": "Little Tomahawk Lake",
   "county": "Oneida",
   "ready": true
  },

@@ -1,0 +1,26 @@
+{
+ "id": "littletomahawk",
+ "name": "Little Tomahawk Lake",
+ "county": "Oneida",
+ "wbic": 1543900,
+ "dnrAcres": 163.0,
+ "dnrMaxFt": 48.0,
+ "surveyYear": 1971,
+ "grid": {
+  "file": "littletomahawk.png",
+  "w": 534,
+  "h": 538,
+  "x0": -9979261.953,
+  "y0": 5748637.872,
+  "px": 3.0,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.7969177918218,
+  "lon": -89.63745290120731
+ },
+ "modelMaxFt": 45.0,
+ "modelAcres": 165.66806244395858,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}

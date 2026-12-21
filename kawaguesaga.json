@@ -1,0 +1,26 @@
+{
+ "id": "kawaguesaga",
+ "name": "Kawaguesaga Lake",
+ "county": "Oneida",
+ "wbic": 1542300,
+ "dnrAcres": 700.0,
+ "dnrMaxFt": 44.0,
+ "surveyYear": 1972,
+ "grid": {
+  "file": "kawaguesaga.png",
+  "w": 701,
+  "h": 687,
+  "x0": -9991517.321,
+  "y0": 5761025.282,
+  "px": 5.706,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.86748479208815,
+  "lon": -89.73826517639189
+ },
+ "modelMaxFt": 40.0,
+ "modelAcres": 714.4767576442374,
+ "hydroType": "DRAINAGE",
+ "unsurveyedAcres": 0
+}

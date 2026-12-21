@@ -491,6 +491,63 @@
     "lon": -89.649418,
     "note": "Large dam owned by Wisconsin Department Of Natural Resources. Current near a dam keeps ice thin or open, so stay well back."
    }
+  ],
+  "kawaguesaga": [
+   {
+    "type": "landing",
+    "name": "Kawaguesaga Boat Landing",
+    "lat": 45.87647226,
+    "lon": -89.72722555,
+    "note": "Concrete panels ramp, 1 lane, parking for 1-5 trailers. Run by Wisconsin Valley Improvement Corporation. Located off Dam Road."
+   },
+   {
+    "type": "dam",
+    "name": "Minocqua Dam",
+    "lat": 45.876251,
+    "lon": -89.727663,
+    "note": "Large dam owned by Wisconsin Valley Improvement Company. Current near a dam keeps ice thin or open, so stay well back."
+   }
+  ],
+  "littletomahawk": [],
+  "bluelake": [],
+  "gunlock": [
+   {
+    "type": "landing",
+    "name": "Gunlock Lake Access",
+    "lat": 45.91432783,
+    "lon": -89.82485354,
+    "note": "Paved ramp, 1 lane, parking for 1-5 trailers. Run by Lac du Flambeau Tribal. Located off Sunrise Camp Road."
+   }
+  ],
+  "littlearborvitae": [
+   {
+    "type": "landing",
+    "name": "Little Arbor Vitae Lake Boat Launch",
+    "lat": 45.91949704,
+    "lon": -89.61312268,
+    "note": "Concrete plank ramp, 1 lane, parking for 6-10 trailers. Run by NHAL Recreation Team Leader. There are separate launch and parking areas."
+   },
+   {
+    "type": "dam",
+    "name": "Henry Winat Dam",
+    "lat": 45.904241,
+    "lon": -89.614366,
+    "note": "Small dam owned by Winat, Henry. Current near a dam keeps ice thin or open, so stay well back."
+   },
+   {
+    "type": "dam",
+    "name": "Little Arbor Vitae Dam",
+    "lat": 45.905741,
+    "lon": -89.613656,
+    "note": "Small dam owned by Little Arbor Vitae L. D.. Current near a dam keeps ice thin or open, so stay well back."
+   },
+   {
+    "type": "dam",
+    "name": "Town Of Arbor Vitae Dam",
+    "lat": 45.906427,
+    "lon": -89.615372,
+    "note": "Small dam owned by Town Of Arbor Vitae. Current near a dam keeps ice thin or open, so stay well back."
+   }
   ]
  }
 }

@@ -1,0 +1,26 @@
+{
+ "id": "gunlock",
+ "name": "Gunlock Lake",
+ "county": "Vilas",
+ "wbic": 1539700,
+ "dnrAcres": 264.0,
+ "dnrMaxFt": 26.0,
+ "surveyYear": 1970,
+ "grid": {
+  "file": "gunlock.png",
+  "w": 394,
+  "h": 701,
+  "x0": -9999604.36,
+  "y0": 5767870.831,
+  "px": 4.275,
+  "scale": 5.0
+ },
+ "center": {
+  "lat": 45.91288309190099,
+  "lon": -89.82002013535532
+ },
+ "modelMaxFt": 25.97724151611328,
+ "modelAcres": 270.51971275264475,
+ "hydroType": "SPRING",
+ "unsurveyedAcres": 0
+}

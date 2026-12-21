@@ -57,6 +57,11 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Big Arbor Vitae Lake | 1971, 1 sheet | 1,070 / 1,094 | 41 / 40 ft |
 | Booth Lake | 1941, 1 sheet | 204 / 209 | 34 / 30 ft |
 | Madeline Lake | 1969, 1 sheet | 172 / 175 | 17 / 17 ft |
+| Kawaguesaga Lake | 1972, 1 sheet | 700 / 714 | 44 / 40 ft |
+| Little Tomahawk Lake | 1971, 1 sheet | 163 / 166 | 48 / 45 ft |
+| Blue Lake | 1972, 1 sheet | 441 / 450 | 49 / 45 ft |
+| Gunlock Lake | 1970, 1 sheet | 264 / 271 | 26 / 26 ft |
+| Little Arbor Vitae Lake | 1976, 1 sheet | 480 / 552 | 32 / 30 ft |
 
 Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
 
