@@ -45,7 +45,7 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Pine Lake | 1969, 1 sheet | 132 / 133 | 17 / 17 ft |
 | Wood Lake | 1969, 1 sheet | 62 / 63 | 33 / 33 ft |
 | Jersey City Flowage | 1971, 2 sheets | 423 / 436 | 20 / 15 ft |
-| Rice River Flowage | 1974, 3 sheets | 764 / 769 | 26 / 21 ft |
+| Rice River Flowage | 1974, 3 sheets (retraced Dec 21 2026) | 764 / 769 | 26 / 25 ft |
 | Muskellunge Lake | 1938, 1 sheet | 160 / 162 | 26 / 26 ft |
 | Silver Lake | 1940, 1 sheet | 80 / 80 | 39 / 38 ft |
 | Clear Lake | 1941, 1 sheet | 259 / 260 | 45 / 45 ft |

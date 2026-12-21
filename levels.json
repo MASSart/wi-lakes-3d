@@ -55,11 +55,7 @@
   "rice": {
    "res": "RIC",
    "ref": 1463.1,
-   "refNote": "Surveyed June 1974 along with Lake Nokomis, water at about 1,463.1 ft",
-   "flat": [
-    3.7,
-    7.6
-   ]
+   "refNote": "Surveyed June 1974 along with Lake Nokomis, water at about 1,463.1 ft"
   },
   "bridge": {
    "res": "RIC",
