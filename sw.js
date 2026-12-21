@@ -1,5 +1,5 @@
 // Offline cache for WISice. Bump VERSION when files change.
-const VERSION = 'wi-lakes-v33';
+const VERSION = 'wi-lakes-v34';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'lakes.json', 'fish.json', 'landmarks.json', 'lakestats.json', 'regs.json', 'stocking.json', 'gauges.json',
@@ -34,7 +34,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (url.origin !== location.origin) return;            // weather API etc. go straight to network
-  const isApp = req.mode === 'navigate' || /\.(html|json|js|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
+  const isApp = req.mode === 'navigate' || /\.(html|json|js|webmanifest|png)$/.test(url.pathname) || url.pathname.endsWith('/');
   if (isApp) {
     // Network first for the app itself and its data: updates arrive as soon as there's signal,
     // and the saved copy is used on the ice. Gives up after 4 s so a weak signal doesn't stall.
