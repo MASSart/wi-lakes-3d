@@ -142,12 +142,67 @@ async function loadLake(id){
   for(let i=0;i<W*H;i++){const v=id1.data[i*4];d[i]=v===255?NaN:v/meta.grid.scale;}
   let c=null;try{const id2=await loadImageData(`${id}_c.png`);c=new Uint8Array(W*H);for(let i=0;i<W*H;i++)c[i]=id2.data[i*4]>127?1:0;}catch(e){}
   let u=null;if(meta.unsurveyedAcres){try{const id3=await loadImageData(`${id}_u.png`);u=new Uint8Array(W*H);for(let i=0;i<W*H;i++)u[i]=id3.data[i*4]>127?1:0;}catch(e){}}
-  lake=meta; grid={W,H,d,max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[]; CHMASK=null; CH_ON=true; WARNED={};
+  lake=meta; grid={W,H,d,d0:d.slice(),max:meta.modelMaxFt,u}; caution=c; window.iceAtIdx=null; meHist=[]; CHMASK=null; CH_ON=true; WARNED={};
   if(!LMDB){try{LMDB=await (await fetch('landmarks.json')).json();}catch(e){LMDB={lakes:{}};}}
   lms=(LMDB.lakes[id]||[]).map(m=>{const[X,Y]=toMerc(m.lat,m.lon);return{...m,gx:(X-meta.grid.x0)/meta.grid.px,gy:(meta.grid.y0-Y)/meta.grid.px};});
   store.set('lastLake',id);
+  LEVEL=await savedLevel(id); if(lake!==meta)return; applyLevel();
+  refreshLevel(id);
   build3D(); buildMap(); renderIce(); renderInfo(); updateMe(); buildFish();
 }
+
+// ---------- Water level: shift map depths to today's level ----------
+// levels.json says which dam holds each lake, the water elevation its map was drawn at, and the last weekly report.
+// Depth now = map depth - (map elevation - current elevation) - the user's own correction (from a drilled hole).
+let LEVELS=null, LEVEL=null;
+async function savedLevel(id){
+  if(!LEVELS){try{LEVELS=await (await fetch('levels.json')).json();}catch(e){}}
+  const L=LEVELS?.lakes?.[id], R=L&&LEVELS.reservoirs[L.res], adj=store.get('wl_'+id,null);
+  let g=null;
+  if(R){ g={elev:R.last.elev,date:R.last.date,live:false}; const c=store.get('wlive_'+R.feed,null); if(c&&c.date>=g.date)g=c; }
+  const gauge=g?L.ref-g.elev:0;
+  return {L,R,g,gauge,adj:adj?adj.ft:0,adjDate:adj&&adj.date,drop:gauge+(adj?adj.ft:0)};}
+async function refreshLevel(id){ // live reading from the dam operator, at most every 3 h
+  const L=LEVELS?.lakes?.[id], R=L&&LEVELS.reservoirs[L.res]; if(!R||navigator.onLine===false)return;
+  const key='wlive_'+R.feed, c=store.get(key,null); if(c&&Date.now()-c.t<3*3600e3)return;
+  const ac=new AbortController(), to=setTimeout(()=>ac.abort(),12000);
+  try{const z=d=>d.toISOString().slice(0,19)+'Z', now=new Date();
+    const u=`https://fews.wvic.com:8443/FewsWebServices/rest/fewspiservice/v1/timeseries?locationIds=${R.feed}&parameterIds=HW&moduleInstanceIds=DamTender_Transform&qualifierIds=Official&startTime=${encodeURIComponent(z(new Date(now-45*864e5)))}&endTime=${encodeURIComponent(z(now))}&documentFormat=PI_JSON`;
+    const j=await (await fetch(u,{signal:ac.signal})).json(); let best=null;
+    for(const ts of j.timeSeries||[]) for(const e of ts.events||[]){ const v=parseFloat(e.value);
+      if(String(e.flag)==='8'||!(v>R.min-3&&v<R.max+3))continue; // skip missing or impossible readings
+      if(!best||e.date+e.time>best.k)best={k:e.date+e.time,elev:v,date:e.date}; }
+    if(best&&best.date>=R.last.date){ store.set(key,{t:Date.now(),elev:best.elev,date:best.date,live:true}); if(lake&&lake.id===id)await relevel(); }
+  }catch(e){} finally{clearTimeout(to);} }
+function applyLevel(){ const dr=LEVEL?LEVEL.drop:0, {d,d0}=grid; grid.ex=dr>0?new Uint8Array(d.length):null;
+  // Spots at or above today's water line stay on the map as "very shallow or dry", so ice and current warnings still cover them
+  for(let i=0;i<d.length;i++){ if(isNaN(d0[i]))continue; const v=d0[i]-dr; d[i]=v>0?v:0; if(dr>0&&v<=0)grid.ex[i]=1; }
+  grid.max=Math.max(1,lake.modelMaxFt-dr); }
+async function relevel(){ const id=lake.id, old=LEVEL?LEVEL.drop:0, n=await savedLevel(id); if(lake.id!==id)return; LEVEL=n;
+  if(Math.abs(n.drop-old)>=0.05){ const v={s:mp.s,ox:mp.ox,oy:mp.oy}; applyLevel(); window.iceAtIdx=null; meHist=[]; build3D(true); buildMap(); Object.assign(mp,v); renderIce(); buildFish(); }
+  updateMe(); renderInfo(); }
+const fmtFt=v=>v<1?'under 1':v.toFixed(0);
+const shortDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const levelAge=()=>LEVEL&&LEVEL.g?Math.floor((Date.now()-new Date(LEVEL.g.date+'T12:00:00'))/864e5):0;
+function levelLine(){ if(!LEVEL||(!LEVEL.g&&!LEVEL.adj))return''; const a=Math.abs(LEVEL.drop).toFixed(1), w=LEVEL.drop>=0?'below':'above';
+  return `Water ${a} ft ${w} the map${LEVEL.g?` (${shortDate(LEVEL.g.date)} reading${levelAge()>10?', <span class="warn" style="color:var(--warn)">old</span>':''}${LEVEL.adj?' + your correction':''})`:' (your correction)'}`; }
+function dryMsg(k){ return grid.ex&&grid.ex[k]?`Very shallow or dry at this water level <span style="color:var(--muted);font-weight:400">(map shows ${grid.d0[k].toFixed(0)} ft)</span>`:null; }
+function levelCard(){ const l=LEVEL||{}, inp='width:80px;font:inherit;margin:4px 6px 0 0;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)';
+  return `<div class="card" id="levelCard"><h3>Water level</h3>
+  ${l.g?`<div class="big">${Math.abs(l.gauge).toFixed(1)} ft ${l.gauge>=0?'below':'above'} the map</div>
+   <div class="muted">${l.R.name}: ${l.g.elev.toFixed(2)} ft on ${shortDate(l.g.date)} (${l.g.live?'live feed':'weekly report'}), from the dam operator, Wisconsin Valley Improvement Co. Full is ${l.R.max.toFixed(2)} ft. ${l.L.refNote}. Every depth in the app is shifted by this.${levelAge()>10?` <b style="color:var(--warn)">This reading is ${levelAge()} days old, so the level has probably moved. Open the app with signal to check for a newer one.</b>`:''}${l.L.res==='RIC'&&l.L.approx?' When the reservoir is drawn way down, this lake could sit higher than the reading at the dam, so check it with a drilled hole.':''}${l.L.flat?` <b style="color:var(--warn)">On this lake the app's bottom runs too shallow on the flats: it averages ${l.L.flat[0]} ft at full water and the DNR says ${l.L.flat[1]} ft. Tan areas marked very shallow or dry may still hold a few feet of water.</b>`:''}</div>
+   ${l.gauge>=1?`<div style="margin-top:6px;color:var(--warn)">On a lowered flowage, ice near shore can sag, crack or hang over air. Be extra careful getting on and off.</div>`:''}`
+  :`<div class="muted">No public water-level reading for this lake, so depths are as mapped. In a dry year the real depth can be a few feet less.</div>`}
+  <div style="margin-top:10px"><b>Set it from a hole you drilled</b><div class="muted">Stand at the hole with 📍 Me on and enter the depth from the water in the hole to the bottom. The whole lake shifts to match. Pick a flat spot; near a drop-off, GPS can throw it off.</div>
+  <input type="number" id="wlMeas" min="0" max="120" step="0.5" inputmode="decimal" placeholder="ft" style="${inp}"><button class="act" id="wlSave">Use this depth</button>${l.adj?` <button class="act" id="wlClear" style="background:#23445c;color:var(--ink)">Clear</button><div class="muted" style="margin-top:6px">Your correction: ${Math.abs(l.adj).toFixed(1)} ft ${l.adj>=0?'shallower':'deeper'}, set ${shortDate(l.adjDate)}.</div>`:''}</div></div>`; }
+function wireLevelCard(){ const b=$('#wlSave'); if(!b)return;
+  b.onclick=()=>{ const v=parseFloat($('#wlMeas').value); if(!(v>=0))return toast('Enter the depth you measured');
+    const a=me&&me.at; if(!a||a.out||a.gx==null)return toast('Turn on 📍 Me and stand at the hole first');
+    if(me.acc>25)return toast('GPS is still rough. Wait for it to settle, then try again');
+    const raw=grid.d0[Math.floor(a.gy)*grid.W+Math.floor(a.gx)]; if(isNaN(raw))return toast('That spot is land on the map');
+    const ft=Math.round((raw-LEVEL.gauge-v)*10)/10; if(Math.abs(ft)>12)return toast('That is more than 12 ft off the map, so it is probably not water level');
+    store.set('wl_'+lake.id,{ft,date:localDate()}); relevel(); toast('Depths updated'); };
+  const c=$('#wlClear'); if(c)c.onclick=()=>{store.set('wl_'+lake.id,null);relevel();toast('Correction cleared');}; }
 function depthAtMerc(X,Y){ if(!grid)return null; const g=lake.grid;
   const gx=(X-g.x0)/g.px, gy=(g.y0-Y)/g.px; const ix=Math.floor(gx), iy=Math.floor(gy);
   if(ix<0||iy<0||ix>=grid.W||iy>=grid.H) return {out:true};
@@ -206,6 +261,7 @@ function build3D(keepCam){
     let col=isNaN(v)?[150,140,110]:depthColor(dep);
     if(grid.u&&grid.u[(j*step)*W+i*step]) col=col.map(x=>x*0.45+150*0.55);
     if(!isNaN(v)&&dep>0.2){const f=dep/5, fr=f-Math.floor(f); if(fr<0.06||fr>0.94) col=col.map(x=>x*0.55+255*0.45);} // 5-ft contour bands
+    if(grid.ex&&grid.ex[(j*step)*W+i*step]) col=[176,160,130];
     if(CHM&&CHM[(j*step)*W+i*step]) col=[255,45,111];
     C[k*3]=col[0]/255;C[k*3+1]=col[1]/255;C[k*3+2]=col[2]/255;}
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;
@@ -267,6 +323,7 @@ function buildMap(){
       if(nb.some(q=>isNaN(q))) c=[20,20,20];}
     im.data.set([c[0],c[1],c[2],255],k*4);
     if(grid.u&&grid.u[k]&&!isNaN(v)){c=c.map(x=>x*0.5+150*0.5); if((i-j)%5===0)c=[90,90,90]; im.data.set([c[0],c[1],c[2],255],k*4);}
+    if(grid.ex&&grid.ex[k]){c=(i+j)%5===0?[120,104,80]:[176,160,130]; im.data.set([c[0],c[1],c[2],255],k*4);}
     if(caution&&caution[k]){const s=((i+j)%6<3);im2.data.set(s?[255,140,0,150]:[255,140,0,40],k*4);}}
   x.putImageData(im,0,0); x2.putImageData(im2,0,0); mp.img=off; mp.cimg=off2;
   const cv=$('#map'); mp.cv=cv;
@@ -286,7 +343,7 @@ function buildMap(){
     new ResizeObserver(()=>{fitMap();drawMap();}).observe(cv);
   }
   syncChToggles();
-  fitMap(); $('#legend2d').innerHTML=legendHTML(grid.max); drawMap();
+  fitMap(); $('#legend2d').innerHTML=legendHTML(grid.max)+(grid.ex&&grid.ex.includes(1)?'<div><i style="background:rgb(176,160,130)"></i>very shallow<br>or dry</div>':''); drawMap();
 }
 function fitMap(){const cv=mp.cv;if(!cv||!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;mp.s=Math.min(w/grid.W,h/grid.H)*0.95;mp.ox=(w-grid.W*mp.s)/2;mp.oy=(h-grid.H*mp.s)/2;}
 function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
@@ -310,7 +367,7 @@ function tapMap(e){const r=mp.cv.getBoundingClientRect();const gx=(e.clientX-r.l
   const c=caution&&caution[iy*grid.W+ix]; const chm=channelMask(), onCh=chm&&chm[iy*grid.W+ix];
   const u=grid.u&&grid.u[iy*grid.W+ix];
   const nl=nearestLanding(gx,gy);
-  $('#tapInfo').innerHTML=(isNaN(v)?'Land / not mapped':`<big>${u?'~':''}${v.toFixed(0)} ft</big> deep${u?' · <span style="color:var(--muted)">not on DNR survey, rough guess</span>':''}${onCh?' · <span style="color:#ff2d6f">old river channel</span>':''}${c?' · <span style="color:var(--warn)">caution: current</span>':''}`)+(nl?`<br><span style="color:var(--muted)">${fmtMi(nl.d)} from ${nl.m.name}</span>`:''); drawMap();}
+  $('#tapInfo').innerHTML=(isNaN(v)?'Land / not mapped':dryMsg(iy*grid.W+ix)?dryMsg(iy*grid.W+ix)+(c?' · <span style="color:var(--warn)">caution: current</span>':''):`<big>${u?'~':''}${fmtFt(v)} ft</big> deep${u?' · <span style="color:var(--muted)">not on DNR survey, rough guess</span>':''}${onCh?' · <span style="color:#ff2d6f">old river channel</span>':''}${c?' · <span style="color:var(--warn)">caution: current</span>':''}`)+(nl?`<br><span style="color:var(--muted)">${fmtMi(nl.d)} from ${nl.m.name}</span>`:'')+(levelLine()?`<br><span style="color:var(--muted)">${levelLine()}</span>`:''); drawMap();}
 
 // ---------- Landmarks (boat landings, dams) ----------
 const showLM=()=>$('#showLM').checked;
@@ -407,7 +464,7 @@ function updateMe(){
   el.style.display='block'; const at=me.at, acc=Math.round(me.acc);
   const accTxt=acc>25?`<span class="warn">GPS ±${acc} m, wait for it to settle</span>`:`GPS ±${acc} m`;
   if(at.out||at.depth==null){
-    el.innerHTML=`<div class="row"><div><b>${at.out?'Not on '+lake.name:'On land or an unmapped spot'}</b></div><div class="sub">${accTxt}</div></div><div id="hereSwitch" class="sub">${at.out?'Checking which lake you\'re on…':''}</div>`;
+    el.innerHTML=`<div class="row"><div><b>${at.out?'Not on '+lake.name:'On land or an unmapped spot'}</b></div><div class="sub">${accTxt}</div></div><div id="hereSwitch" class="sub">${at.out?'Checking which lake you\'re on…':levelLine()}</div>`;
     if(at.out&&Date.now()-lastLakeCheck>15000){lastLakeCheck=Date.now();
       findLakeAt(me.lat,me.lon).then(m=>{const h=$('#hereSwitch');if(!h)return;
         if(m){h.innerHTML=`You're on <b>${m.name}</b>. <button id="goLake">Switch to it</button>`;$('#goLake').onclick=()=>{$('#lakeSel').value=m.id;loadLake(m.id);};}
@@ -419,12 +476,14 @@ function updateMe(){
     const dn=dropNear(at.gx,at.gy), nl=nearestLanding(at.gx,at.gy);
     const drop=dn&&dn.hi-dn.lo>=4?`Drop-off: ${dn.lo.toFixed(0)}–${dn.hi.toFixed(0)} ft within 100 ft`:'Flat bottom here';
     const ice=window.iceAtIdx?window.iceAtIdx(Math.floor(at.gy)*grid.W+Math.floor(at.gx)):null;
-    el.innerHTML=`<div class="row"><div class="d">${at.unsurveyed?'~':''}${at.depth.toFixed(0)} ft</div><div class="sub" style="text-align:right">under you${trend}<span class="more"><br>${accTxt}</span></div></div>
+    el.innerHTML=`<div class="row">${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))?`<div><b>${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))}</b></div>`:`<div class="d">${at.unsurveyed?'~':''}${fmtFt(at.depth)} ft</div>`}<div class="sub" style="text-align:right">under you${trend}<span class="more"><br>${accTxt}</span></div></div>
       <div class="more"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
+      ${levelLine()?`<div class="sub">${levelLine()}</div>`:''}<button id="fixDepth" style="padding:4px 10px;margin:4px 0 0">Depth wrong? Fix it</button>
       ${ice!=null?`<div>Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}
       </div>${hazardHTML(at)}<div class="more">
       ${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}</div>`;
   }
+  const fd=$('#fixDepth'); if(fd)fd.onclick=()=>{document.querySelector('nav button[data-v="vinfo"]').click(); $('#levelCard').scrollIntoView({block:'center'}); $('#wlMeas').focus();};
   draw3D(); drawMap(); drawFish();
 }
 
@@ -875,10 +934,12 @@ function renderInfo(){
   if(!lake)return; const l=lake;
   $('#info').innerHTML=`<div class="card"><h3>${l.name} · ${l.county} County</h3>
   DNR water body ID ${l.wbic}. DNR lists ${l.dnrAcres} acres, max depth ${l.dnrMaxFt} ft.${l.hydroType?` DNR lake type: <b>${({SPRING:'spring lake',SEEPAGE:'seepage lake',DRAINAGE:'drainage lake',DRAINED:'drained lake'})[l.hydroType]||l.hydroType.toLowerCase()}</b> (${({SPRING:'fed mainly by groundwater springs, with a stream flowing out',SEEPAGE:'no stream in or out; fed by groundwater, rain and runoff',DRAINAGE:'a stream flows in and out',DRAINED:'no stream in, but a stream flows out'})[l.hydroType]||''}).${l.hydroType==='SPRING'?' Spring water can keep ice thinner over the springs, so check the ice often.':''}`:''}</div>
+  ${levelCard()}
   <div class="card"><h3>Where the depths come from</h3><div class="muted">${l.source?`${l.source}. The 1 ft depth lines and printed depths were traced, and the bottom between lines is interpolated.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the chart, so depths there are a rough guess.`:''} Not for navigation.</div></div><div style="display:none"><div>`:''}Traced from the Wisconsin DNR's ${l.surveyYear} lake survey map (scanned paper sheets), lined up to the DNR's current 1:24,000 shoreline so sizes and positions are true to scale. Depth lines were read at their printed values; the bottom between lines is interpolated, so expect ±2–3 ft between lines and more where the old map had no lines. Model max depth ${l.modelMaxFt.toFixed(0)} ft (DNR: ${l.dnrMaxFt} ft) — the very deepest holes and the steepest drop-offs come out a little softened, and shallow flats near shore read a bit shallower than the DNR's survey stats.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the sheets I could line up, so depths there are a rough guess from nearby lines.`:''} The lake bottom can have shifted since ${l.surveyYear}. Not for navigation.</div></div>
   ${lms.length?`<div class="card"><h3>Landings &amp; dams</h3><table class="sp">${lms.map(m=>`<tr><td>${m.type==='dam'?'🟧':'🟢'} <b>${m.name}</b><br><span class="muted">${m.note}</span></td><td style="text-align:right;vertical-align:top"><a href="https://maps.apple.com/?daddr=${m.lat},${m.lon}" style="color:var(--accent)">Directions</a></td></tr>`).join('')}</table><div class="muted" style="margin-top:6px">From the DNR's public boat access list. Landings can be unplowed in winter.</div></div>`:''}
   <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate and the Fish tab's live weather need signal once; they then keep the last copy (the Fish tab still works offline from the time of day).</div></div>
   <div class="card"><h3>Add to Home Screen</h3><div class="muted"><b>iPhone:</b> in Safari tap Share → Add to Home Screen.<br><b>Android:</b> in Chrome tap the ⋮ menu → Add to Home screen (or Install app). Samsung Internet: ≡ menu → Add page to → Home screen. If you opened the link from Facebook, Messenger or a text, open it in Chrome first. It opens full-screen like an app and works offline.</div></div>`;
+  wireLevelCard();
 }
 
 // ---------- tabs / boot ----------

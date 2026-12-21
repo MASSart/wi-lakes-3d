@@ -1,0 +1,123 @@
+{
+ "source": "Wisconsin Valley Improvement Company (wvic.com). 'last' values are from its Weekly Reservoir Reports; the app checks its live feed for something newer.",
+ "reservoirs": {
+  "RIC": {
+   "name": "Rice Reservoir (Nokomis chain)",
+   "feed": "RIC",
+   "max": 1463.25,
+   "min": 1448.25,
+   "last": {
+    "elev": 1457.65,
+    "date": "2026-11-22"
+   }
+  },
+  "SPD": {
+   "name": "Spirit Reservoir",
+   "feed": "SPD",
+   "max": 1437.88,
+   "min": 1424.88,
+   "last": {
+    "elev": 1433.84,
+    "date": "2026-11-22"
+   }
+  },
+  "WOW": {
+   "name": "Willow Reservoir",
+   "feed": "WOW",
+   "max": 1529.35,
+   "min": 1510.85,
+   "last": {
+    "elev": 1522.07,
+    "date": "2026-11-22"
+   }
+  },
+  "MIN": {
+   "name": "Minocqua chain",
+   "feed": "MIN",
+   "max": 1585.05,
+   "min": 1582.72,
+   "last": {
+    "elev": 1584.28,
+    "date": "2026-11-15"
+   }
+  }
+ },
+ "lakes": {
+  "nokomis": {
+   "res": "RIC",
+   "ref": 1463.1,
+   "refNote": "The DNR map prints the water at 1,463.05-1,463.28 ft in June 1974",
+   "flat": [
+    8.8,
+    11.4
+   ]
+  },
+  "rice": {
+   "res": "RIC",
+   "ref": 1463.1,
+   "refNote": "Surveyed June 1974 along with Lake Nokomis, water at about 1,463.1 ft",
+   "flat": [
+    3.7,
+    7.6
+   ]
+  },
+  "bridge": {
+   "res": "RIC",
+   "ref": 1463.1,
+   "approx": true,
+   "refNote": "Surveyed July 1971; the map prints no water level, so a normal full summer pool is assumed",
+   "flat": [
+    5.2,
+    7.7
+   ]
+  },
+  "deer": {
+   "res": "RIC",
+   "ref": 1463.1,
+   "approx": true,
+   "refNote": "The map's water level isn't tied to the dam's gauge, so a normal full summer pool is assumed"
+  },
+  "spirit": {
+   "res": "SPD",
+   "ref": 1437.57,
+   "refNote": "The DNR map prints full water at 1,437.57 ft",
+   "flat": [
+    7.1,
+    9.2
+   ]
+  },
+  "willow": {
+   "res": "WOW",
+   "ref": 1529.35,
+   "refNote": "The DNR map prints full water at 1,529.35 ft",
+   "flat": [
+    5.2,
+    10.3
+   ]
+  },
+  "minocqua": {
+   "res": "MIN",
+   "ref": 1584.55,
+   "approx": true,
+   "refNote": "The map isn't tied to the dam's gauge, so the middle of the normal summer range is assumed"
+  },
+  "kawaguesaga": {
+   "res": "MIN",
+   "ref": 1584.55,
+   "approx": true,
+   "refNote": "The map isn't tied to the dam's gauge, so the middle of the normal summer range is assumed"
+  },
+  "midlake": {
+   "res": "MIN",
+   "ref": 1584.55,
+   "approx": true,
+   "refNote": "The map isn't tied to the dam's gauge, so the middle of the normal summer range is assumed"
+  },
+  "littletomahawk": {
+   "res": "MIN",
+   "ref": 1584.55,
+   "approx": true,
+   "refNote": "The map isn't tied to the dam's gauge, so the middle of the normal summer range is assumed"
+  }
+ }
+}

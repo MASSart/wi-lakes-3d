@@ -14,3 +14,7 @@ Scripts used to turn DNR scanned lake maps into the app's depth grids (expects a
 - 42 lakes live (Prairie, Mercer and Julia added Dec 21 2026; Mercer needed an `init` box and merged shore lines split by distance from shore in mercer_fix.py). Not done: Tomahawk Lake (3 sheets; sheets 1 and 3 pinned by section corners in cfg/tomahawklake.json, sheet 2 has no clear corners), Squirrel and Katherine (multi-sheet), Carrol, Twin, Garth, Currie, Birch (georef + bend done, lines merged with weed-bed dots and shore hatching; needs hand splitting like Mercer), Swamp, Emma, Oneida, McCormick.
 - Surveys: tomahawk_survey.json, minocqua_survey.json. Skip Lac du Flambeau reservation lakes (tribal rules).
 - Each season: run stocking.py and regs.py to refresh stocking.json and regs.json; lakestats.py after adding lakes; channels.py for new river flowages.
+
+## Water levels (Dec 21 2026)
+- `levels.json` ties each WVIC lake to its dam gauge and the water elevation its DNR map was drawn at. Refresh `last` from the Weekly Reservoir Reports on wvic.com; the app also asks the live feed from the phone.
+- Known problem: bottoms of the big flowages are too shallow on the flats. Mean depth, app vs the volume/area printed on the DNR map: Rice River 3.7 vs 7.6 ft, Willow 5.2 vs 10.3, Nokomis 8.8 vs 11.4, Bridge 5.2 vs 7.7, Spirit 7.1 vs 9.2 (Deer matches, 23.2 vs 23.1). Likely areas inside the 5 ft line being filled as under 5 ft. When fixed, drop the matching `flat` entry in levels.json.
