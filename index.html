@@ -547,6 +547,8 @@ function cautionDist(){
 function setupIceMap(D,iceStart,mean,th,C,Cr){
   const cv=$('#iceMap'),sl=$('#iceDay'); if(!cv||!grid)return;
   const W=grid.W,H=grid.H; cv.width=W; cv.height=H;
+  // long, skinny lakes: cap the height at ~60% of the screen instead of filling the full width
+  cv.style.display='block'; cv.style.margin='0 auto'; cv.style.width=`min(100%, ${(60*W/H).toFixed(2)}vh)`;
   const ctx=cv.getContext('2d'), img=ctx.createImageData(W,H), dist=cautionDist();
   const spring=lake.hydroType==='SPRING'?0.9:1, today=localDate();
   // freezing degree-days since ice-on, for each day
