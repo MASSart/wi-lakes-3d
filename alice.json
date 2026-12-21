@@ -22,7 +22,7 @@
  "modelMaxFt": 32.0,
  "modelAcres": 1445.1782995207768,
  "hydroType": "DRAINAGE",
- "unsurveyedAcres": 181,
+ "unsurveyedAcres": 77,
  "source": "Depth chart provided by the Lake Alice Association, lined up to DNR boat-landing GPS points",
  "channel": {
   "lines": [

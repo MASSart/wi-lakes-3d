@@ -37,7 +37,13 @@ zz=(X+1j*Y-t)/r; u=(zz.real-x0).astype(np.float32); vq=(-zz.imag-y0).astype(np.f
 Fz=np.nan_to_num(F,nan=0).astype(np.float32); Fv=np.isfinite(F).astype(np.float32)
 S=cv2.boxFilter(Fz,-1,(2,2),normalize=False); N=cv2.boxFilter(Fv,-1,(2,2),normalize=False)
 s=cv2.remap(S,u,vq,cv2.INTER_NEAREST,borderValue=0); nn=cv2.remap(N,u,vq,cv2.INTER_NEAREST,borderValue=0)
-cov=cv2.remap(water.astype(np.uint8),u,vq,cv2.INTER_NEAREST,borderValue=0)>0
+CN=(cv2.imread('cnt.png',0)>0).astype(np.uint8)[y0:y1,x0:x1]
+inv=1-CN; nh,lh,sh,_=cv2.connectedComponentsWithStats(inv,connectivity=4)
+for k in range(1,nh):
+    xx,yy,ww,hh,aa=sh[k]
+    if aa<60000 and xx>0 and yy>0 and xx+ww<CN.shape[1] and yy+hh<CN.shape[0]: CN[lh==k]=1
+cov=cv2.remap(CN,u,vq,cv2.INTER_NEAREST,borderValue=0)>0
+cov=cv2.dilate(cov.astype(np.uint8),np.ones((5,5),np.uint8))>0
 fx=lake&(nn>0.5); D0=np.where(fx,s/np.maximum(nn,1e-6),0.0)
 D=LN.laplace(D0,lake,fx)
 D=np.where(lake,np.clip(D,0.3,32),np.nan)
