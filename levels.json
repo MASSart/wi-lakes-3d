@@ -46,11 +46,7 @@
   "nokomis": {
    "res": "RIC",
    "ref": 1463.1,
-   "refNote": "The DNR map prints the water at 1,463.05-1,463.28 ft in June 1974",
-   "flat": [
-    8.8,
-    11.4
-   ]
+   "refNote": "The DNR map prints the water at 1,463.05-1,463.28 ft in June 1974"
   },
   "rice": {
    "res": "RIC",
@@ -61,11 +57,7 @@
    "res": "RIC",
    "ref": 1463.1,
    "approx": true,
-   "refNote": "Surveyed July 1971; the map prints no water level, so a normal full summer pool is assumed",
-   "flat": [
-    5.2,
-    7.7
-   ]
+   "refNote": "Surveyed July 1971; the map prints no water level, so a normal full summer pool is assumed"
   },
   "deer": {
    "res": "RIC",
@@ -76,20 +68,12 @@
   "spirit": {
    "res": "SPD",
    "ref": 1437.57,
-   "refNote": "The DNR map prints full water at 1,437.57 ft",
-   "flat": [
-    7.1,
-    9.2
-   ]
+   "refNote": "The DNR map prints full water at 1,437.57 ft"
   },
   "willow": {
    "res": "WOW",
    "ref": 1529.35,
-   "refNote": "The DNR map prints full water at 1,529.35 ft",
-   "flat": [
-    5.2,
-    10.3
-   ]
+   "refNote": "The DNR map prints full water at 1,529.35 ft"
   },
   "minocqua": {
    "res": "MIN",

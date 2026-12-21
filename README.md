@@ -25,10 +25,10 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 ## Lakes
 | Lake | DNR survey | Acres (DNR / model) | Max depth (DNR / model) |
 |---|---|---|---|
-| Lake Nokomis | 1974, 5 sheets | 2,274 / 2,286 | 33 / 31 ft |
+| Lake Nokomis | 1974, 5 sheets (retraced Dec 21 2026) | 2,274 / 2,286 | 33 / 31 ft |
 | Lake Mohawksin | 1969, 3 sheets | 1,515 / 1,686* | 25 / 23 ft |
-| Spirit River Flowage | 1982, 6 sheets | 1,220 / 1,221 | 25 / 24 ft |
-| Bridge Lake | 1971, 1 sheet | 419 / 424 | 15 / 15 ft |
+| Spirit River Flowage | 1982, 6 sheets, first 4 used (retraced Dec 21 2026) | 1,220 / 1,221 | 25 / 25 ft |
+| Bridge Lake | 1971, 1 sheet (retraced Dec 21 2026) | 419 / 424 | 15 / 15 ft |
 | Crystal Lake | 1974, 1 sheet | 105 / 106 | 22 / 22 ft |
 | Halfmoon Lake | 1972, 1 sheet | 102 / 104 | 14 / 14 ft |
 | Lake Clara | 1939, 1 sheet | 84 / 84 | 37 / 37 ft |
@@ -49,7 +49,7 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Muskellunge Lake | 1938, 1 sheet | 160 / 162 | 26 / 26 ft |
 | Silver Lake | 1940, 1 sheet | 80 / 80 | 39 / 38 ft |
 | Clear Lake | 1941, 1 sheet | 259 / 260 | 45 / 45 ft |
-| Willow Flowage | 1983, 4 sheets | 4,217 / 4,402 | 30 / 30 ft |
+| Willow Flowage | 1983, 4 sheets (retraced Dec 21 2026) | 4,217 / 4,402 | 30 / 30 ft |
 | East Horsehead Lake | 1941, 1 sheet | 191 / 195 | 27 / 27 ft |
 | West Horsehead Lake | 1941, 1 sheet | 145 / 148 | 23 / 23 ft |
 | Washburn Lake | 1940, 1 sheet | 85 / 86 | 27 / 27 ft |
@@ -80,7 +80,7 @@ Multi-sheet flowages (Jersey City, Rice River, Willow) were lined up using the s
 
 Lakes added Dec 20 2026 (Bridge, Crystal, Deer, Halfmoon, Clara, Manson): the scanned DNR map was lined up to the DNR shoreline automatically (and, for the 1939 WPA maps of Lake Clara and Manson Lake, gently bent to it, since those hand-drawn maps are stretched in places). Each printed depth line was then given its printed value, and the bottom between lines was filled with a smooth surface. Spot soundings on the maps (like "X 14'") set the deepest points. For the bigger lakes with many tightly packed lines (Crescent, Squash, Seven Island, Bearskin, Little Bearskin, Pesobic), line values were assigned by counting lines in from the shore and checked against the printed labels, so small areas may be off by one line (5 ft).
 
-DNR scanned lake survey maps were lined up to the DNR 1:24,000 hydrography shoreline (true size and position), the depth lines were traced and read at their printed values, and the bottom between lines was interpolated. Expect ±2–3 ft between lines. About 290 acres of Nokomis weren't on the sheets that lined up and are hatched as rough estimates. Not for navigation.
+DNR scanned lake survey maps were lined up to the DNR 1:24,000 hydrography shoreline (true size and position), the depth lines were traced and read at their printed values, and the bottom between lines was interpolated. Expect ±2–3 ft between lines. Not for navigation.
 
 ## Hosting
 Serve the folder with GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/`). Location, offline mode and the live weather need a real https address like GitHub Pages.
