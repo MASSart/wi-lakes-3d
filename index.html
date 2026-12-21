@@ -581,7 +581,7 @@ async function renderIce(){
   const fresh=wx&&(Date.now()-wx.t<3*3600e3);
   if(!fresh&&navigator.onLine!==false){
     try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lake.center.lat.toFixed(4)}&longitude=${lake.center.lon.toFixed(4)}&daily=temperature_2m_mean,temperature_2m_min,temperature_2m_max,snowfall_sum&past_days=92&forecast_days=7&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=America%2FChicago`;
-      const j=await (await fetch(u)).json(); if(j.daily){wx={t:Date.now(),d:j.daily};store.set(key,wx);}}catch(e){}
+      const j=await (await fetchSoon(u)).json(); if(j.daily){wx={t:Date.now(),d:j.daily};store.set(key,wx);}}catch(e){}
   }
   const body=$('#iceBody');
   if(!wx){body.innerHTML='<div class="card warn">No weather data yet. Open this tab once with signal and it will be saved for offline use.</div>';return;}
@@ -643,7 +643,7 @@ async function riverFlow(){
   const sites=GAUGES.lakes?.[lake.id]; if(!sites)return null;
   const key='flow_'+sites.join('_'); let c=store.get(key,null);
   if(!(c&&Date.now()-c.t<3600e3)&&navigator.onLine!==false){
-    try{const j=await (await fetch(`https://waterservices.usgs.gov/nwis/iv/?sites=${sites.join(',')}&parameterCd=00060&format=json`)).json();
+    try{const j=await (await fetchSoon(`https://waterservices.usgs.gov/nwis/iv/?sites=${sites.join(',')}&parameterCd=00060&format=json`)).json();
       const v={}; for(const ts of j.value.timeSeries){const p=ts.values[0].value.slice(-1)[0]; const x=p?parseFloat(p.value):NaN;
         if(isFinite(x)&&x>=0)v[ts.sourceInfo.siteCode[0].value]={q:x,at:p.dateTime};}
       c={t:Date.now(),v}; store.set(key,c);}catch(e){}
@@ -861,7 +861,7 @@ function tapFish(e){const r=$('#fmap').getBoundingClientRect(),st=fs.st,gx=(e.cl
 function fishList(){const L=FISHDB?.lakes?.[lake.id]?.dnr||{};return SPECIES.filter(s=>L[s.dnr]);}
 async function fishWeather(){const key='fx_'+lake.id;let w=store.get(key,null);
   if(!(w&&Date.now()-w.t<45*6e4)&&navigator.onLine!==false){try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${lake.center.lat.toFixed(4)}&longitude=${lake.center.lon.toFixed(4)}&hourly=cloud_cover,surface_pressure,temperature_2m&past_days=1&forecast_days=2&temperature_unit=fahrenheit&timezone=America%2FChicago`;
-    const j=await (await fetch(u)).json();if(j.hourly){w={t:Date.now(),h:j.hourly};store.set(key,w);}}catch(e){}}
+    const j=await (await fetchSoon(u)).json();if(j.hourly){w={t:Date.now(),h:j.hourly};store.set(key,w);}}catch(e){}}
   fs.wx=w?w.h:null;fs.wxT=w?w.t:null;}
 async function buildFish(){
   if(!FISHDB){try{FISHDB=await (await fetch('fish.json')).json();}catch(e){FISHDB={lakes:{}};}}
@@ -1007,10 +1007,33 @@ function renderInfo(){
   ${levelCard()}
   <div class="card"><h3>Where the depths come from</h3><div class="muted">${l.source?`${l.source}. The 1 ft depth lines and printed depths were traced, and the bottom between lines is interpolated.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the chart, so depths there are a rough guess.`:''} Not for navigation.</div></div><div style="display:none"><div>`:''}Traced from the Wisconsin DNR's ${l.surveyYear} lake survey map (scanned paper sheets), lined up to the DNR's current 1:24,000 shoreline so sizes and positions are true to scale. Depth lines were read at their printed values; the bottom between lines is interpolated, so expect ±2–3 ft between lines and more where the old map had no lines. Model max depth ${l.modelMaxFt.toFixed(0)} ft (DNR: ${l.dnrMaxFt} ft) — the very deepest holes and the steepest drop-offs come out a little softened, and shallow flats near shore read a bit shallower than the DNR's survey stats.${l.unsurveyedAcres?` About ${l.unsurveyedAcres} acres (grey hatched) weren't on the sheets I could line up, so depths there are a rough guess from nearby lines.`:''} The lake bottom can have shifted since ${l.surveyYear}. Not for navigation.</div></div>
   ${lms.length?`<div class="card"><h3>Landings &amp; dams</h3><table class="sp">${lms.map(m=>`<tr><td>${m.type==='dam'?'🟧':'🟢'} <b>${m.name}</b><br><span class="muted">${m.note}</span></td><td style="text-align:right;vertical-align:top"><a href="https://maps.apple.com/?daddr=${m.lat},${m.lon}" style="color:var(--accent)">Directions</a></td></tr>`).join('')}</table><div class="muted" style="margin-top:6px">From the DNR's public boat access list. Landings can be unplowed in winter.</div></div>`:''}
-  <div class="card"><h3>Offline</h3><div class="muted">Everything on the 3D and Depth Map tabs is saved on your phone after the first load. The ice estimate and the Fish tab's live weather need signal once; they then keep the last copy (the Fish tab still works offline from the time of day).</div></div>
+  <div class="card"><h3>Offline</h3><div id="offStat">${offlineHTML()}</div><div class="muted" style="margin-top:6px">Check this before you head out. Use the Home Screen icon, and open it once with signal: on iPhone the icon keeps its own copy, separate from Safari. Weather, river flow and water levels need signal to refresh; without it you get the last ones saved.</div></div>
   <div class="card"><h3>Add to Home Screen</h3><div class="muted"><b>iPhone:</b> in Safari tap Share → Add to Home Screen.<br><b>Android:</b> in Chrome tap the ⋮ menu → Add to Home screen (or Install app). Samsung Internet: ≡ menu → Add page to → Home screen. If you opened the link from Facebook, Messenger or a text, open it in Chrome first. It opens full-screen like an app and works offline.</div></div>`;
-  wireLevelCard();
+  wireLevelCard(); askOffline();
 }
+
+// ---------- Offline ----------
+let OFF=null;
+function offlineHTML(){
+  if(!('serviceWorker' in navigator))return `<b style="color:var(--warn)">This browser can't save the app for offline use.</b> Open it in Safari on iPhone or Chrome on Android.`;
+  if(!OFF)return 'Checking what is saved…';
+  if(OFF.saved>=OFF.total)return `<b style="color:#6fdc8c">✓ Ready for no signal.</b> The app and all ${LAKES.filter(l=>l.ready).length} lakes are saved on this phone.`;
+  return `<b style="color:var(--warn)">Not ready yet: ${OFF.saved} of ${OFF.total} files saved.</b> ${OFF.busy?'Downloading now. Keep the app open with signal until this says it is ready.':'Open the app with good signal to finish.'}`; }
+function askOffline(){const c=navigator.serviceWorker&&navigator.serviceWorker.controller; if(c)c.postMessage('offline-status');}
+function offlineSetup(){
+  if(!('serviceWorker' in navigator))return;
+  const sw=navigator.serviceWorker, opened=Date.now(), hadSW=!!sw.controller; let fresh=false,poll=0;
+  sw.addEventListener('message',e=>{ if(!e.data||e.data.type!=='offline-status')return; const was=OFF; OFF=e.data; const el=$('#offStat'); if(el)el.innerHTML=offlineHTML();
+    if(OFF.saved>=OFF.total&&!store.get('offReady',false)){store.set('offReady',true);toast('Saved: WISice now works with no signal');}
+    clearTimeout(poll); if(OFF.busy&&OFF.saved<OFF.total)poll=setTimeout(askOffline,2000); });
+  // A finished update shows up right away if you just opened the app; otherwise next time you leave it, so it never resets while you're using it.
+  sw.addEventListener('controllerchange',()=>{ if(!hadSW){askOffline();return;} fresh=true; if(Date.now()-opened<30000&&!me)location.reload(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){if(fresh)location.reload();} else {askOffline(); sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});} });
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{askOffline(); return r.update();}).catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // ask the phone not to clear it
+}
+// Weather and river data: give up after 8 s on a weak signal and use the saved copy
+function fetchSoon(u){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);return fetch(u,{signal:ac.signal}).then(async r=>{const b=await r.text();return new Response(b,{status:r.status});}).finally(()=>clearTimeout(t));}
 
 // ---------- tabs / boot ----------
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
@@ -1022,13 +1045,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
   const last=store.get('lastLake',null); const first=(LAKES.find(l=>l.id===last&&l.ready)||LAKES.find(l=>l.ready)).id; sel.value=first;
   sel.onchange=()=>loadLake(sel.value);
   await loadLake(first);
-  if('serviceWorker' in navigator){
-    const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
-    // When a new version takes over, reload once so you see it right away
-    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload();}});
-    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();
-      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{});});},()=>{});
-  }
+  offlineSetup();
 })();
 
 // ---------- Getting it onto the Home Screen (iPhone + Android), and escaping in-app browsers ----------

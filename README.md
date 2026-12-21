@@ -20,7 +20,7 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 - **Lake type**: the DNR's hydrologic type (spring, seepage, drainage or drained) on the About tab.
 - **Landings & dams**: DNR public boat landings and the dam on each lake, on the Depth Map and Fish maps. Tap one for details; the About tab lists them with directions.
 - **Live bait**: for each fish, which live baits work, how to rig them and what the bite looks like.
-- Works offline after the first load.
+- **Works with no signal**: every lake is saved on the phone, saved files open instantly without waiting on the network, and an update only takes over once it has fully downloaded. The About tab says whether the phone is ready.
 
 ## Lakes
 | Lake | DNR survey | Acres (DNR / model) | Max depth (DNR / model) |

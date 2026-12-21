@@ -1,5 +1,7 @@
 # Lake-building tools
 
+**After changing any app file, run `python3 tools/make_sw.py` before committing.** It rebuilds `sw.js` (never edit that by hand; edit `sw_template.js`). Skip it and phones will not get the update.
+
 Scripts used to turn DNR scanned lake maps into the app's depth grids (expects a work folder at /home/claude/work with pdf/, hydro/, img/, out/ subfolders).
 
 1. `run.py georef <id>` – download the DNR map and shoreline, line the scan up with the shoreline (`init` in the lake's cfg gives a rough outline box for hard maps).
