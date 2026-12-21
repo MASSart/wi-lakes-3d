@@ -215,15 +215,57 @@ function initGL(){
   const cv=$('#gl'); const gl=cv.getContext('webgl2',{antialias:true});
   if(!gl){toast('3D needs WebGL2 (iOS 15+ or a recent Chrome)');return false;}
   gl3.gl=gl; gl3.cv=cv;
-  const vs=`#version 300 es
-  in vec3 p; in vec3 n; in vec3 c; uniform mat4 M; out vec3 vn; out vec3 vc; out float vz;
-  void main(){gl_Position=M*vec4(p,1.);vn=n;vc=c;vz=p.z;}`;
-  const fs=`#version 300 es
-  precision highp float; in vec3 vn; in vec3 vc; in float vz; out vec4 o; uniform vec3 L;
-  void main(){float d=max(dot(normalize(vn),normalize(L)),0.);o=vec4(vc*(.45+.65*d),1.);}`;
   const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x;};
-  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
-  gl3.pr=pr; gl3.loc={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),c:gl.getAttribLocation(pr,'c'),M:gl.getUniformLocation(pr,'M'),L:gl.getUniformLocation(pr,'L')};
+  const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw gl.getProgramInfoLog(p);return p;};
+  const U=(p,...n)=>Object.fromEntries(n.map(k=>[k,gl.getUniformLocation(p,k)]));
+  // GPS pin
+  const pr=prog(`#version 300 es
+  in vec3 p; in vec3 n; in vec3 c; uniform mat4 M; out vec3 vn; out vec3 vc;
+  void main(){gl_Position=M*vec4(p,1.);vn=n;vc=c;}`,`#version 300 es
+  precision highp float; in vec3 vn; in vec3 vc; out vec4 o; uniform vec3 L;
+  void main(){float d=max(dot(normalize(vn),normalize(L)),0.);o=vec4(vc*(.45+.65*d),1.);}`);
+  gl3.pr=pr; gl3.loc={p:gl.getAttribLocation(pr,'p'),n:gl.getAttribLocation(pr,'n'),c:gl.getAttribLocation(pr,'c'),...U(pr,'M','L')};
+  // Lake bottom. The mesh only gives the shape: depth, slope, colour, depth lines and shoreline are worked out
+  // for every screen pixel from smooth (cubic) lookups, so they stay sharp at any zoom.
+  // A = depth below today's water (ft), slope x, slope y (ft per m), hollow/hump shading. B = water, channel, unsurveyed, nearness to shore.
+  const cubic=`
+  vec4 cub(sampler2D t,vec2 uv){ vec2 s=vec2(textureSize(t,0)); vec2 x=uv*s-.5,f=fract(x); x-=f; vec2 f2=f*f,f3=f2*f;
+    vec2 w0=(1.-f)*(1.-f)*(1.-f)/6., w1=(4.-6.*f2+3.*f3)/6., w3=f3/6., w2=1.-w0-w1-w3, g0=w0+w1, g1=w2+w3;
+    vec2 a=(x-.5+w1/g0)/s, b=(x+1.5+w3/g1)/s;
+    return (texture(t,vec2(a.x,a.y))*g0.x+texture(t,vec2(b.x,a.y))*g1.x)*g0.y+(texture(t,vec2(a.x,b.y))*g0.x+texture(t,vec2(b.x,b.y))*g1.x)*g1.y; }`;
+  const bp=prog(`#version 300 es
+  precision highp float; precision highp sampler2D; uniform mat4 M; uniform sampler2D A; uniform ivec2 mesh; uniform vec2 size; uniform float zk; out vec2 uv; ${cubic}
+  void main(){ ivec2 q=ivec2(gl_VertexID%mesh.x,gl_VertexID/mesh.x); uv=vec2(q)/vec2(mesh-1);
+    float d=cub(A,uv).x; gl_Position=M*vec4((uv.x-.5)*size.x,(.5-uv.y)*size.y,-d*zk,1.); }`,`#version 300 es
+  precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o; uniform sampler2D A,B; uniform float sk,drop; uniform vec3 bg; uniform vec3 S[7]; uniform float SD[7]; ${cubic}
+  vec3 ramp(float d){ vec3 c=S[0]; for(int i=0;i<6;i++) c=mix(c,S[i+1],clamp((d-SD[i])/(SD[i+1]-SD[i]),0.,1.)); return c; }
+  float aa(float v,float w){ return smoothstep(-w,w,v); }
+  void main(){
+    vec4 a=cub(A,uv), b=cub(B,uv); float d=a.x;
+    vec3 n=normalize(vec3(a.y*sk,-a.z*sk,1.)), L=normalize(vec3(-.55,.5,.95));
+    float wet=aa(b.x-.5,max(fwidth(b.x)*.75,1e-4));
+    float w=max(d,0.), fw=max(fwidth(d),1e-4);
+    vec3 col=ramp(w);
+    // 5 ft depth lines, about 1.3 pixels wide; faded where they would crowd together or smear over dead-flat bottom
+    float e=abs(d-5.*floor(d/5.+.5)); float ln=(1.-smoothstep(.5,1.4,e/fw))*step(2.5,d)*(1.-.8*smoothstep(.12,.55,fw))*(1.-smoothstep(.9,2.,fw))*smoothstep(.0012,.006,fw);
+    col=mix(col,mix(col,vec3(1.),.72),ln);
+    // not on the survey: grey with fine hatching
+    float un=smoothstep(.35,.65,b.z), hx=(uv.x*float(textureSize(A,0).x)+uv.y*float(textureSize(A,0).y))/7., hf=fwidth(hx), h=abs(fract(hx)-.5);
+    col=mix(col,mix(col,vec3(.6),.5)*(1.-.22*(1.-smoothstep(.1,.1+hf*1.5,h))*(1.-smoothstep(.25,.6,hf))),un);
+    // bottom standing above today's water
+    if(drop>.05){ float dry=1.-aa(d,fw*.75); col=mix(col,vec3(.69,.62,.49),dry); col=mix(col,vec3(1.),.55*(1.-smoothstep(.4,1.5,abs(d)/fw))*smoothstep(.0012,.006,fw)); }
+    col=mix(col,vec3(1.,.176,.435),aa(b.y-.5,max(fwidth(b.y)*.75,1e-4)));
+    // banks and islands
+    vec3 land=vec3(.36,.40,.31); col=mix(land,col,wet);
+    col=mix(col,vec3(.10,.13,.12),.55*(1.-smoothstep(.5,1.6,abs(b.x-.5)/max(fwidth(b.x),1e-4))));
+    float dif=max(dot(n,L),0.), sky=.5+.5*n.z;
+    vec3 lit=col*(.16+.27*sky+.66*dif)*clamp(1.-a.w,.62,1.22);
+    float fade=mix(smoothstep(.0,.75,b.w),1.,wet);
+    o=vec4(mix(bg,lit,fade),1.); }`);
+  gl3.bp=bp; gl3.bu=U(bp,'M','A','B','mesh','size','zk','sk','drop','bg','S','SD');
+  gl.useProgram(bp); gl.uniform3fv(gl3.bu.S,new Float32Array(STOPS.flatMap(s=>s[1].map(v=>v/255)))); gl.uniform1fv(gl3.bu.SD,new Float32Array(STOPS.map(s=>s[0])));
+  gl.uniform1i(gl3.bu.A,0); gl.uniform1i(gl3.bu.B,1);
+  gl3.tA=gl.createTexture(); gl3.tB=gl.createTexture(); gl3.vao=gl.createVertexArray(); gl3.ib=gl.createBuffer(); gl3.pin={vao:gl.createVertexArray()};
   gl3.cam={yaw:-0.6,pitch:0.85,dist:1.6,tx:0,ty:0};
   // touch controls
   const pts=new Map(); let last=null;
@@ -234,51 +276,74 @@ function initGL(){
     const a=[...pts.values()]; const c=gl3.cam;
     if(a.length===1){const[x,y]=a[0]; if(last&&last.n===1){c.yaw-=(x-last.x)*0.008;c.pitch=Math.min(1.5,Math.max(0.15,c.pitch+(y-last.y)*0.006));} last={n:1,x,y};}
     else if(a.length>=2){const[x1,y1]=a[0],[x2,y2]=a[1];const mx=(x1+x2)/2,my=(y1+y2)/2,dd=Math.hypot(x2-x1,y2-y1);
-      if(last&&last.n===2){c.dist=Math.min(4,Math.max(0.08,c.dist*last.d/dd));
+      if(last&&last.n===2){c.dist=Math.min(5,Math.max(0.08,c.dist*last.d/dd));
         const k=c.dist*0.0025, dx=mx-last.x, dy=my-last.y, cy=Math.cos(c.yaw), sy=Math.sin(c.yaw);
         // screen-right in world = (cos yaw, sin yaw); screen-forward = (-sin yaw, cos yaw)
         c.tx+=(-dx*cy - dy*sy)*k; c.ty+=(-dx*sy + dy*cy)*k;}
       last={n:2,x:mx,y:my,d:dd};}
-    draw3D();});
-  cv.addEventListener('wheel',e=>{e.preventDefault();gl3.cam.dist=Math.min(4,Math.max(0.08,gl3.cam.dist*Math.exp(e.deltaY*0.001)));draw3D();},{passive:false});
-  $('#ex').addEventListener('input',e=>{$('#exv').textContent=e.target.value;build3D(true);});
+    moving3D();});
+  cv.addEventListener('wheel',e=>{e.preventDefault();gl3.cam.dist=Math.min(5,Math.max(0.08,gl3.cam.dist*Math.exp(e.deltaY*0.001)));moving3D();},{passive:false});
+  $('#ex').addEventListener('input',e=>{$('#exv').textContent=e.target.value;moving3D();});
   new ResizeObserver(()=>draw3D()).observe(cv);
   return true;
 }
+function moving3D(){ gl3.busy=true; clearTimeout(gl3.bt); gl3.bt=setTimeout(()=>{gl3.busy=false;draw3D();},140); draw3D(); } // full sharpness once the fingers stop
+function blur3(a,w,h,r,n){ // n passes of a (2r+1) box, edges repeated
+  let s=a, t=new Float32Array(w*h), o=new Float32Array(w*h); const k=1/(2*r+1);
+  for(let p=0;p<n;p++){
+    for(let j=0;j<h;j++){const q=j*w; let v=0; for(let i=-r;i<=r;i++)v+=s[q+Math.min(w-1,Math.max(0,i))];
+      for(let i=0;i<w;i++){t[q+i]=v*k; v+=s[q+Math.min(w-1,i+r+1)]-s[q+Math.max(0,i-r)];}}
+    if(p===0)s=o;
+    const v=new Float32Array(w); for(let j=-r;j<=r;j++){const q=Math.min(h-1,Math.max(0,j))*w; for(let i=0;i<w;i++)v[i]+=t[q+i];}
+    for(let j=0;j<h;j++){const q=j*w,b=Math.min(h-1,j+r+1)*w,c=Math.max(0,j-r)*w; for(let i=0;i<w;i++){o[q+i]=v[i]*k; v[i]+=t[b+i]-t[c+i];}}
+  } return o; }
+function surface3D(){ // smooth, continuous bottom for the 3D view (display only: tapped and GPS depths still use the map itself)
+  const {W,H,d0}=grid, f=Math.max(1,Math.ceil(Math.sqrt(W*H/750000))), w=Math.ceil(W/f), h=Math.ceil(H/f), n=w*h;
+  const wat=new Float32Array(n), z=new Float32Array(n);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){let c=0,s=0,m=0;
+    for(let y=j*f;y<Math.min(H,j*f+f);y++)for(let x=i*f;x<Math.min(W,i*f+f);x++){const v=d0[y*W+x];m++;if(!isNaN(v)){c++;s+=v;}}
+    const k=j*w+i; wat[k]=c/m; z[k]=c*2>=m?s/c:NaN;}
+  // land carries on up from the shoreline as a low bank
+  const near=blur3(wat,w,h,Math.max(3,Math.round(Math.max(w,h)*.009)),2), bank=Math.min(2.5,Math.max(.4,lake.modelMaxFt*.05));
+  for(let k=0;k<n;k++)if(isNaN(z[k]))z[k]=-bank*Math.min(1,Math.max(0,1-near[k]*1.8));
+  // take out the 0.2 ft storage steps and square-cell edges; no point moves more than that rounding plus about half a cell of slope
+  const tol=new Float32Array(n);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i,a=z[j*w+Math.max(0,i-1)],b=z[j*w+Math.min(w-1,i+1)],c=z[Math.max(0,j-1)*w+i],e=z[Math.min(h-1,j+1)*w+i];
+    tol[k]=.11+.25*Math.hypot(b-a,e-c);}
+  let s=z; for(let p=0;p<7;p++){const b=blur3(s,w,h,p<3?2:1,1); for(let k=0;k<n;k++)b[k]=Math.min(z[k]+tol[k],Math.max(z[k]-tol[k],b[k])); s=b;}
+  return {f,w,h,z:s,mask:blur3(wat,w,h,1,2),near}; }
 function build3D(keepCam){
   if(!gl3.gl&&!initGL())return; if(!grid)return;
-  const gl=gl3.gl, {W,H,d}=grid;
-  const step=Math.max(1,Math.ceil(Math.sqrt(W*H/160000)));
-  const w=Math.floor((W-1)/step)+1, h=Math.floor((H-1)/step)+1;
-  const pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180);           // true metres per grid px
-  const span=Math.max(W,H)*pxm, ex=+$('#ex').value;
-  const sc=1/span; // world units: lake max dimension = 1
-  const P=new Float32Array(w*h*3),C=new Float32Array(w*h*3),N=new Float32Array(w*h*3);
-  const isW=new Uint8Array(w*h); const CHM=showCh()?channelMask():null;
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i, v=d[(j*step)*W+i*step];
-    const dep=isNaN(v)?0:v; isW[k]=isNaN(v)?0:1;
-    P[k*3]=(i*step-W/2)*pxm*sc; P[k*3+1]=-(j*step-H/2)*pxm*sc; P[k*3+2]=-dep*0.3048*ex*sc;
-    let col=isNaN(v)?[150,140,110]:depthColor(dep);
-    if(grid.u&&grid.u[(j*step)*W+i*step]) col=col.map(x=>x*0.45+150*0.55);
-    if(!isNaN(v)&&dep>0.2){const f=dep/5, fr=f-Math.floor(f); if(fr<0.06||fr>0.94) col=col.map(x=>x*0.55+255*0.45);} // 5-ft contour bands
-    if(grid.ex&&grid.ex[(j*step)*W+i*step]) col=[176,160,130];
-    if(CHM&&CHM[(j*step)*W+i*step]) col=[255,45,111];
-    C[k*3]=col[0]/255;C[k*3+1]=col[1]/255;C[k*3+2]=col[2]/255;}
-  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i;
-    const l=P[(j*w+Math.max(0,i-1))*3+2], r=P[(j*w+Math.min(w-1,i+1))*3+2], u=P[(Math.max(0,j-1)*w+i)*3+2], dn=P[(Math.min(h-1,j+1)*w+i)*3+2];
-    const sx=2*step*pxm*sc, nx=(l-r)/sx, ny=(dn-u)/sx*-1, nz=1, L=Math.hypot(nx,ny,nz); N[k*3]=nx/L;N[k*3+1]=ny/L;N[k*3+2]=nz/L;}
-  const idx=[];
-  for(let j=0;j<h-1;j++)for(let i=0;i<w-1;i++){const a=j*w+i,b=a+1,c=a+w,e=c+1; if(isW[a]+isW[b]+isW[c]+isW[e]===0)continue; idx.push(a,c,b,b,c,e);}
-  const I=new Uint32Array(idx);
-  const vao=gl3.vao||gl.createVertexArray(); gl3.vao=vao; gl.bindVertexArray(vao);
-  const buf=(arr,loc,n)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0);};
-  buf(P,gl3.loc.p,3);buf(N,gl3.loc.n,3);buf(C,gl3.loc.c,3);
-  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
-  gl3.count=I.length; gl3.sc=sc; gl3.pxm=pxm; gl3.ex=ex;
-  // GPS pin
-  if(!gl3.pin){gl3.pin={vao:gl.createVertexArray()};}
-  if(!keepCam){const a=(gl3.cv.clientWidth||390)/(gl3.cv.clientHeight||700);gl3.cam={yaw:-0.35,pitch:1.05,dist:Math.max(1.2,0.62/a+0.25),tx:0,ty:0};}
-  $('#legend3d').innerHTML=legendHTML(grid.max);
+  const gl=gl3.gl, {W,H}=grid, pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180), sc=1/(Math.max(W,H)*pxm), drop=LEVEL?LEVEL.drop:0; // world units: longest side = 1
+  if(gl3.d0!==grid.d0){gl3.d0=grid.d0;gl3.surf=surface3D();gl3.drop=null;}
+  const {f,w,h,z,mask,near}=gl3.surf, n=w*h, cm=pxm*f;
+  const tex=(unit,t,ifmt,type,data)=>{gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,gl.RGBA,type,data);
+    for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);};
+  if(gl3.drop!==drop){ gl3.drop=drop;
+    const A=new Float32Array(n*4), wide=blur3(z,w,h,Math.max(2,Math.round(Math.max(w,h)*.012)),2), ak=.55/Math.max(4,lake.modelMaxFt*.35);
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*w+i, i0=Math.max(0,i-1),i1=Math.min(w-1,i+1),j0=Math.max(0,j-1),j1=Math.min(h-1,j+1);
+      A[k*4]=z[k]-drop; A[k*4+1]=(z[j*w+i1]-z[j*w+i0])/((i1-i0)*cm); A[k*4+2]=(z[j1*w+i]-z[j0*w+i])/((j1-j0)*cm); A[k*4+3]=(z[k]-wide[k])*ak;}
+    tex(0,gl3.tA,gl.RGBA16F,gl.FLOAT,A);
+  }
+  // mesh: every map cell where that fits, otherwise evenly thinned; only where there is water or bank
+  if(gl3.meshFor!==gl3.surf){ gl3.meshFor=gl3.surf;
+    const st=Math.max(1,Math.sqrt(n/330000)), mw=Math.max(2,Math.round(w/st)), mh=Math.max(2,Math.round(h/st)), on=new Uint8Array(mw*mh);
+    for(let j=0;j<mh;j++)for(let i=0;i<mw;i++)on[j*mw+i]=near[Math.min(h-1,Math.round(j/(mh-1)*(h-1)))*w+Math.min(w-1,Math.round(i/(mw-1)*(w-1)))]>.004?1:0;
+    const I=new Uint32Array((mw-1)*(mh-1)*6); let c=0;
+    for(let j=0;j<mh-1;j++)for(let i=0;i<mw-1;i++){const a=j*mw+i,b=a+1,q=a+mw,e=q+1; if(!(on[a]|on[b]|on[q]|on[e]))continue; I[c++]=a;I[c++]=q;I[c++]=b;I[c++]=b;I[c++]=q;I[c++]=e;}
+    gl.bindVertexArray(gl3.vao); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl3.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I.subarray(0,c),gl.STATIC_DRAW); gl.bindVertexArray(null);
+    gl3.count=c; gl3.mesh=[mw,mh];
+  }
+  const CHM=showCh()?channelMask():null, B=new Uint8Array(n*4);
+  const small=src=>{const a=new Float32Array(n); if(src)for(let j=0;j<h;j++)for(let i=0;i<w;i++)a[j*w+i]=src[Math.min(H-1,j*f+(f>>1))*W+Math.min(W-1,i*f+(f>>1))]?1:0; return src?blur3(a,w,h,1,2):a;};
+  const cb=small(CHM), ub=small(grid.u);
+  for(let k=0;k<n;k++){B[k*4]=mask[k]*255;B[k*4+1]=Math.min(1,cb[k])*255;B[k*4+2]=ub[k]*255;B[k*4+3]=Math.min(1,near[k]*3)*255;}
+  tex(1,gl3.tB,gl.RGBA8,gl.UNSIGNED_BYTE,B);
+  gl3.sc=sc; gl3.pxm=pxm;
+  if(!keepCam){ // start far enough back to see the whole lake
+    const a=(gl3.cv.clientWidth||390)/(gl3.cv.clientHeight||700), yaw=-0.35, t=Math.tan(.45), hw=(W*Math.cos(yaw)+H*Math.abs(Math.sin(yaw)))*pxm*sc/2, hh=(H*Math.cos(yaw)+W*Math.abs(Math.sin(yaw)))*pxm*sc/2;
+    gl3.cam={yaw,pitch:1.0,dist:Math.min(4,Math.max(.7,hw*1.0/(t*a),hh*1.1/t)+hh*.2),tx:0,ty:0}; }
+  $('#legend3d').innerHTML=legendHTML(grid.max)+(grid.ex&&grid.ex.includes(1)?'<div><i style="background:rgb(176,158,125)"></i>very shallow<br>or dry</div>':'');
   draw3D();
 }
 function mat4mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
@@ -287,18 +352,23 @@ function lookAt(e,c,u){const z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];let l=Math.hypot(
   const x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]];l=Math.hypot(...x);x.forEach((v,i)=>x[i]=v/l);
   const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
   return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]);}
-function draw3D(){
-  const gl=gl3.gl; if(!gl||!gl3.count)return; const cv=gl3.cv;
-  const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth*dpr|0, H=cv.clientHeight*dpr|0;
+function draw3D(){ if(gl3.raf||!gl3.gl)return; gl3.raf=requestAnimationFrame(()=>{gl3.raf=0;paint3D();}); }
+function paint3D(){
+  const gl=gl3.gl; if(!gl||!gl3.count||!gl3.sc)return; const cv=gl3.cv, cw=cv.clientWidth, ch=cv.clientHeight;
+  const full=Math.min(3,window.devicePixelRatio||1), dpr=gl3.busy?Math.min(full,1.75):Math.min(full,Math.max(1,Math.sqrt(3.6e6/Math.max(1,cw*ch)))), W=cw*dpr|0, H=ch*dpr|0;
   if(!W||!H)return; if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  gl.viewport(0,0,W,H); gl.clearColor(0.043,0.102,0.149,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
+  const bg=[0.043,0.102,0.149], ex=+$('#ex').value;
+  gl.viewport(0,0,W,H); gl.clearColor(...bg,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
   const c=gl3.cam, e=[c.tx+c.dist*Math.cos(c.pitch)*Math.sin(c.yaw), c.ty-c.dist*Math.cos(c.pitch)*Math.cos(c.yaw), c.dist*Math.sin(c.pitch)];
-  const M=mat4mul(persp(0.9,W/H,0.005,20),lookAt(e,[c.tx,c.ty,-0.01],[0,0,1]));
-  gl.useProgram(gl3.pr); gl.uniformMatrix4fv(gl3.loc.M,false,M); gl.uniform3f(gl3.loc.L,0.4,-0.5,1.0);
+  const M=mat4mul(persp(0.9,W/H,Math.max(.004,c.dist*.03),c.dist*4+3),lookAt(e,[c.tx,c.ty,-0.01],[0,0,1])), sc=gl3.sc, pxm=gl3.pxm, {W:GW,H:GH}=grid, u=gl3.bu;
+  gl.useProgram(gl3.bp); gl.uniformMatrix4fv(u.M,false,M); gl.uniform2i(u.mesh,...gl3.mesh); gl.uniform2f(u.size,GW*pxm*sc,GH*pxm*sc);
+  gl.uniform1f(u.zk,.3048*ex*sc); gl.uniform1f(u.sk,.3048*ex); gl.uniform1f(u.drop,gl3.drop||0); gl.uniform3f(u.bg,...bg);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl3.tA);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl3.tB);
   gl.bindVertexArray(gl3.vao); gl.drawElements(gl.TRIANGLES,gl3.count,gl.UNSIGNED_INT,0);
   // GPS pin as thick vertical line
-  if(me&&me.at&&!me.at.out&&gl3.sc){const sc=gl3.sc,pxm=gl3.pxm,{W:GW,H:GH}=grid;
-    const x=(me.at.gx-GW/2)*pxm*sc, y=-(me.at.gy-GH/2)*pxm*sc, zb=-(me.at.depth||0)*0.3048*gl3.ex*sc;
+  if(me&&me.at&&!me.at.out){
+    gl.useProgram(gl3.pr); gl.uniformMatrix4fv(gl3.loc.M,false,M); gl.uniform3f(gl3.loc.L,0.4,-0.5,1.0);
+    const x=(me.at.gx-GW/2)*pxm*sc, y=-(me.at.gy-GH/2)*pxm*sc, zb=-(me.at.depth||0)*0.3048*ex*sc;
     const r=0.004*gl3.cam.dist, top=0.05*gl3.cam.dist+0.01, P=[],N=[],C=[];
     for(let a=0;a<8;a++){const a0=a/8*6.283,a1=(a+1)/8*6.283,c0=[Math.cos(a0),Math.sin(a0)],c1=[Math.cos(a1),Math.sin(a1)];
       const q=[[x+r*c0[0],y+r*c0[1],zb],[x+r*c1[0],y+r*c1[1],zb],[x+r*c1[0],y+r*c1[1],top],[x+r*c0[0],y+r*c0[1],top]];
