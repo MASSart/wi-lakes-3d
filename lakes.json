@@ -1,5 +1,11 @@
 [
  {
+  "id": "alice",
+  "name": "Lake Alice",
+  "county": "Lincoln",
+  "ready": true
+ },
+ {
   "id": "bearskin",
   "name": "Bearskin Lake",
   "county": "Oneida",
@@ -226,11 +232,5 @@
   "name": "Wood Lake",
   "county": "Taylor",
   "ready": true
- },
- {
-  "id": "alice",
-  "name": "Lake Alice",
-  "county": "Lincoln",
-  "ready": false
  }
 ]

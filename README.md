@@ -63,7 +63,7 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Gunlock Lake | 1970, 1 sheet | 264 / 271 | 26 / 26 ft |
 | Little Arbor Vitae Lake | 1976, 1 sheet | 480 / 552 | 32 / 30 ft |
 
-Lake Alice is listed as coming soon: the DNR has no contour map for it, so there's no depth data to build from yet. Its landings, dam and DNR fish list are already in the data files.
+Lake Alice: built from the Lake Alice Association's depth chart (1 ft lines), lined up to the GPS positions of the DNR boat landings and checked against the DNR shoreline. About 180 acres at the far east end weren't on the chart and are hatched as rough estimates.
 
 \*Model includes connected backwaters mapped on the DNR sheets.
 

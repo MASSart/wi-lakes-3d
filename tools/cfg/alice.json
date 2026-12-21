@@ -1,0 +1,17 @@
+{
+ "id": "alice",
+ "name": "Lake Alice",
+ "county": "Lincoln",
+ "wbic": 1555900,
+ "dnrAcres": 1438.0,
+ "maxD": 32.0,
+ "year": null,
+ "hydroType": "DRAINAGE",
+ "flowage": true,
+ "dams3857": [
+  [
+   -9983126.15609038,
+   5697783.864367497
+  ]
+ ]
+}
