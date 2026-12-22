@@ -265,15 +265,16 @@ function initGL(){
     vec3 lit=col*(vec3(.17,.20,.25)+vec3(.23,.26,.31)*sky+vec3(.76,.71,.63)*dif)*occ + vec3(.55,.75,.95)*(spec*.13+rim*.07);
     float cut=max(aa(b.w-.45,max(fwidth(b.w),1e-4)),wet); if(cut<.02)discard;
     o=vec4(lit,cut); }`);
-  // River channel: a dashed line lying on the water, with a faint curtain hanging down to the bottom under it
+  // River channel: a band lying on the water with arrows running downstream, and a faint curtain down to the bottom under it
   gl3.cp=prog(`#version 300 es
-  precision highp float; precision highp sampler2D; in vec4 seg; in vec4 k; uniform mat4 M; uniform sampler2D A; uniform vec2 size,px; uniform float zk,lift,wall; out float s; out float v; ${cubic}
-  vec4 at(vec2 u,float low){ float d=cub(A,u).x; return M*vec4((u.x-.5)*size.x,(.5-u.y)*size.y,mix(max(0.,-d)*zk+lift,-d*zk,low),1.); }
-  void main(){ float low=k.y*.5+.5; s=k.z; v=k.y; vec4 a=at(seg.xy,wall*low), b=at(seg.zw,wall*low), c=k.x<.5?a:b;
-    if(wall<.5&&min(a.w,b.w)>.002){ vec2 t=(b.xy/b.w-a.xy/a.w)/px; float l=length(t); t=l>1e-5?t/l:vec2(1.,0.); c.xy+=(vec2(-t.y,t.x)*k.y+t*(k.x*2.-1.)*.35)*px*c.w; } gl_Position=c; }`,`#version 300 es
-  precision highp float; in float s; in float v; out vec4 o; uniform float dash,wall;
-  void main(){ if(wall>.5){ o=vec4(1.,.25,.5,.20*(1.-.45*(v*.5+.5))); return; } if(fract(s/dash)>.66)discard; o=vec4(mix(vec3(1.,.18,.44),vec3(1.),.28*step(abs(v),.35)),smoothstep(1.,.6,abs(v))); }`);
-  gl3.cu=U(gl3.cp,'M','A','size','px','zk','lift','wall','dash'); gl3.cvao=gl.createVertexArray(); gl3.cb=gl.createBuffer();
+  precision highp float; precision highp sampler2D; in vec4 seg; in vec2 k; uniform mat4 M; uniform sampler2D A; uniform vec2 size; uniform float zk,lift,wall,hw; out float s; out float v; ${cubic}
+  void main(){ s=k.y; v=k.x; float d=cub(A,seg.xy).x, top=max(0.,-d)*zk+lift; vec2 p=vec2((seg.x-.5)*size.x,(.5-seg.y)*size.y);
+    gl_Position=M*(wall>.5?vec4(p,v>0.?-d*zk:top,1.):vec4(p+vec2(seg.w,-seg.z)*v*hw,top,1.)); }`,`#version 300 es
+  precision highp float; in float s; in float v; out vec4 o; uniform float per,wall,hw,t;
+  void main(){ if(wall>.5){ o=vec4(1.,.25,.5,.16*(.75-.25*v)); return; }
+    float a=abs(v), q=(s+a*hw*1.1)/per, w=fwidth(q)*1.2, f=abs(fract(q-t)-.5), ar=(1.-smoothstep(.10-w,.10+w,f))*(1.-smoothstep(.70,.82,a)); // arrows
+    float rim=smoothstep(.78,.9,a); o=vec4(mix(mix(vec3(.93,.10,.38),vec3(1.,.45,.65),rim),vec3(1.),ar),max(mix(.62,.95,rim),ar*.97)*(1.-smoothstep(1.-fwidth(v)*1.5,1.,a))); }`);
+  gl3.cu=U(gl3.cp,'M','A','size','zk','lift','wall','hw','per','t'); gl3.cvao=gl.createVertexArray(); gl3.cb=gl.createBuffer();
   gl3.bp=bp; gl3.bu=U(bp,'M','A','B','C','eye','mesh','size','zk','sk','drop','S','SD');
   gl.useProgram(bp); gl.uniform3fv(gl3.bu.S,new Float32Array(STOPS.flatMap(s=>s[1].map(v=>v/255)))); gl.uniform1fv(gl3.bu.SD,new Float32Array(STOPS.map(s=>s[0])));
   gl.uniform1i(gl3.bu.A,0); gl.uniform1i(gl3.bu.B,1); gl.uniform1i(gl3.bu.C,2);
@@ -296,10 +297,11 @@ function initGL(){
     moving3D();});
   cv.addEventListener('wheel',e=>{e.preventDefault();gl3.cam.dist=Math.min(5,Math.max(0.08,gl3.cam.dist*Math.exp(e.deltaY*0.001)));moving3D();},{passive:false});
   $('#ex').addEventListener('input',e=>{$('#exv').textContent=e.target.value;moving3D();});
-  new ResizeObserver(()=>draw3D()).observe(cv);
+  new ResizeObserver(()=>{draw3D();if(cv.clientWidth)runFlow();}).observe(cv); // also fires when you come back to this tab
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)runFlow();});
   return true;
 }
-function moving3D(){ gl3.busy=true; clearTimeout(gl3.bt); gl3.bt=setTimeout(()=>{gl3.busy=false;draw3D();},140); draw3D(); } // full sharpness once the fingers stop
+function moving3D(){ runFlow(); gl3.busy=true; clearTimeout(gl3.bt); gl3.bt=setTimeout(()=>{gl3.busy=false;draw3D();},140); draw3D(); } // full sharpness once the fingers stop
 function blur3(a,w,h,r,n){ // n passes of a (2r+1) box, edges repeated
   let s=a, t=new Float32Array(w*h), o=new Float32Array(w*h); const k=1/(2*r+1);
   for(let p=0;p<n;p++){
@@ -376,7 +378,7 @@ function build3D(keepCam){
   gl3.sc=sc; gl3.pxm=pxm;
   if(!keepCam)gl3.cam=fitCam(-.35,1.0);
   $('#legend3d').innerHTML=legendHTML(grid.max)+(grid.ex&&grid.ex.includes(1)?'<div><i style="background:rgb(176,158,125)"></i>very shallow<br>or dry</div>':'');
-  draw3D();
+  runFlow(); draw3D();
 }
 function mat4mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s;}return o;}
 function persp(f,a,n,fa){const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)/(n-fa),-1,0,0,2*fa*n/(n-fa),0]);}
@@ -385,20 +387,33 @@ function lookAt(e,c,u){const z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]];let l=Math.hypot(
   const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
   return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]);}
 function draw3D(){ if(gl3.raf||!gl3.gl)return; gl3.raf=requestAnimationFrame(()=>{gl3.raf=0;paint3D();}); }
-function paintChannel(M,sc,pxm,ex,W,H){ const gl=gl3.gl,u=gl3.cu,{W:GW,H:GH}=grid;
+function flowLines(){ // channel lines running downstream, each side branch ending where it joins the river, evenly spaced and smoothed
+  const c=lake.channel, q=Math.max(2,c.widthPx*.35), seen=new Set(), out=[], key=(x,y)=>Math.round(x/q)+','+Math.round(y/q);
+  const step=Math.max(grid.W,grid.H)/450;
+  c.lines.forEach((L,n)=>{ if((c.down?c.down[n]:1)<0)L=[...L].reverse();
+    let P=[L[0]], left=step; for(let i=0;i<L.length-1;i++){let[a,b]=L[i];const[x,y]=L[i+1];let l=Math.hypot(x-a,y-b);while(l>=left){a+=(x-a)*left/l;b+=(y-b)*left/l;P.push([a,b]);l=Math.hypot(x-a,y-b);left=step;}left-=l;} P.push(L[L.length-1]);
+    if(n){ const hit=P.findIndex(([x,y])=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(seen.has(key(x+i*q,y+j*q)))return true;return false;}); if(hit>=0){P=P.slice(0,hit+1); const[x,y]=P[hit]; let b=null,m=1e9; for(const O of out)for(const p of O){const d=Math.hypot(p[0]-x,p[1]-y);if(d<m){m=d;b=p;}} if(b)P.push([(x+b[0])/2,(y+b[1])/2],b);} }
+    if(P.length<4)return;
+    for(let r=0;r<6;r++)P=P.map((p,i)=>i&&i<P.length-1?[(P[i-1][0]+2*p[0]+P[i+1][0])/4,(P[i-1][1]+2*p[1]+P[i+1][1])/4]:p);
+    for(let i=0;i<P.length;i++){const[a,b]=P[i],[x,y]=P[Math.min(P.length-1,i+1)],m=Math.ceil(Math.hypot(x-a,y-b)/q)||1;for(let j=0;j<m;j++)seen.add(key(a+(x-a)*j/m,b+(y-b)*j/m));}
+    out.push(P); });
+  return out; }
+function paintChannel(M,sc,pxm,ex){ const gl=gl3.gl,u=gl3.cu,{W:GW,H:GH}=grid;
   gl.bindVertexArray(gl3.cvao); gl.bindBuffer(gl.ARRAY_BUFFER,gl3.cb);
   if(gl3.chFor!==lake.id){ gl3.chFor=lake.id; const V=[];
-    for(let L of lake.channel.lines){ for(let q=0;q<2;q++){const o=[L[0]]; for(let i=0;i<L.length-1;i++){const[a,b]=L[i],[c,d]=L[i+1];o.push([a*.75+c*.25,b*.75+d*.25],[a*.25+c*.75,b*.25+d*.75]);} o.push(L[L.length-1]); L=o;} // round the corners
-      let s=0; for(let i=0;i<L.length-1;i++){const[a,b]=L[i],[c,d]=L[i+1],e=s+Math.hypot(c-a,d-b)*pxm*sc; if(e===s)continue;
-        for(const[x,y]of[[0,-1],[1,-1],[0,1],[0,1],[1,-1],[1,1]])V.push(a/GW,b/GH,c/GW,d/GH,x,y,x?e:s,0); s=e;} }
-    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW); gl3.chN=V.length/8;
-    ['seg','k'].forEach((n,i)=>{const l=gl.getAttribLocation(gl3.cp,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,32,i*16);}); }
-  const px=3.2*W/gl3.cv.clientWidth;
-  gl.useProgram(gl3.cp); gl.uniformMatrix4fv(u.M,false,M); gl.uniform1i(u.A,0); gl.uniform2f(u.size,GW*pxm*sc,GH*pxm*sc); gl.uniform2f(u.px,px*2/W,px*2/H);
-  gl.uniform1f(u.zk,.3048*ex*sc); gl.uniform1f(u.lift,.002); gl.uniform1f(u.dash,.03*2**Math.floor(Math.log2(gl3.cam.dist)));
+    for(const P of flowLines()){ let s=0; const Q=P.map((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1; if(i)s+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1])*pxm*sc; return[p[0]/GW,p[1]/GH,(b[0]-a[0])/l,-(b[1]-a[1])/l,s];});
+      for(let i=0;i<Q.length-1;i++)for(const[j,v]of[[i,-1],[i+1,-1],[i,1],[i,1],[i+1,-1],[i+1,1]]){const e=Q[j];V.push(e[0],e[1],e[2],e[3],v,e[4]);} }
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(V),gl.STATIC_DRAW); gl3.chN=V.length/6;
+    for(const[n,c,o]of[['seg',4,0],['k',2,16]]){const l=gl.getAttribLocation(gl3.cp,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,c,gl.FLOAT,false,24,o);} }
+  const hw=Math.max(lake.channel.widthPx*.35*pxm*sc,gl3.cam.dist*.0085);
+  gl.useProgram(gl3.cp); gl.uniformMatrix4fv(u.M,false,M); gl.uniform1i(u.A,0); gl.uniform2f(u.size,GW*pxm*sc,GH*pxm*sc);
+  gl.uniform1f(u.zk,.3048*ex*sc); gl.uniform1f(u.lift,.002); gl.uniform1f(u.hw,hw); gl.uniform1f(u.per,.04*2**Math.round(Math.log2(hw/.0085))); gl.uniform1f(u.t,(performance.now()/1400)%1);
   gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
   for(const w of[1,0]){gl.uniform1f(u.wall,w);gl.drawArrays(gl.TRIANGLES,0,gl3.chN);}
   gl.depthMask(true); gl.disable(gl.BLEND); }
+// The arrows run for 12 seconds after you open or touch the 3D view, then hold still to save the battery
+function runFlow(){ gl3.flowTo=performance.now()+12000; if(gl3.ft||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  gl3.ft=setInterval(()=>{ if(performance.now()>gl3.flowTo||document.hidden||!lake||!lake.channel||!showCh()||!gl3.cv||!gl3.cv.clientWidth){clearInterval(gl3.ft);gl3.ft=0;return;} draw3D(); },70); }
 function paint3D(){
   const gl=gl3.gl; if(!gl||!gl3.count||!gl3.sc)return; const cv=gl3.cv, cw=cv.clientWidth, ch=cv.clientHeight;
   const full=Math.min(3,window.devicePixelRatio||1), dpr=gl3.busy?Math.min(full,1.75):Math.min(full,Math.max(1,Math.sqrt(3.6e6/Math.max(1,cw*ch)))), W=cw*dpr|0, H=ch*dpr|0;
@@ -412,7 +427,7 @@ function paint3D(){
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl3.tA);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl3.tB);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,gl3.tC);
   gl.uniform3f(u.eye,...e); gl.enable(gl.CULL_FACE); gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); // from outside you look past the near bank, straight into the lake
   gl.bindVertexArray(gl3.vao); gl.drawElements(gl.TRIANGLES,gl3.count,gl.UNSIGNED_INT,0); gl.disable(gl.CULL_FACE); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
-  if(lake.channel&&showCh())paintChannel(M,sc,pxm,ex,W,H);
+  if(lake.channel&&showCh())paintChannel(M,sc,pxm,ex);
   // GPS pin as thick vertical line
   if(me&&me.at&&!me.at.out){
     gl.useProgram(gl3.pr); gl.uniformMatrix4fv(gl3.loc.M,false,M); gl.uniform3f(gl3.loc.L,0.4,-0.5,1.0);
