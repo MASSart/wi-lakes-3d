@@ -72,6 +72,12 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
 #here .spot{margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,210,63,.13)}
 #here #spotTog{padding:5px 10px;margin-top:5px;font-size:13px;background:#ffd23f;color:#08121a}
 #here #spotTog.off{background:#23445c;color:var(--ink)}
+#here .trail{margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(182,255,59,.13)}
+#here .trail .go{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#fff}
+#here .trail .go i{font-style:normal;font-size:30px;line-height:1;color:#b6ff3b;display:inline-block}
+#here button.tr,.trChip{background:#b6ff3b;color:#0b1a06}
+#here button.tr.off{background:#23445c;color:var(--ink)}
+.trChip{font:inherit;font-size:13px;font-weight:600}.trChip.off{background:rgba(10,24,36,.88);color:var(--ink)}
 #here button{font:inherit;font-weight:600;padding:6px 12px;border-radius:9px;border:0;background:#5ac8fa;color:#062030;margin-top:6px}
 </style>
 
@@ -87,6 +93,7 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
   <div class="legend" id="legend3d"></div>
   <div class="hud">
     <div class="chip">Height ×<span id="exv">30</span> <input id="ex" type="range" min="5" max="80" value="30"></div>
+    <button class="chip trChip off" data-tr="tog" role="switch" aria-checked="false">👣 Trail: Off</button>
     <div class="chip" id="me3d" style="display:none"></div>
     <div class="chip chChip" style="display:none"><label><input type="checkbox" class="chTog" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div>
   </div>
@@ -97,6 +104,7 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
   <div class="legend" id="legend2d"></div>
   <div class="hud">
     <div class="chip" id="tapInfo">Tap the map to read depth</div>
+    <button class="chip trChip off" data-tr="tog" role="switch" aria-checked="false">👣 Trail: Off</button>
     <div class="chip"><label><input type="checkbox" id="showCaution" checked> Caution zones</label></div>
     <div class="chip"><label><input type="checkbox" id="showLM" checked> Landings &amp; dams</label></div>
     <div class="chip chChip" style="display:none"><label><input type="checkbox" class="chTog" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div>
@@ -497,7 +505,7 @@ function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,de
   const L=ft*0.3048/mPerPx; x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,L+16,26);x.fillStyle='#fff';x.fillRect(16,24,L,3);x.font='12px -apple-system,sans-serif';x.fillText(ft>=5280?(ft/5280)+' mi':ft+' ft',16,20);
   drawChannel(x,mp.ox,mp.oy,mp.s); drawLM(x,mp.ox,mp.oy,mp.s);
   if(mp.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(mp.ox+mp.tap[0]*mp.s,mp.oy+mp.tap[1]*mp.s,7,0,7);x.stroke();}
-  drawSpot(x,mp.ox,mp.oy,mp.s);
+  drawTrail(x,mp.ox,mp.oy,mp.s); drawSpot(x,mp.ox,mp.oy,mp.s);
   if(me&&me.at&&!me.at.out){const px=mp.ox+me.at.gx*mp.s,py=mp.oy+me.at.gy*mp.s;
     const accPx=me.acc/(lake.grid.px*Math.cos(lake.center.lat*Math.PI/180))*mp.s;
     x.fillStyle='rgba(80,160,255,.18)';x.beginPath();x.arc(px,py,Math.max(8,accPx),0,7);x.fill();
@@ -553,12 +561,117 @@ function syncChToggles(){document.querySelectorAll('.chChip').forEach(c=>c.style
     drawMap();drawFish();build3D(true); if(window.redrawIce)window.redrawIce();});}});}
 
 // ---------- GPS ----------
+function stopGps(){ if(watchId!==null)navigator.geolocation.clearWatch(watchId); watchId=null;me=null;$('#gpsBtn').classList.remove('on'); }
+function startGps(){
+  if(watchId!==null)return true;
+  if(!navigator.geolocation){toast('Location not available on this device');return false;}
+  watchId=navigator.geolocation.watchPosition(p=>{const c=p.coords;me={lat:c.latitude,lon:c.longitude,acc:c.accuracy,t:Date.now(),hd:c.speed>.5&&c.heading>=0?c.heading:null};$('#gpsBtn').classList.add('on');trailFix();updateMe();},
+    err=>{ if(err.code===1){stopGps(); if(TR.on)trailSet(false); else updateMe();}
+      toast(err.code===1?'Location permission was declined. Allow it in your browser\'s site settings (iPhone: Settings › Safari › Location).':'Could not get your location yet');},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+  return true;
+}
 $('#gpsBtn').onclick=()=>{
-  if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null;me=null;$('#gpsBtn').classList.remove('on');updateMe();return;}
-  if(!navigator.geolocation){toast('Location not available on this device');return;}
-  watchId=navigator.geolocation.watchPosition(p=>{me={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};$('#gpsBtn').classList.add('on');updateMe();},
-    err=>{toast(err.code===1?'Location permission was declined. Allow it in your browser\'s site settings (iPhone: Settings › Safari › Location).':'Could not get your location yet');},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+  if(watchId===null){startGps();return;}
+  const was=TR.on; stopGps(); if(was){trailSet(false);toast('Trail paused and saved. Turn Trail back on to carry on.',4000);} else updateMe();
 };
+
+// ---------- Breadcrumb trail: record the way out, lead back along it ----------
+// Off until switched on. Saved on this phone only. A web app gets no GPS while the screen is locked or another app is open,
+// so the screen is kept awake, and any stretch that was missed is marked as a gap (g) instead of passing for walked ice.
+const TRAIL={acc:25, step:10, gapM:30, gapMs:15000, keepMs:24*36e5, max:6000};
+let TR={on:false,back:false,pts:[],lf:0}, trRoute=null, trWake=null, trOff=false, trSaved=0, trHist=[], trClr=0;
+const trPt=(la,lo,t,g)=>{const[X,Y]=toMerc(la,lo);return{la,lo,t,g,X,Y,c:Math.cos(la*Math.PI/180)};};
+const trD=(a,b)=>Math.hypot(a.X-b.X,a.Y-b.Y)*a.c; // metres
+function trailSave(){ trSaved=Date.now(); const v=JSON.stringify({on:TR.on,back:TR.back,lf:TR.lf,pts:TR.pts.map(p=>[+p.la.toFixed(6),+p.lo.toFixed(6),p.t,p.g?1:0])});
+  try{localStorage.setItem('trail',v);}catch(e){ if(!TR.full){TR.full=true;toast('Phone storage is full: the trail will be lost if the app closes',5000);} } }
+function trailLoad(){ const v=store.get('trail',null); if(!v||!Array.isArray(v.pts)||Date.now()-(v.lf||0)>TRAIL.keepMs)return;
+  TR={on:!!v.on,back:!!(v.on&&v.back),lf:v.lf,pts:v.pts.map(p=>trPt(p[0],p[1],p[2],!!p[3]))}; }
+function trailFix(){ // every GPS reading while the trail is on
+  if(!TR.on||!me)return; const p=trPt(me.lat,me.lon,me.t,false);
+  if(!(me.acc<=TRAIL.acc))return;
+  trHist.push(p); trHist=trHist.filter(h=>p.t-h.t<30000);
+  const last=TR.pts[TR.pts.length-1];
+  if(last){ const d=trD(last,p), quiet=p.t-TR.lf;
+    if(d/Math.max(1,quiet/1000)>50)return; // a GPS jump, not travel
+    TR.lf=p.t; if(d<Math.max(TRAIL.step,me.acc*.8)){ if(p.t-trSaved>30000)trailSave(); return; }
+    p.g=quiet>TRAIL.gapMs&&d>TRAIL.gapM; }
+  TR.lf=p.t; TR.pts.push(p);
+  if(TR.pts.length>TRAIL.max)TR.pts=TR.pts.filter((q,i,a)=>i%2===0||q.g||(a[i+1]&&a[i+1].g)||i===a.length-1);
+  if(TR.pts.length<3||p.t-trSaved>5000)trailSave(); }
+function trailSet(on){
+  if(on){ if(TR.pts.length&&Date.now()-TR.lf>TRAIL.keepMs)TR.pts=[]; if(!startGps())return; TR.on=true; if(me)trailFix(); }
+  else { TR.on=false; TR.back=false; trRoute=null; }
+  trailSave(); trailWake(); syncTrail(); updateMe(); }
+async function trailWake(){ // keep the screen awake while the trail is on
+  if(!TR.on){ const w=trWake; trWake=null; if(w)w.release().catch(()=>{}); return; }
+  if(trWake||document.hidden||!navigator.wakeLock)return;
+  try{ const w=await navigator.wakeLock.request('screen'); if(!TR.on||trWake){w.release().catch(()=>{});return;} trWake=w; w.addEventListener('release',()=>{if(trWake===w)trWake=null;}); }catch(e){} }
+function syncTrail(){ document.querySelectorAll('.trChip').forEach(b=>{b.textContent='👣 Trail: '+(TR.on?'On':'Off');b.classList.toggle('off',!TR.on);b.setAttribute('aria-checked',TR.on);}); }
+function trCross(a,b,c,d){ // where walked line a-b crosses walked line c-d
+  const rx=b.X-a.X,ry=b.Y-a.Y,sx=d.X-c.X,sy=d.Y-c.Y,q=rx*sy-ry*sx; if(!q)return null;
+  const t=((c.X-a.X)*sy-(c.Y-a.Y)*sx)/q,u=((c.X-a.X)*ry-(c.Y-a.Y)*rx)/q; return t>=0&&t<=1&&u>=0&&u<=1?{X:a.X+rx*t,Y:a.Y+ry*t,c:a.c}:null; }
+function buildRoute(){ // back to the first point along the trail; loops are dropped only where the trail really meets itself
+  const p=TR.pts; trRoute=null; if(p.length<2||!me)return; const m=trPt(me.lat,me.lon); let near=1e9; for(const q of p)near=Math.min(near,trD(m,q));
+  let i=p.findIndex(q=>trD(m,q)<=near+5); const out=[{...p[i],g:false}];
+  while(i>0){ let j=0,x=null;
+    for(;j<i-1;j++){ if(trD(p[j],p[i])<=5)break; if(j<i-2&&!p[i].g&&!p[j+1].g&&(x=trCross(p[i],p[i-1],p[j],p[j+1])))break; }
+    if(x)out.push({...x,g:false}); out.push({...p[j],g:!x&&j===i-1&&p[i].g}); i=j; }
+  trRoute=out; }
+function trailPos(){ // where you are along the way back
+  const r=trRoute,m=trPt(me.lat,me.lon); if(r.length<2)return{off:trD(m,r[0]),left:0,q:r[0],aim:r[0],gap:false};
+  let b=null; for(let i=0;i<r.length-1;i++){const a=r[i],c=r[i+1],dx=c.X-a.X,dy=c.Y-a.Y,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((m.X-a.X)*dx+(m.Y-a.Y)*dy)/l)):0,q={X:a.X+dx*t,Y:a.Y+dy*t,c:a.c},d=trD(m,q); if(!b||d<=b.off)b={off:d,i,q};}
+  let left=0,at=b.q,aim=null,gap=false; for(let i=b.i+1;i<r.length;i++){const l=trD(at,r[i]); if(r[i].g&&left<60)gap=true;
+    if(!aim&&left+l>=25){const t=l?(25-left)/l:1;aim={X:at.X+(r[i].X-at.X)*t,Y:at.Y+(r[i].Y-at.Y)*t,c:at.c};} left+=l; at=r[i];}
+  return{...b,left,aim:aim||at,gap}; }
+const trBear=(a,b)=>(Math.atan2(b.X-a.X,b.Y-a.Y)*180/Math.PI+360)%360;
+function trHeading(){ // the way you're moving; null when standing still
+  if(me.hd!=null)return me.hd; const n=trHist[trHist.length-1]; if(!n||Date.now()-n.t>8000)return null;
+  for(let i=trHist.length-2;i>=0;i--)if(trD(trHist[i],n)>=Math.max(8,me.acc*.7))return trBear(trHist[i],n); return null; }
+const trFt=m=>{const mi=m/1609.34;return mi<.2?Math.max(10,Math.round(m*3.281/10)*10)+' ft':mi.toFixed(1)+' mi';};
+function trailStart(){ // name the start after a landing right by it
+  const s=TR.pts[0]; let b=null; if(s&&lake)for(const m of lms){if(m.type!=='landing')continue;const[X,Y]=toMerc(m.lat,m.lon),d=trD(s,{X,Y});if(d<150&&(!b||d<b.d))b={d,n:m.name};} return b?b.n:'where you started'; }
+function trailHTML(){ const n=TR.pts.length;
+  const age=me&&me.t?Math.round((Date.now()-me.t)/1000):0, stale=age>30?`<div class="warn"><b>No new GPS reading for ${age<120?age+' seconds':Math.round(age/60)+' minutes'}.</b> Don't go by the arrow until it updates. Move a few steps in the open.</div>`:'';
+  if(TR.on&&TR.back){ if(!trRoute)buildRoute();
+    const stop='<button class="tr off" data-tr="stop">Stop leading me back</button>';
+    if(!trRoute)return`<div class="trail"><b>Back along your trail</b><br><span class="sub">Not enough trail recorded yet.</span><br>${stop}</div>`;
+    const s=trailPos(),m=trPt(me.lat,me.lon),lim=Math.max(20,Math.min(me.acc,40)),off=s.off>lim;
+    if(off&&!trOff){try{navigator.vibrate&&navigator.vibrate([200,100,200,100,200]);}catch(e){}} trOff=off;
+    if(!off&&s.left<=Math.max(12,Math.min(me.acc,20)))return`<div class="trail"><b>🏁 You're back at ${trailStart()}</b>${stale}<br>${stop}</div>`;
+    const to=off?s.q:s.aim,br=trBear(m,to),h=trHeading(),dir=['N','NE','E','SE','S','SW','W','NW'][Math.round(br/45)%8];
+    const rel=h==null?null:((br-h+540)%360)-180,ab=Math.abs(rel),side=rel<0?'left':'right';
+    const say=rel==null?`Head ${dir}`:ab<20?'Straight ahead':ab<60?`Bear ${side}`:ab<135?`Turn ${side}`:'Turn around';
+    return`<div class="trail">${stale}${age>30?'':`<div class="go">${rel==null?'':`<i style="transform:rotate(${Math.round(rel)}deg)">⬆︎</i>`}<span>${say}${rel==null?'':` <span class="sub" style="font-weight:400">(${dir})</span>`}</span></div>`}
+      ${off?`<div class="warn"><b>You're ${trFt(s.off)} off your trail.</b> The arrow points to it. You haven't walked the ice in between, so check it.</div>`:''}
+      <div>${trFt(s.left+(off?s.off:0))} to ${trailStart()}</div>
+      ${s.gap?'<div class="warn"><b>Gap in the trail here.</b> This stretch wasn\'t recorded, so the line is only a straight guess. Check the ice.</div>':''}
+      ${me.acc>TRAIL.acc?`<div class="warn">GPS is rough right now (±${Math.round(me.acc*3.281)} ft). Go slow.</div>`:''}
+      ${rel==null&&age<=30?'<div class="sub">Walk a few steps and an arrow shows which way to turn.</div>':''}
+      <div class="more sub">Ice can change since you walked it. Keep checking.</div>${stop}</div>`; }
+  let len=0; for(let i=1;i<n;i++)len+=trD(TR.pts[i-1],TR.pts[i]);
+  const back=n>1?`<button class="tr" data-tr="back">👣 Take me back</button> `:'';
+  return`${TR.on?stale:''}<div>${back}<span class="more"><button class="tr ${TR.on?'':'off'}" data-tr="tog" role="switch" aria-checked="${TR.on}">Trail: ${TR.on?'On':'Off'}</button>${!TR.on&&n?` <button class="tr off" data-tr="clear">${Date.now()-trClr<4000?'Tap again to erase':'Erase trail'}</button>`:''}</span></div>
+    ${TR.on?`<div class="more sub">${n?`${trFt(len)} recorded. `:'Waiting for GPS to settle. '}Keep WISice open: it can't record with the screen locked or in another app.${navigator.wakeLock?'':' This phone won\'t let the app keep the screen on, so set Auto-Lock to Never.'}</div>`:''}`; }
+function fitTrail(){ // zoom the depth map to the way back, in the space under the panel
+  const cv=mp.cv,g=lake&&lake.grid; if(!trRoute||!cv||!cv.clientWidth||!me.at||me.at.out)return;
+  const xs=trRoute.map(q=>(q.X-g.x0)/g.px).concat(me.at.gx),ys=trRoute.map(q=>(g.y0-q.Y)/g.px).concat(me.at.gy),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const r=cv.getBoundingClientRect(),w=r.width,top=Math.min($('#here').getBoundingClientRect().bottom-r.top+30,r.height*.6),h=Math.max(120,r.height-top-150);
+  mp.s=Math.min((w-60)/Math.max(x1-x0,1),h/Math.max(y1-y0,1),30); mp.ox=w/2-(x0+x1)/2*mp.s; mp.oy=top+h/2-(y0+y1)/2*mp.s; drawMap(); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-tr]'); if(!b)return; const a=b.dataset.tr;
+  if(a==='tog'){ const on=!TR.on; trailSet(on); if(TR.on)toast(TR.pts.length>1?'Carrying on with your saved trail':'Trail on. Keep the app open while you walk.',3500); else if(TR.pts.length)toast('Trail off. It stays saved for a day.',3500); }
+  else if(a==='back'){ if(!TR.on)trailSet(true); if(!TR.on)return; TR.back=true; trOff=false; buildRoute(); trailSave(); updateMe(); fitTrail(); }
+  else if(a==='stop'){ TR.back=false; trRoute=null; trailSave(); updateMe(); }
+  else if(a==='clear'){ if(Date.now()-trClr<4000){trClr=0;TR.pts=[];TR.lf=0;trailSave();} else trClr=Date.now(); updateMe(); } });
+document.addEventListener('visibilitychange',()=>{ if(!TR.on)return; if(document.hidden)trailSave(); else {trailWake();updateMe();} });
+addEventListener('pagehide',()=>{if(TR.on)trailSave();});
+setInterval(()=>{ if(TR.on&&!document.hidden){ trailWake(); if(me&&Date.now()-me.t>30000)updateMe(); } },10000);
+function drawTrail(x,ox,oy,s){ const p=TR.pts; if(!p.length||!lake)return; const g=lake.grid,sx=q=>ox+(q.X-g.x0)/g.px*s,sy=q=>oy+(g.y0-q.Y)/g.px*s;
+  const line=(r,col,w)=>{ for(const gap of[false,true]){ x.beginPath(); for(let i=1;i<r.length;i++)if(!!r[i].g===gap){x.moveTo(sx(r[i-1]),sy(r[i-1]));x.lineTo(sx(r[i]),sy(r[i]));}
+      x.setLineDash(gap?[2,7]:[]); x.strokeStyle='rgba(8,18,26,.85)';x.lineWidth=w+3;x.stroke(); x.strokeStyle=gap?'#fff':col;x.lineWidth=gap?2:w;x.stroke(); } };
+  x.save();x.lineCap='round';x.lineJoin='round'; const back=TR.back&&trRoute; line(p,back?'rgba(182,255,59,.45)':'#b6ff3b',back?2:3); if(back)line(trRoute,'#b6ff3b',5);
+  x.setLineDash([]); const fx=sx(p[0]),fy=sy(p[0]); x.strokeStyle='#08121a';x.lineWidth=5;x.beginPath();x.moveTo(fx,fy);x.lineTo(fx,fy-20);x.stroke();x.strokeStyle='#fff';x.lineWidth=2;x.stroke();
+  x.beginPath();x.moveTo(fx,fy-21);x.lineTo(fx+14,fy-16);x.lineTo(fx,fy-11);x.closePath();x.strokeStyle='#08121a';x.stroke();x.fillStyle='#b6ff3b';x.fill();x.restore(); }
+
 let ALLMETA=null, meHist=[];
 async function allMeta(){ if(ALLMETA)return ALLMETA; ALLMETA=[];
   for(const l of LAKES.filter(l=>l.ready)){try{ALLMETA.push(await (await fetch(`${l.id}.json`)).json());}catch(e){}} return ALLMETA;}
@@ -681,7 +794,7 @@ function updateMe(){
   el.style.display='block'; const at=me.at, acc=Math.round(me.acc);
   const accTxt=acc>25?`<span class="warn">GPS ±${acc} m, wait for it to settle</span>`:`GPS ±${acc} m`;
   if(at.out||at.depth==null){
-    el.innerHTML=`<div class="row"><div><b>${at.out?'Not on '+lake.name:'On land or an unmapped spot'}</b></div><div class="sub">${accTxt}</div></div><div id="hereSwitch" class="sub">${at.out?'Checking which lake you\'re on…':levelLine()}</div>`;
+    el.innerHTML=`<div class="row"><div><b>${at.out?'Not on '+lake.name:'On land or an unmapped spot'}</b></div><div class="sub">${accTxt}</div></div><div id="hereSwitch" class="sub">${at.out?'Checking which lake you\'re on…':levelLine()}</div>${trailHTML()}`;
     if(at.out&&Date.now()-lastLakeCheck>15000){lastLakeCheck=Date.now();
       findLakeAt(me.lat,me.lon).then(m=>{const h=$('#hereSwitch');if(!h)return;
         if(m){h.innerHTML=`You're on <b>${m.name}</b>. <button id="goLake">Switch to it</button>`;$('#goLake').onclick=()=>{$('#lakeSel').value=m.id;loadLake(m.id);};}
@@ -694,10 +807,10 @@ function updateMe(){
     const drop=dn&&dn.hi-dn.lo>=4?`Drop-off: ${dn.lo.toFixed(0)}–${dn.hi.toFixed(0)} ft within 100 ft`:'Flat bottom here';
     const ice=window.iceAtIdx?window.iceAtIdx(Math.floor(at.gy)*grid.W+Math.floor(at.gx)):null;
     el.innerHTML=`<div class="row">${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))?`<div><b>${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))}</b></div>`:`<div class="d">${at.unsurveyed?'~':''}${fmtFt(at.depth)} ft</div>`}<div class="sub" style="text-align:right">under you${trend}<span class="more"><br>${accTxt}</span></div></div>
-      <div class="more"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
+      <div class="more"${TR.on&&TR.back?' style="display:none"':''}><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
       ${levelLine()?`<div class="sub">${levelLine()}</div>`:''}<button id="fixDepth" style="padding:4px 10px;margin:4px 0 0">Depth wrong? Fix it</button>
       ${ice!=null?`<div>Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}
-      </div>${hazardHTML(at)}${spotHTML(at)}<div class="more">
+      </div>${hazardHTML(at)}${trailHTML()}${TR.on&&TR.back?(spot=null,''):spotHTML(at)}<div class="more">
       ${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}</div>`;
   }
   el.querySelectorAll('[data-fish]').forEach(b=>b.onclick=()=>{fs.sp=b.dataset.fish;fs.key='';fs.tap=null;$('#fTap').textContent='Tap the map to rate a spot';renderFish();updateMe();});
@@ -998,7 +1111,7 @@ function drawFish(){const cv=$('#fmap'),st=fs.st;if(!fs.off||!grid)return;const 
   if(mp.cimg)x.drawImage(mp.cimg,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
   drawChannel(x,st.ox,st.oy,st.s); drawLM(x,st.ox,st.oy,st.s);
   if(fs.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(st.ox+fs.tap[0]*st.s,st.oy+fs.tap[1]*st.s,7,0,7);x.stroke();}
-  drawSpot(x,st.ox,st.oy,st.s);
+  drawTrail(x,st.ox,st.oy,st.s); drawSpot(x,st.ox,st.oy,st.s);
   if(me&&me.at&&!me.at.out){const px=st.ox+me.at.gx*st.s,py=st.oy+me.at.gy*st.s;x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
   x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,128,40);const g=x.createLinearGradient(14,0,128,0);g.addColorStop(0,'rgb(40,90,200)');g.addColorStop(.5,'rgb(255,200,40)');g.addColorStop(1,'rgb(255,60,40)');
   x.fillStyle=g;x.fillRect(14,30,116,8);x.fillStyle='#fff';x.font='11px -apple-system,sans-serif';x.fillText('less likely   →   more likely',14,24);}
@@ -1182,8 +1295,8 @@ function offlineSetup(){
     if(OFF.saved>=OFF.total&&!store.get('offReady',false)){store.set('offReady',true);toast('Saved: WISice now works with no signal');}
     clearTimeout(poll); if(OFF.busy&&OFF.saved<OFF.total)poll=setTimeout(askOffline,2000); });
   // A finished update shows up right away if you just opened the app; otherwise next time you leave it, so it never resets while you're using it.
-  sw.addEventListener('controllerchange',()=>{ if(!hadSW){askOffline();return;} fresh=true; if(Date.now()-opened<30000&&!me)location.reload(); });
-  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){if(fresh)location.reload();} else {askOffline(); sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});} });
+  sw.addEventListener('controllerchange',()=>{ if(!hadSW){askOffline();return;} fresh=true; if(Date.now()-opened<30000&&!me&&!TR.on)location.reload(); });
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){if(fresh&&!TR.on)location.reload();} else {askOffline(); sw.getRegistration().then(r=>r&&r.update()).catch(()=>{});} });
   sw.register('sw.js',{updateViaCache:'none'}).then(r=>{askOffline(); return r.update();}).catch(()=>{});
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); // ask the phone not to clear it
 }
@@ -1199,7 +1312,9 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.query
   const sel=$('#lakeSel'); sel.innerHTML=LAKES.map(l=>`<option value="${l.id}" ${l.ready?'':'disabled'}>${l.name}${l.ready?'':' (coming soon)'}</option>`).join('');
   const last=store.get('lastLake',null); const first=(LAKES.find(l=>l.id===last&&l.ready)||LAKES.find(l=>l.ready)).id; sel.value=first;
   sel.onchange=()=>loadLake(sel.value);
+  trailLoad(); syncTrail();
   await loadLake(first);
+  if(TR.on){startGps();trailWake();toast('Carrying on with your trail');}
   offlineSetup();
 })();
 
