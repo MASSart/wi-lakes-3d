@@ -32,7 +32,7 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Crystal Lake | 1974, 1 sheet | 105 / 106 | 22 / 22 ft |
 | Halfmoon Lake | 1972, 1 sheet | 102 / 104 | 14 / 14 ft |
 | Lake Clara | 1939, 1 sheet | 84 / 84 | 37 / 37 ft |
-| Deer Lake | 1977, 1 sheet | 150 / 151 | 62 / 62 ft |
+| Deer Lake | 1977, 1 sheet (retraced Dec 21 2026) | 150 / 151 | 62 / 62 ft |
 | Manson Lake | 1939, 1 sheet | 236 / 238 | 54 / 54 ft |
 | Crescent Lake | 1975, 1 sheet | 616 / 625 | 32 / 32 ft |
 | Squash Lake | 1975, 1 sheet | 398 / 404 | 74 / 70 ft |
