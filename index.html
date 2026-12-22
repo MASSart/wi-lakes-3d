@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0b1a26">
+<meta name="theme-color" content="#091b2c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WISice">
@@ -14,12 +14,12 @@
 <title>WISice</title>
 <meta name="claude:search" content="A phone app for ice fishing that shows Wisconsin lake bottoms in 3D and as colored depth maps traced from DNR lake survey maps. Spin and zoom the lake bottom, tap the map to read depth, see your GPS spot, and get a weather-based ice thickness estimate with caution zones. Similar to a fish-finder lake chart.">
 <style>
-:root{--bg:#0b1a26;--panel:#12283a;--ink:#e8f1f7;--muted:#8fb0c4;--accent:#5cc8ff;--warn:#ffb020;--danger:#ff5a4f;}
+:root{--bg:#091b2c;--panel:#1b3d57;--ink:#f1f8fc;--muted:#b9d3e2;--accent:#ff6b1a;--warn:#ffc83d;--danger:#ff7468;--line:rgba(205,232,247,.32);--glass:rgba(24,62,92,.84);--top:calc(env(safe-area-inset-top) + 76px);--nav:calc(env(safe-area-inset-bottom) + 98px);}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Segoe UI,Roboto,sans-serif;overflow:hidden}
 header{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:linear-gradient(var(--bg) 70%,transparent);z-index:5;display:flex;gap:8px;align-items:center}
-select{flex:1;font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid #23445c;border-radius:10px;padding:8px 10px;appearance:none}
-#gpsBtn{font:inherit;border:1px solid #23445c;background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;white-space:nowrap}
+select{flex:1;font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;appearance:none}
+#gpsBtn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:8px 10px;white-space:nowrap}
 #gpsBtn.on{background:#0f4a2f;border-color:#2b8a5a}
 main{position:fixed;inset:0;padding-top:calc(env(safe-area-inset-top) + 54px);padding-bottom:calc(env(safe-area-inset-bottom) + 58px)}
 .view{position:absolute;inset:calc(env(safe-area-inset-top) + 54px) 0 calc(env(safe-area-inset-bottom) + 58px);display:none}
@@ -30,9 +30,9 @@ nav button{flex:1;background:none;border:0;color:var(--muted);font:inherit;font-
 nav button b{display:block;font-size:19px;line-height:1.1}
 nav button.active{color:var(--accent)}
 .hud{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
-.chip{pointer-events:auto;background:rgba(10,24,36,.88);border:1px solid #23445c;border-radius:12px;padding:6px 10px;font-size:13px}
+.chip{pointer-events:auto;background:rgba(10,24,36,.88);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-size:13px}
 .chip big{font-size:20px;font-weight:700}
-.legend{position:absolute;right:10px;top:10px;background:rgba(10,24,36,.88);border:1px solid #23445c;border-radius:10px;padding:6px 8px;font-size:12px}
+.legend{position:absolute;right:10px;top:10px;background:rgba(10,24,36,.88);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:12px}
 .legend div{display:flex;align-items:center;gap:6px}.legend i{width:14px;height:10px;display:inline-block;border-radius:2px}
 input[type=range]{width:110px;vertical-align:middle}
 /* Scrolling panels: they must have a fixed height to scroll (the old version grew taller than the screen and was clipped) */
@@ -40,8 +40,8 @@ input[type=range]{width:110px;vertical-align:middle}
 #vfish .mapwrap{position:absolute;left:0;right:0;top:0;height:50%}
 #vfish #fishPanel{position:absolute;left:0;right:0;top:50%;bottom:0;height:auto;border-top:1px solid #1b3346;padding-top:10px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;-webkit-overflow-scrolling:touch}
-.chips button{font:inherit;font-size:13px;white-space:nowrap;border:1px solid #23445c;background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 11px}
-.chips button.on{background:var(--accent);color:#04121c;border-color:var(--accent);font-weight:700}
+.chips button{font:inherit;font-size:13px;white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 11px}
+.chips button.on{background:var(--accent);color:#091b2c;border-color:var(--accent);font-weight:700}
 .meter{height:8px;border-radius:4px;background:#0b1a26;overflow:hidden;margin:6px 0 2px}.meter i{display:block;height:100%;background:linear-gradient(90deg,#3a7bd5,#ffb020,#ff5a4f)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 table.sp{width:100%;border-collapse:collapse;font-size:13px}table.sp td{padding:4px 2px;border-top:1px solid #1e3c52}
@@ -51,45 +51,93 @@ table.sp{width:100%;border-collapse:collapse;font-size:13px}table.sp td{padding:
 .warn{border-color:#6b4a10;background:#2a1f0a}
 .danger{border-color:#6b1f1a;background:#2a0f0d}
 .muted{color:var(--muted);font-size:13px}
-button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-radius:10px;padding:9px 14px;font-weight:700}
+button.act{font:inherit;background:var(--accent);color:#091b2c;border:0;border-radius:10px;padding:9px 14px;font-weight:700}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 72px);background:#1d3a50;border:1px solid #2f5a78;padding:8px 14px;border-radius:12px;font-size:13px;display:none;z-index:9;max-width:90%}
 
 #installBar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:50;background:#12324a;border:1px solid #2b5a7a;border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5);display:none;font-size:15px}
 #installBar b{color:#fff} #installBar .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 #installBar button,#installBar a.btn{font:inherit;font-weight:600;padding:9px 14px;border-radius:10px;border:0;background:#5ac8fa;color:#062030;text-decoration:none}
-#installBar .x{background:#23445c;color:var(--ink)}
+#installBar .x{background:#2a5272;color:var(--ink)}
 
 #here{position:fixed;left:10px;right:96px;top:calc(env(safe-area-inset-top) + 58px);z-index:6;background:rgba(10,24,36,.94);border:1px solid #2b5a7a;border-radius:14px;padding:8px 12px;display:none;font-size:13px;line-height:1.35;box-shadow:0 4px 16px rgba(0,0,0,.4)}
 #here.min .more,#here.min .spot{display:none} #here.min .d{font-size:18px}
 /* tucked away: a small tab with just the depth (and any thin-ice or dam warning) */
 #here.min{right:auto;max-width:calc(100% - 106px);padding:7px 12px;border-radius:999px;cursor:pointer} #here.min.haz{border-radius:14px}
 #here .mini{display:none} #here.min .mini{display:inline}
-#here #hereHide{margin:0 0 4px;padding:6px 12px;font-size:13px;background:#23445c;color:var(--ink)}
+#here #hereHide{margin:0 0 4px;padding:6px 12px;font-size:13px;background:#2a5272;color:var(--ink)}
 #here .d{font-size:28px;font-weight:700;color:#fff;line-height:1.1}
 #here .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 #here .sub{color:var(--muted)} #here .warn{color:var(--warn)}
 #here .fchips{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px}
-#here .fchips button{margin:0;padding:3px 8px;font-size:12px;font-weight:500;border:1px solid #23445c;background:var(--panel);color:var(--ink);border-radius:999px}
+#here .fchips button{margin:0;padding:3px 8px;font-size:12px;font-weight:500;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px}
 #here .fchips button.lo{color:var(--muted)}
 #here .warn{background:none}
 #here .fchips button.on{border-color:#ffd23f;box-shadow:0 0 0 1px #ffd23f}
 #here .spot{margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,210,63,.13)}
 #here #spotTog{padding:5px 10px;margin-top:5px;font-size:13px;background:#ffd23f;color:#08121a}
-#here #spotTog.off{background:#23445c;color:var(--ink)}
+#here #spotTog.off{background:#2a5272;color:var(--ink)}
 #here button{font:inherit;font-weight:600;padding:6px 12px;border-radius:9px;border:0;background:#5ac8fa;color:#062030;margin-top:6px}
+/* ---------- WISice look: deep navy, frosted panels, blaze orange for what you tap ---------- */
+@font-face{font-family:Barlow;font-weight:400 500;font-display:swap;src:url(barlow-500.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-600.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:700 800;font-display:swap;src:url(barlow-700.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700 800;font-display:swap;src:url(barlow-condensed-700.woff2) format("woff2")}
+html,body{font:500 16px/1.4 Barlow,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
+input,button,select{font-family:inherit} input[type=range]{height:40px;accent-color:var(--accent)}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--accent);vertical-align:middle;flex:none}
+#lakeSel,nav,#here,#v3d .hud,#vmap .hud,.chip,#installBar{background-color:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.plain #lakeSel,.plain nav,.plain #here,.plain .hud,.plain .chip,.plain #installBar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important} .plain{--glass:rgba(19,50,75,.97)}
+@media (prefers-reduced-transparency:reduce){:root{--glass:#13324b}}
+header{padding:calc(env(safe-area-inset-top) + 12px) 12px 8px;gap:10px;background:none;pointer-events:none} header>*{pointer-events:auto}
+#lakeSel{min-width:0;min-height:54px;font-size:19px;font-weight:700;border-radius:18px;padding:0 42px 0 16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23cde8f7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:20px} #lakeSel option{background:#13324b;color:#f1f8fc}
+#gpsBtn{min-height:54px;padding:0 18px;border-radius:18px;border:0;background:var(--accent);color:#091b2c;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+#gpsBtn.on{background:#d8eefa}
+main{padding:0} .view{inset:0} #vfish,#vice,#vinfo{top:var(--top)}
+nav{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);height:78px;padding:6px;gap:2px;border-radius:26px}
+nav button{min-width:0;padding:0;border-radius:20px;color:#d5e9f4;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button.active{background:var(--accent);color:#091b2c;font-weight:700}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hud{left:12px;right:12px}
+#v3d .hud,#vmap .hud{bottom:var(--nav);padding:12px 16px;border-radius:22px;gap:4px 18px;pointer-events:auto;align-items:center}
+#v3d .hud .chip,#vmap .hud .chip{background:none;border:0;padding:0;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:15px;font-weight:600}
+.chip{font-size:14px;font-weight:600;border-radius:14px} .chip label{display:inline-flex;align-items:center;gap:8px;min-height:40px} #vfish .chip label{min-height:28px}
+#v3d .hud .chip:has(#ex){flex:1 1 100%;display:flex;align-items:center;gap:6px} #ex{flex:1;width:auto;min-width:0;margin-left:8px}
+#tapInfo{flex:1 1 100%;min-height:26px}
+.hud .legend{position:static;flex:1 1 100%;display:flex;background:none;border:0;padding:0;margin-bottom:4px;font-size:13px;font-weight:600;line-height:1.15}
+.hud .legend div{flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;white-space:nowrap} .hud .legend div:has(br){flex:1.7;margin-left:6px} .hud .legend i{width:100%;height:11px;border-radius:0} .hud .legend div:first-child i{border-radius:6px 0 0 6px} .hud .legend div:last-child i{border-radius:0 6px 6px 0} .hud .legend div:has(br) i{border-radius:6px}
+#ice,#info{padding:calc(var(--tab,0px) + 4px) 14px calc(var(--nav) + 16px)} #vfish #fishPanel{padding-bottom:calc(var(--nav) + 16px);background:var(--bg);border-top:1px solid var(--line)}
+.card{background:rgba(150,195,222,.15);border-color:var(--line);border-radius:22px;padding:15px 17px} .card h3{font-size:16px;color:#d5e9f4}
+.card.warn{background:#33290f;border-color:rgba(255,200,61,.55)} .card.danger{background:#43191b;border-color:rgba(255,116,104,.6)}
+.muted{font-size:14.5px} .big{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:46px;line-height:1.1;letter-spacing:0;font-weight:700}
+button.act{min-height:46px;border-radius:15px;padding:9px 18px}
+.chips{gap:8px} .chips button{min-height:44px;font-size:16px;font-weight:600;border-radius:15px;padding:0 15px;background:rgba(150,195,222,.15)} .chips button.on{background:var(--accent)}
+#toast{bottom:calc(var(--nav) + 10px);background:#1f4d70;border-color:var(--line);font-size:15px;font-weight:600;border-radius:16px}
+#installBar{left:12px;right:12px;bottom:var(--nav);border-radius:22px;background-color:#1a466a} #installBar button,#installBar a.btn{background:var(--accent);color:#091b2c;border-radius:15px;min-height:44px;padding:10px 18px} #installBar .x{background:#2a5272;color:var(--ink)}
+/* location panel: a sheet by your thumb when open, a small tab under the lake name when tucked away */
+#here{left:12px;right:12px;top:auto;bottom:var(--nav);max-height:56vh;max-height:56dvh;overflow-y:auto;overscroll-behavior:contain;border-radius:26px;padding:14px 16px 16px;font-size:16px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#here .d{font-family:"Barlow Condensed",Barlow,sans-serif;font-size:44px;line-height:1} #here .row{align-items:center} #here .row>div:first-child{flex:none;max-width:70%}
+#here .lbl{flex:1;color:#d5e9f4;font-weight:600;line-height:1.25} #here .sub{color:#c9dfec}
+#here button{border-radius:14px;background:#2a5272;color:var(--ink);min-height:44px;padding:0 16px}
+#here #hereHide{margin:0;min-height:48px;padding:0 20px;font-size:17px;font-weight:700;background:rgba(9,27,44,.55);color:var(--ink);border:1px solid var(--line)}
+#here #fixDepth{margin:6px 0 0!important;padding:0 16px!important}
+#here #goLake,#here #spotTog{background:var(--accent);color:#091b2c} #here #spotTog{padding:0 16px;margin-top:6px;font-size:16px} #here #spotTog.off{background:#2a5272;color:var(--ink)}
+#here .fchips{gap:7px;margin:6px 0 2px} #here .fchips button{min-height:42px;padding:0 11px;font-size:15px;font-weight:600;border-radius:14px;background:rgba(9,27,44,.45);border:1px solid var(--line)} #here .fchips button b{color:#a9d8f2;font-weight:700} #here .fchips button.lo{color:var(--muted)}
+#here .fchips button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:rgba(255,107,26,.2)} #here .fchips button.on b{color:#ffc3a1}
+#here .spot{margin-top:10px;padding:11px 14px;border-radius:18px;background:rgba(9,27,44,.45)} #here .spot.go{background:var(--accent);color:#091b2c} #here .spot.go *{color:#091b2c} #here .spot>b{font-size:18px}
+#here.min{top:var(--top);bottom:auto;right:auto;max-width:calc(100% - 24px);padding:9px 16px;border-radius:18px;font-size:15px} #here.min .d{font-size:26px} #here.min .lbl{font-size:15px}
 </style>
 
 </head>
 <body>
 <header>
   <select id="lakeSel"></select>
-  <button id="gpsBtn">📍 Me</button>
+  <button id="gpsBtn"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.5 2.5L2.500 9l6.300 2.200L11 17.500z"/></svg>Me</button>
 </header>
 
 <section id="v3d" class="view active">
   <canvas id="gl"></canvas>
-  <div class="legend" id="legend3d"></div>
   <div class="hud">
+    <div class="legend" id="legend3d"></div>
     <div class="chip">Height ×<span id="exv">30</span> <input id="ex" type="range" min="5" max="80" value="30"></div>
     <div class="chip" id="me3d" style="display:none"></div>
     <div class="chip chChip" style="display:none"><label><input type="checkbox" class="chTog" checked> <span style="color:#ff2d6f">- - -</span> River channel</label></div>
@@ -98,8 +146,8 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
 
 <section id="vmap" class="view">
   <canvas id="map"></canvas>
-  <div class="legend" id="legend2d"></div>
   <div class="hud">
+    <div class="legend" id="legend2d"></div>
     <div class="chip" id="tapInfo">Tap the map to read depth</div>
     <div class="chip"><label><input type="checkbox" id="showCaution" checked> Caution zones</label></div>
     <div class="chip"><label><input type="checkbox" id="showLM" checked> Landings &amp; dams</label></div>
@@ -118,11 +166,11 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
 <div id="here"></div>
 <div id="installBar"></div>
 <nav>
-  <button data-v="v3d" class="active"><b>⛰︎</b>3D Bottom</button>
-  <button data-v="vmap"><b>🗺︎</b>Depth Map</button>
-  <button data-v="vfish"><b>🐟</b>Fish</button>
-  <button data-v="vice"><b>❄︎</b>Ice</button>
-  <button data-v="vinfo"><b>ⓘ</b>About</button>
+  <button data-v="v3d" class="active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M3 6c3 1 3 11 8 11 3 0 3-5 5-5s3-4 5-6"/></svg>3D</button>
+  <button data-v="vmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6.5v13L9 17l6 3 6-2.500v-13L15 7zM9 4v13M15 7v13"/></svg>Map</button>
+  <button data-v="vfish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 12c-2-3.500-5-5-8-5S3 9 2 12c1 3 3.500 5 6.500 5s6-1.500 8-5zM16.500 12L22 7.500v9zM7 11h.01"/></svg>Fish</button>
+  <button data-v="vice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9.500 3.500L12 6l2.500-2.500M9.500 20.500L12 18l2.500 2.500"/></svg>Ice</button>
+  <button data-v="vinfo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v5.500M12 7.500h.01"/></svg>About</button>
 </nav>
 <div id="toast"></div>
 
@@ -135,7 +183,7 @@ const toMerc=(lat,lon)=>[R*lon*Math.PI/180, R*Math.log(Math.tan(Math.PI/4+lat*Ma
 function toast(t,ms=2600){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',ms);}
 const STOPS=[[0,[250,245,235]],[5,[140,200,220]],[10,[60,160,210]],[15,[30,110,180]],[20,[20,70,140]],[25,[15,40,100]],[35,[10,20,60]]];
 function depthColor(d){if(d<=0)return STOPS[0][1];for(let i=0;i<STOPS.length-1;i++){const[a,ca]=STOPS[i],[b,cb]=STOPS[i+1];if(d<b){const t=(d-a)/(b-a);return [0,1,2].map(k=>ca[k]+(cb[k]-ca[k])*t);}}return STOPS[STOPS.length-1][1];}
-function legendHTML(max){let h='';for(const[d,c]of STOPS){if(d>max+5)break;h+=`<div><i style="background:rgb(${c})"></i>${d} ft</div>`;}return h;}
+function legendHTML(max){let h='';for(const[d,c]of STOPS){if(d>max+5)break;h+=`<div><i style="background:rgb(${c})"></i>${d||'0 ft'}</div>`;}return h;}
 
 // ---------- state ----------
 let LAKES=[], lake=null, grid=null, caution=null, me=null, watchId=null, LMDB=null, lms=[];
@@ -199,17 +247,17 @@ const levelAge=()=>LEVEL&&LEVEL.g?Math.floor((Date.now()-new Date(LEVEL.g.date+'
 function levelLine(){ if(!LEVEL||(!LEVEL.g&&!LEVEL.adj))return''; const a=Math.abs(LEVEL.drop).toFixed(1), w=LEVEL.drop>=0?'below':'above';
   return `Water ${a} ft ${w} the map${LEVEL.g?` (${shortDate(LEVEL.g.date)} reading${levelAge()>10?', <span class="warn" style="color:var(--warn)">old</span>':''}${LEVEL.adj?' + your correction':''})`:' (your correction)'}`; }
 function dryMsg(k){ return grid.ex&&grid.ex[k]?`Very shallow or dry at this water level <span style="color:var(--muted);font-weight:400">(map shows ${grid.d0[k].toFixed(0)} ft)</span>`:null; }
-function levelCard(){ const l=LEVEL||{}, inp='width:80px;font:inherit;margin:4px 6px 0 0;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)';
+function levelCard(){ const l=LEVEL||{}, inp='width:80px;font:inherit;margin:4px 6px 0 0;padding:6px;border-radius:8px;border:1px solid var(--line);background:#0b1a26;color:var(--ink)';
   return `<div class="card" id="levelCard"><h3>Water level</h3>
   ${l.g?`<div class="big">${Math.abs(l.gauge).toFixed(1)} ft ${l.gauge>=0?'below':'above'} the map</div>
    <div class="muted">${l.R.name}: ${l.g.elev.toFixed(2)} ft on ${shortDate(l.g.date)} (${l.g.live?'live feed':'weekly report'}), from the dam operator, Wisconsin Valley Improvement Co. Full is ${l.R.max.toFixed(2)} ft. ${l.L.refNote}. Every depth in the app is shifted by this.${levelAge()>10?` <b style="color:var(--warn)">This reading is ${levelAge()} days old, so the level has probably moved. Open the app with signal to check for a newer one.</b>`:''}${l.L.res==='RIC'&&l.L.approx?' When the reservoir is drawn way down, this lake could sit higher than the reading at the dam, so check it with a drilled hole.':''}${l.L.flat?` <b style="color:var(--warn)">On this lake the app's bottom runs too shallow on the flats: it averages ${l.L.flat[0]} ft at full water and the DNR says ${l.L.flat[1]} ft. Tan areas marked very shallow or dry may still hold a few feet of water.</b>`:''}</div>
    ${l.gauge>=1?`<div style="margin-top:6px;color:var(--warn)">On a lowered flowage, ice near shore can sag, crack or hang over air. Be extra careful getting on and off.</div>`:''}`
   :`<div class="muted">No public water-level reading for this lake, so depths are as mapped. In a dry year the real depth can be a few feet less.</div>`}
-  <div style="margin-top:10px"><b>Set it from a hole you drilled</b><div class="muted">Stand at the hole with 📍 Me on and enter the depth from the water in the hole to the bottom. The whole lake shifts to match. Pick a flat spot; near a drop-off, GPS can throw it off.</div>
-  <input type="number" id="wlMeas" min="0" max="120" step="0.5" inputmode="decimal" placeholder="ft" style="${inp}"><button class="act" id="wlSave">Use this depth</button>${l.adj?` <button class="act" id="wlClear" style="background:#23445c;color:var(--ink)">Clear</button><div class="muted" style="margin-top:6px">Your correction: ${Math.abs(l.adj).toFixed(1)} ft ${l.adj>=0?'shallower':'deeper'}, set ${shortDate(l.adjDate)}.</div>`:''}</div></div>`; }
+  <div style="margin-top:10px"><b>Set it from a hole you drilled</b><div class="muted">Stand at the hole with <b>Me</b> on and enter the depth from the water in the hole to the bottom. The whole lake shifts to match. Pick a flat spot; near a drop-off, GPS can throw it off.</div>
+  <input type="number" id="wlMeas" min="0" max="120" step="0.5" inputmode="decimal" placeholder="ft" style="${inp}"><button class="act" id="wlSave">Use this depth</button>${l.adj?` <button class="act" id="wlClear" style="background:#2a5272;color:var(--ink)">Clear</button><div class="muted" style="margin-top:6px">Your correction: ${Math.abs(l.adj).toFixed(1)} ft ${l.adj>=0?'shallower':'deeper'}, set ${shortDate(l.adjDate)}.</div>`:''}</div></div>`; }
 function wireLevelCard(){ const b=$('#wlSave'); if(!b)return;
   b.onclick=()=>{ const v=parseFloat($('#wlMeas').value); if(!(v>=0))return toast('Enter the depth you measured');
-    const a=me&&me.at; if(!a||a.out||a.gx==null)return toast('Turn on 📍 Me and stand at the hole first');
+    const a=me&&me.at; if(!a||a.out||a.gx==null)return toast('Turn on Me and stand at the hole first');
     if(me.acc>25)return toast('GPS is still rough. Wait for it to settle, then try again');
     const raw=grid.d0[Math.floor(a.gy)*grid.W+Math.floor(a.gx)]; if(isNaN(raw))return toast('That spot is land on the map');
     const ft=Math.round((raw-LEVEL.gauge-v)*10)/10; if(Math.abs(ft)>12)return toast('That is more than 12 ft off the map, so it is probably not water level');
@@ -430,7 +478,7 @@ function paint3D(){
   const gl=gl3.gl; if(!gl||!gl3.count||!gl3.sc)return; const cv=gl3.cv, cw=cv.clientWidth, ch=cv.clientHeight;
   const full=Math.min(3,window.devicePixelRatio||1), dpr=gl3.busy?Math.min(full,1.75):Math.min(full,Math.max(1,Math.sqrt(3.6e6/Math.max(1,cw*ch)))), W=cw*dpr|0, H=ch*dpr|0;
   if(!W||!H)return; if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
-  const bg=[0.043,0.102,0.149], ex=+$('#ex').value;
+  const bg=[0.0353,0.1059,0.1725], ex=+$('#ex').value;
   gl.viewport(0,0,W,H); gl.clearColor(...bg,1); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST);
   const c=gl3.cam, e=[c.tx+c.dist*Math.cos(c.pitch)*Math.sin(c.yaw), c.ty-c.dist*Math.cos(c.pitch)*Math.cos(c.yaw), c.dist*Math.sin(c.pitch)];
   const M=mat4mul(persp(0.9,W/H,Math.max(.004,c.dist*.03),c.dist*4+3),lookAt(e,[c.tx,c.ty,-0.01],[0,0,1])), sc=gl3.sc, pxm=gl3.pxm, {W:GW,H:GH}=grid, u=gl3.bu;
@@ -462,7 +510,7 @@ function buildMap(){
   const off=document.createElement('canvas');off.width=W;off.height=H;const x=off.getContext('2d');const im=x.createImageData(W,H);
   const off2=document.createElement('canvas');off2.width=W;off2.height=H;const x2=off2.getContext('2d');const im2=x2.createImageData(W,H);
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i,v=d[k];
-    let c=isNaN(v)?[44,52,48]:depthColor(v);
+    let c=isNaN(v)?[9,27,44]:depthColor(v);
     if(!isNaN(v)){const b=Math.floor(v/5);const nb=[i>0?d[k-1]:v,i<W-1?d[k+1]:v,j>0?d[k-W]:v,j<H-1?d[k+W]:v];
       if(nb.some(q=>!isNaN(q)&&Math.floor(q/5)!==b&&b>0)) c=[255,255,255];
       if(nb.some(q=>isNaN(q))) c=[20,20,20];}
@@ -490,15 +538,16 @@ function buildMap(){
   syncChToggles();
   fitMap(); $('#legend2d').innerHTML=legendHTML(grid.max)+(grid.ex&&grid.ex.includes(1)?'<div><i style="background:rgb(176,160,130)"></i>very shallow<br>or dry</div>':''); drawMap();
 }
-function fitMap(){const cv=mp.cv;if(!cv||!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;mp.s=Math.min(w/grid.W,h/grid.H)*0.95;mp.ox=(w-grid.W*mp.s)/2;mp.oy=(h-grid.H*mp.s)/2;}
+function fitMap(){const cv=mp.cv;if(!cv||!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const T=topPx(),hh=Math.max(150,($('#vmap .hud').offsetTop||h)-T-6);mp.s=Math.min(w/grid.W,hh/grid.H)*0.95;mp.ox=(w-grid.W*mp.s)/2;mp.oy=T+(hh-grid.H*mp.s)/2;}
+function topPx(){return $('header').offsetHeight+4;}
 function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
   if(cv.width!==w*dpr){cv.width=w*dpr;cv.height=h*dpr;}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
-  x.fillStyle='#2c3430';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=mp.s<2;
+  x.fillStyle='#091b2c';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=mp.s<2;
   x.drawImage(mp.img,mp.ox,mp.oy,grid.W*mp.s,grid.H*mp.s);
   if($('#showCaution').checked&&mp.cimg)x.drawImage(mp.cimg,mp.ox,mp.oy,grid.W*mp.s,grid.H*mp.s);
   // scale bar
   const mPerPx=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180)/mp.s; let ft=[100,250,500,1000,2000,5280,10560].find(f=>f*0.3048/mPerPx>70)||10560;
-  const L=ft*0.3048/mPerPx; x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,L+16,26);x.fillStyle='#fff';x.fillRect(16,24,L,3);x.font='12px -apple-system,sans-serif';x.fillText(ft>=5280?(ft/5280)+' mi':ft+' ft',16,20);
+  const L=ft*0.3048/mPerPx; const sx=w-L-22,sy=topPx()+4; x.fillStyle='rgba(19,50,75,.85)';x.beginPath();x.roundRect(sx-10,sy,L+20,32,10);x.fill();x.fillStyle='#fff';x.fillRect(sx,sy+22,L,3);x.font='600 13px Barlow,sans-serif';x.fillText(ft>=5280?(ft/5280)+' mi':ft+' ft',sx,sy+16);
   drawChannel(x,mp.ox,mp.oy,mp.s); drawLM(x,mp.ox,mp.oy,mp.s);
   if(mp.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(mp.ox+mp.tap[0]*mp.s,mp.oy+mp.tap[1]*mp.s,7,0,7);x.stroke();}
   drawSpot(x,mp.ox,mp.oy,mp.s);
@@ -647,7 +696,7 @@ function spotHTML(at){
   const on=store.get('spotOn',true);
   out+=`<div class="more"><button id="spotTog" role="switch" aria-checked="${on}" class="${on?'':'off'}">Better spot nearby: ${on?'On':'Off'}</button></div>`;
   if(!on){spot=null;return out;}
-  const nm=sp.name.toLowerCase(), box=h=>out+`<div class="spot">${h}</div>`, pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180);
+  const nm=sp.name.toLowerCase(), box=h=>{const go=h.startsWith('<b class="g">'),c=`<div class="spot${go?' go':''}">${h}</div>`;return go?c+out:out+c;}, pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180);
   if(!window.iceAtIdx||!ICE_ON[lake.id]||window.iceAtIdx(cy*grid.W+cx)==null){spot=null;return box(`<b>Better spot nearby</b><br><span class="sub">Needs an ice estimate first. Open the Ice tab once with signal, or enter the freeze date there.</span>`);}
   const wxAge=(Date.now()-(store.get('wx_'+lake.id,null)?.t||0))/864e5; // an old forecast can miss a thaw, so don't send anyone across ice on it
   if(wxAge>SPOT.wxDays){spot=null;return box(`<b>Better spot nearby is paused</b><br><span class="sub">The saved weather is ${Math.floor(wxAge)} days old, so the ice estimate could be missing a thaw. Open this lake once with signal to update it.</span>`);}
@@ -667,12 +716,19 @@ function spotHTML(at){
   if(s.there)return box(`<b>⭐ You're at the ${nm} spot</b><br><span class="sub">About ${fmtFt(grid.d[k])} ft, ${what}. Drill to check the ice, then let your flasher decide.</span>`);
   const slow=activity(sp,spotLt.L).v<.28?` The ${nm} bite is usually slow at this hour.`:'';
   const ice=walkCheck(at.gx,at.gy,s.x,s.y,acc), ft=Math.max(10,Math.round(dist(s)*3.281/10)*10);
-  return box(`<b>⭐ Better for ${nm}: ${ft} ft ${bearing8(at.gx,at.gy,s.x,s.y)}</b><div class="more">${fmtFt(grid.d[k])} ft deep, ${what}. Odds go from ${spotWord(s.here)} to <b>${spotWord(s.p)}</b>.${slow}<br><span class="warn">Thinnest ice estimate on the way: ${Math.floor(ice)}". Drill and check as you go; it can't see springs or cracks.</span></div>`);}
+  return box(`<b class="g">⭐ Better for ${nm}: ${ft} ft ${bearing8(at.gx,at.gy,s.x,s.y)}</b><div class="more">${fmtFt(grid.d[k])} ft deep, ${what}. Odds go from ${spotWord(s.here)} to <b>${spotWord(s.p)}</b>.${slow}<br><span class="warn">Thinnest ice estimate on the way: ${Math.floor(ice)}". Drill and check as you go; it can't see springs or cracks.</span></div>`);}
 function drawSpot(x,ox,oy,s){ if(!spot||spot.state!=='go'||!me||!me.at||me.at.out||!spot.key.startsWith(lake.id+'|'))return;
   const ax=ox+me.at.gx*s,ay=oy+me.at.gy*s,bx=ox+spot.x*s,by=oy+spot.y*s; x.save();
-  if(!spot.there){x.lineCap='round';x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.strokeStyle='rgba(8,18,26,.8)';x.lineWidth=5;x.stroke();x.strokeStyle='#ffd23f';x.lineWidth=2.5;x.setLineDash([3,6]);x.stroke();x.setLineDash([]);}
+  if(!spot.there){x.lineCap='round';x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.strokeStyle='rgba(8,18,26,.8)';x.lineWidth=5;x.stroke();x.strokeStyle='#fff';x.lineWidth=2.5;x.setLineDash([3,6]);x.stroke();x.setLineDash([]);}
   x.beginPath();for(let i=0;i<10;i++){const r=i%2?5:11,a=-Math.PI/2+i*Math.PI/5;x.lineTo(bx+r*Math.cos(a),by+r*Math.sin(a));}x.closePath();
-  x.fillStyle='#ffd23f';x.strokeStyle='#08121a';x.lineWidth=2;x.stroke();x.fill();x.restore();}
+  x.fillStyle='#ff6b1a';x.strokeStyle='#08121a';x.lineWidth=2;x.stroke();x.fill();x.restore();}
+
+// leave room for the tucked tab at the top of the Ice and About pages
+new ResizeObserver(()=>{const h=$('#here');document.documentElement.style.setProperty('--tab',h.classList.contains('min')&&h.offsetHeight?h.offsetHeight+8+'px':'0px');}).observe($('#here'));
+// Frosted glass costs the phone some work. Time the first real drags; if they run slow, switch to plain see-through panels and remember it.
+if(store.get('plain',false))document.documentElement.classList.add('plain');
+else for(const id of ['#gl','#map'])$(id).addEventListener('pointermove',function f(e){ if(!e.buttons||f.on||document.documentElement.classList.contains('plain'))return; f.on=true;
+  const g=[]; let p=0; const tick=t=>{if(p)g.push(t-p);p=t; if(g.length<30)requestAnimationFrame(tick); else{ g.sort((a,b)=>a-b); if(g[15]>28&&(f.slow=(f.slow||0)+1)>1){document.documentElement.classList.add('plain');store.set('plain',true);} setTimeout(()=>f.on=false,20000);} }; requestAnimationFrame(tick); });
 
 let lastLakeCheck=0;
 $('#here').onclick=e=>{const b=e.target.closest('button');if(b&&b.id!=='hereHide')return;const h=$('#here');h.classList.toggle('min');store.set('hereMin',h.classList.contains('min'));};
@@ -701,12 +757,11 @@ function updateMe(){
     const ice=window.iceAtIdx?window.iceAtIdx(Math.floor(at.gy)*grid.W+Math.floor(at.gx)):null;
     const haz=hazardHTML(at), spotBox=spotHTML(at); el.classList.toggle('haz',!!haz);
     const mini=spot&&spot.state==='go'?(spot.there?' · ⭐ here':` · ⭐ ${Math.max(10,Math.round(Math.hypot(spot.x-at.gx,spot.y-at.gy)*lake.grid.px*Math.cos(lake.center.lat*Math.PI/180)*3.281/10)*10)} ft ${bearing8(at.gx,at.gy,spot.x,spot.y)}`):'';
-    el.innerHTML=`<div class="row">${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))?`<div><b>${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))}</b></div>`:`<div class="d">${at.unsurveyed?'~':''}${fmtFt(at.depth)} ft</div>`}<div class="sub" style="text-align:right"><span class="more"><button id="hereHide" aria-label="Hide this panel">Hide ▴</button><br></span>under you<span class="more">${trend}<br>${accTxt}</span><span class="mini">${me.acc>25?' · <span class="warn">GPS rough</span>':''}${mini} ▾</span></div></div>
-      <div class="more"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
-      ${levelLine()?`<div class="sub">${levelLine()}</div>`:''}<button id="fixDepth" style="padding:4px 10px;margin:4px 0 0">Depth wrong? Fix it</button>
-      ${ice!=null?`<div>Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}
-      </div>${haz}${spotBox}<div class="more">
-      ${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}</div>`;
+    const dry=dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx));
+    el.innerHTML=`<div class="row">${dry?`<div><b>${dry}</b></div>`:`<div class="d">${at.unsurveyed?'~':''}${fmtFt(at.depth)} ft</div>`}<div class="lbl">under you<span class="more">${trend}<br><span class="sub">${accTxt}</span></span><span class="mini">${me.acc>25?' · <span class="warn">GPS rough</span>':''}${mini} ▾</span></div><button id="hereHide" class="more" aria-label="Hide this panel">Hide</button></div>${haz}
+      ${ice!=null?`<div class="more" style="margin-top:8px">Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}${spotBox}
+      <div class="more" style="margin-top:10px"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
+      ${levelLine()?`<div class="sub">${levelLine()}</div>`:''}${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}<button id="fixDepth">Depth wrong? Fix it</button></div>`;
   }
   el.querySelectorAll('[data-fish]').forEach(b=>b.onclick=()=>{fs.sp=b.dataset.fish;fs.key='';fs.tap=null;$('#fTap').textContent='Tap the map to rate a spot';renderFish();updateMe();});
   const tg=$('#spotTog'); if(tg)tg.onclick=()=>{store.set('spotOn',!store.get('spotOn',true));updateMe();};
@@ -766,11 +821,11 @@ async function renderIce(){
   const flo=iceStart?th(Clake[0],fA):0;
   const age=Math.round((Date.now()-wx.t)/3600e3);
   const ADJ=`  <div class="card"><h3>Make it more accurate</h3>
-   <label class="muted">Date the lake froze over (if you know it)<br><input type="date" id="iceOn" value="${opts.iceOn||''}" style="font:inherit;margin:4px 0 10px;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)"></label><br>
+   <label class="muted">Date the lake froze over (if you know it)<br><input type="date" id="iceOn" value="${opts.iceOn||''}" style="font:inherit;margin:4px 0 10px;padding:6px;border-radius:8px;border:1px solid var(--line);background:#0b1a26;color:var(--ink)"></label><br>
    <label class="muted">Ice you drilled and measured (inches) and the date<br>
-   <input type="number" id="meas" min="0" max="60" step="0.5" value="${opts.meas||''}" placeholder="in" style="width:80px;font:inherit;margin:4px 6px 0 0;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)">
-   <input type="date" id="measDate" value="${opts.measDate||''}" style="font:inherit;padding:6px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)"></label><br>
-   <button class="act" id="saveIce" style="margin-top:10px">Update estimate</button> <button class="act" id="clearIce" style="margin-top:10px;background:#23445c;color:var(--ink)">Clear</button></div>`;
+   <input type="number" id="meas" min="0" max="60" step="0.5" value="${opts.meas||''}" placeholder="in" style="width:80px;font:inherit;margin:4px 6px 0 0;padding:6px;border-radius:8px;border:1px solid var(--line);background:#0b1a26;color:var(--ink)">
+   <input type="date" id="measDate" value="${opts.measDate||''}" style="font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:#0b1a26;color:var(--ink)"></label><br>
+   <button class="act" id="saveIce" style="margin-top:10px">Update estimate</button> <button class="act" id="clearIce" style="margin-top:10px;background:#2a5272;color:var(--ink)">Clear</button></div>`;
   body.innerHTML=`
   <div class="card"><h3>Estimated ice — open water of ${lake.name}</h3>${iceStart?`<div class="big">${fmt(lo)}–${fmt(hi)} in</div>
   <div class="muted">Plan around the <b>low</b> number. ${afdd.toFixed(0)} freezing degree-days (°F) since freeze-up on ${iceStart}${opts.iceOn?' (your date)':' (estimated)'}; ${snowSince.toFixed(1)}" snow since${snowy?' — snow slows growth, lower coefficient used':''}.${cal?` Calibrated to your ${cal.meas}" measurement on ${cal.measDate}.`:''}</div>`:`<div class="big">Can't estimate yet</div><div class="muted">From the weather, the app doesn't think ${lake.name} has frozen over yet. If there <b>is</b> ice, enter the date it froze in the box just below and the estimate starts from that day. If you only know roughly, pick a later date: that gives a thinner, safer number. This is not a measurement of the ice.</div>`}</div>${iceStart?'':ADJ}
@@ -983,7 +1038,7 @@ function pctRank(v,a=fs.smp){if(!a||!a.length)return 0;let lo=0,hi=a.length;whil
 function heatColor(t){const st=[[0,[40,90,200]],[.5,[255,200,40]],[1,[255,60,40]]];for(let i=0;i<2;i++){const[a,ca]=st[i],[b,cb]=st[i+1];if(t<=b){const u=(t-a)/(b-a);return ca.map((c,z)=>c+(cb[z]-c)*u);}}return st[2][1];}
 function buildFishImg(sp,Lt){const{W,H,d}=grid,S=fishScore(sp,Lt);
   if(!fs.off){fs.off=document.createElement('canvas');}fs.off.width=W;fs.off.height=H;const x=fs.off.getContext('2d'),im=x.createImageData(W,H);
-  for(let k=0;k<W*H;k++){const v=d[k];if(isNaN(v)){im.data.set([44,52,48,255],k*4);continue;}
+  for(let k=0;k<W*H;k++){const v=d[k];if(isNaN(v)){im.data.set([9,27,44,255],k*4);continue;}
     const base=depthColor(v).map(c=>c*.35+30),s=Math.pow(S[k],1.6),hc=heatColor(S[k]),a=Math.min(1,s*1.25);
     im.data.set([base[0]*(1-a)+hc[0]*a,base[1]*(1-a)+hc[1]*a,base[2]*(1-a)+hc[2]*a,255],k*4);}
   x.putImageData(im,0,0);}
@@ -1002,14 +1057,14 @@ function attachPanZoom(cv,st,draw,tap){const pts=new Map();let last=null,moved=0
 function fitFish(){const cv=$('#fmap'),st=fs.st;if(!grid)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;st.s=Math.min(w/grid.W,h/grid.H)*.95;st.ox=(w-grid.W*st.s)/2;st.oy=(h-grid.H*st.s)/2;}
 function drawFish(){const cv=$('#fmap'),st=fs.st;if(!fs.off||!grid)return;const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
   if(cv.width!==w*dpr||cv.height!==h*dpr){cv.width=w*dpr;cv.height=h*dpr;}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
-  x.fillStyle='#2c3430';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=st.s<2;x.drawImage(fs.off,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
+  x.fillStyle='#091b2c';x.fillRect(0,0,w,h);x.imageSmoothingEnabled=st.s<2;x.drawImage(fs.off,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
   if(mp.cimg)x.drawImage(mp.cimg,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
   drawChannel(x,st.ox,st.oy,st.s); drawLM(x,st.ox,st.oy,st.s);
   if(fs.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(st.ox+fs.tap[0]*st.s,st.oy+fs.tap[1]*st.s,7,0,7);x.stroke();}
   drawSpot(x,st.ox,st.oy,st.s);
   if(me&&me.at&&!me.at.out){const px=st.ox+me.at.gx*st.s,py=st.oy+me.at.gy*st.s;x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
-  x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,128,40);const g=x.createLinearGradient(14,0,128,0);g.addColorStop(0,'rgb(40,90,200)');g.addColorStop(.5,'rgb(255,200,40)');g.addColorStop(1,'rgb(255,60,40)');
-  x.fillStyle=g;x.fillRect(14,30,116,8);x.fillStyle='#fff';x.font='11px -apple-system,sans-serif';x.fillText('less likely   →   more likely',14,24);}
+  x.fillStyle='rgba(19,50,75,.85)';x.beginPath();x.roundRect(8,8,136,40,10);x.fill();const g=x.createLinearGradient(14,0,128,0);g.addColorStop(0,'rgb(40,90,200)');g.addColorStop(.5,'rgb(255,200,40)');g.addColorStop(1,'rgb(255,60,40)');
+  x.fillStyle=g;x.fillRect(14,30,116,8);x.fillStyle='#fff';x.font='600 12px Barlow,sans-serif';x.fillText('less likely   →   more likely',14,24);}
 function spotRating(gx,gy){const ix=gx|0,iy=gy|0;if(ix<0||iy<0||ix>=grid.W||iy>=grid.H)return null;const k=iy*grid.W+ix,v=grid.d[k];if(isNaN(v))return{land:true};
   const t=fishTime(),Lt=lightAt(t),cur=SPECIES.find(s=>s.id===fs.sp),out=[];
   for(const sp of fishList()){const S=fishScore(sp,Lt);out.push({sp,p:pctRank(S[k]),a:activity(sp,Lt).v});}
@@ -1056,16 +1111,16 @@ function renderFish(){
    <div class="meter"><i style="width:${Math.round(ac.v*100)}%"></i></div>
    <div class="muted">Most likely ${bandTxt}, ${prefBrk}. Red on the map = best odds right now.${ac.notes.length?' '+ac.notes.join(' · ').replace(/^./,c=>c.toUpperCase())+'.':''}${Lt.w.ok?` ${Math.round(Lt.cloud*100)}% cloud.`:' No live weather saved, using time of day only.'}</div></div>
   <div class="card"><h3>Time</h3>
-   <div class="row"><input type="range" id="fMin" min="0" max="1435" step="5" value="${nowMin}" style="flex:1;width:auto"> <button class="act" id="fLive" style="padding:6px 10px;${fs.live?'':'background:#23445c;color:var(--ink)'}">Live</button></div>
+   <div class="row"><input type="range" id="fMin" min="0" max="1435" step="5" value="${nowMin}" style="flex:1;width:auto"> <button class="act" id="fLive" style="padding:6px 10px;${fs.live?'':'background:#2a5272;color:var(--ink)'}">Live</button></div>
    <div class="muted">Sunrise ${hm(stt.rise)} · sunset ${hm(stt.set)}. Best ${sp.name.toLowerCase()} windows today: <b>${win.map(w=>mm(w[0])+'–'+mm(Math.min(1435,w[1]))).join(', ')}</b>. Drag to see how they move through the day.</div></div>
   ${sp.bait?`<div class="card"><h3>${sp.bait.noTarget?'Musky through the ice':'Live bait for '+sp.name.toLowerCase()}</h3>${sp.bait.baits.length?`<table class="sp">${sp.bait.baits.map(([b,h])=>`<tr><td><b>${b}</b><br><span class="muted">${h}</span></td></tr>`).join('')}</table>`:''}
    <div class="muted" style="margin-top:8px">${sp.bait.noTarget?`<b style="color:var(--warn)">${sp.bait.rig}</b>`:`<b style="color:var(--ink)">How to fish it:</b> ${sp.bait.rig}`}</div>
    ${sp.bait.bite?`<div class="muted" style="margin-top:6px"><b style="color:var(--ink)">The bite:</b> ${sp.bait.bite}</div>`:''}
    ${sp.bait.noTarget?'':`<div class="muted" style="margin-top:6px">Buy minnows from a Wisconsin bait dealer. Throw unused bait in the trash, not the lake. You can reuse leftover minnows on the same lake, or on another lake only if no lake water or other fish went into their bucket. Minnows aren't allowed on a few lakes, so check that lake's rules.</div>`}
    <div class="muted" style="margin-top:6px;font-size:12px">Sources: ${sp.bait.src.map(([t,u])=>`<a href="${u}" style="color:var(--accent)">${t}</a>`).join(' · ')}</div></div>`:''}
-  <div class="card"><div class="row"><h3 style="margin:0">Best lakes for</h3><select id="bestSp" style="font:inherit;padding:5px 8px;border-radius:8px;border:1px solid #23445c;background:#0b1a26;color:var(--ink)">${SPECIES.map(s=>`<option value="${s.id}" ${s.id===bsp?'selected':''}>${s.name}</option>`).join('')}</select></div>
+  <div class="card"><div class="row"><h3 style="margin:0">Best lakes for</h3><select id="bestSp" style="font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#0b1a26;color:var(--ink)">${SPECIES.map(s=>`<option value="${s.id}" ${s.id===bsp?'selected':''}>${s.name}</option>`).join('')}</select></div>
    <div id="bestLake" class="muted">Ranking…</div>
-   <div class="muted" style="font-size:12px;margin-top:6px">Ranked by how common the DNR says the fish is, how much of each lake sits at the depths it holds in winter, drop-offs vs flats, winterkill risk, recent DNR stocking and whether the season is open${me?', and how far away it is':'. Tap 📍 Me to also rank by distance'}. A guide, not a promise.</div></div>
+   <div class="muted" style="font-size:12px;margin-top:6px">Ranked by how common the DNR says the fish is, how much of each lake sits at the depths it holds in winter, drop-offs vs flats, winterkill risk, recent DNR stocking and whether the season is open${me?', and how far away it is':'. Tap <b>Me</b> to also rank by distance'}. A guide, not a promise.</div></div>
   <div id="regsCard"></div>
   <div id="stockCard"></div>
   <div class="card"><h3>How ${sp.name.toLowerCase()} behave in winter</h3><div class="muted">${sp.why}${(sp.id==='pike'||sp.id==='bluegill'||sp.id==='lmb'||sp.id==='musky')?` In ${lake.name} (${di.clarity||'stained'} water) weeds are assumed to grow to about ${di.weedMaxFt||9} ft.`:''}</div></div>

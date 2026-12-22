@@ -5,7 +5,8 @@ a file that doesn't match, so a stale list means the update never reaches anyone
 import json,hashlib,os,sys
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 files=['index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png',
- 'lakes.json','fish.json','landmarks.json','lakestats.json','regs.json','stocking.json','gauges.json','levels.json']
+ 'lakes.json','fish.json','landmarks.json','lakestats.json','regs.json','stocking.json','gauges.json','levels.json',
+ 'barlow-500.woff2','barlow-600.woff2','barlow-700.woff2','barlow-condensed-700.woff2']
 for l in json.load(open('lakes.json')):
     if l.get('ready'): files+=[f for s in('.json','.png','_c.png','_u.png') if os.path.exists(f:=l['id']+s)]
 H={f:hashlib.sha256(open(f,'rb').read()).hexdigest()[:16] for f in files}

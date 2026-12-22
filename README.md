@@ -23,6 +23,8 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 - **Live bait**: for each fish, which live baits work, how to rig them and what the bite looks like.
 - **Works with no signal**: every lake is saved on the phone, saved files open instantly without waiting on the network, and an update only takes over once it has fully downloaded. The About tab says whether the phone is ready.
 
+- **Look**: deep navy with frosted panels and blaze orange for what you tap, sized for cold hands. If dragging the lake runs slow, the app drops the blur for plain see-through panels and remembers it. Lettering is Barlow (SIL Open Font License, `barlow-LICENSE.txt`), saved with the app so it works offline.
+
 ## Lakes
 | Lake | DNR survey | Acres (DNR / model) | Max depth (DNR / model) |
 |---|---|---|---|
