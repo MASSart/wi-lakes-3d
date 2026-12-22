@@ -64,6 +64,14 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
 #here .d{font-size:28px;font-weight:700;color:#fff;line-height:1.1}
 #here .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 #here .sub{color:var(--muted)} #here .warn{color:var(--warn)}
+#here .fchips{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px}
+#here .fchips button{margin:0;padding:3px 8px;font-size:12px;font-weight:500;border:1px solid #23445c;background:var(--panel);color:var(--ink);border-radius:999px}
+#here .fchips button.lo{color:var(--muted)}
+#here .warn{background:none}
+#here .fchips button.on{border-color:#ffd23f;box-shadow:0 0 0 1px #ffd23f}
+#here .spot{margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,210,63,.13)}
+#here #spotTog{padding:5px 10px;margin-top:5px;font-size:13px;background:#ffd23f;color:#08121a}
+#here #spotTog.off{background:#23445c;color:var(--ink)}
 #here button{font:inherit;font-weight:600;padding:6px 12px;border-radius:9px;border:0;background:#5ac8fa;color:#062030;margin-top:6px}
 </style>
 
@@ -489,6 +497,7 @@ function drawMap(){const cv=mp.cv;if(!cv||!mp.img)return;const dpr=Math.min(2,de
   const L=ft*0.3048/mPerPx; x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,L+16,26);x.fillStyle='#fff';x.fillRect(16,24,L,3);x.font='12px -apple-system,sans-serif';x.fillText(ft>=5280?(ft/5280)+' mi':ft+' ft',16,20);
   drawChannel(x,mp.ox,mp.oy,mp.s); drawLM(x,mp.ox,mp.oy,mp.s);
   if(mp.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(mp.ox+mp.tap[0]*mp.s,mp.oy+mp.tap[1]*mp.s,7,0,7);x.stroke();}
+  drawSpot(x,mp.ox,mp.oy,mp.s);
   if(me&&me.at&&!me.at.out){const px=mp.ox+me.at.gx*mp.s,py=mp.oy+me.at.gy*mp.s;
     const accPx=me.acc/(lake.grid.px*Math.cos(lake.center.lat*Math.PI/180))*mp.s;
     x.fillStyle='rgba(80,160,255,.18)';x.beginPath();x.arc(px,py,Math.max(8,accPx),0,7);x.fill();
@@ -587,12 +596,87 @@ function hazardHTML(at){
     out+=`<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:${on||h.k==='dam'?'rgba(220,40,40,.35)':'rgba(255,140,0,.25)'};color:#fff"><b>⚠️ ${on?'You are on the '+h.name:(h.k==='dam'?`Dam ${ft} ft ${dir}: ${h.name}`:`${h.name[0].toUpperCase()+h.name.slice(1)} about ${ft} ft ${dir}`)}</b><br><span style="font-size:12px">${h.k==='dam'?'Stay well back: current keeps ice thin or open near dams.':'Ice is often much thinner here. Check it before you go farther.'}${me.acc>25?' GPS is rough right now, so give it extra room.':''}</span></div>`;}
   return out;}
 
+// ---------- Fish under you, and a better spot nearby ----------
+// Same habitat model as the fish map, always for right now. A spot is only offered when the whole straight walk to it is on
+// surveyed water, at least 4" by the low-end ice estimate, and outside the distances that set off the warnings above.
+const SPOT={maxM:300, ice:4, hazM:60, damM:400, wxDays:3};
+let spot=null, HAZDIST=null, spotTab={}, spotLt=null;
+const spotWord=p=>p>=.85?'likely':p>=.65?'good':p>=.4?'fair':'low';
+function hazDist(){ // metres to the nearest caution zone or old river channel
+  if(HAZDIST&&HAZDIST.id===lake.id)return HAZDIST.d; const ch=channelMask();
+  const d=distTo(i=>(caution&&caution[i])||(ch&&ch[i])); HAZDIST={id:lake.id,d}; return d;}
+function spotRater(sp){ // cell -> 0..1, how it ranks against the rest of this lake right now
+  if(!spotLt||Date.now()-spotLt.t>60000||spotLt.id!==lake.id||spotLt.wx!==fs.wx)spotLt={t:Date.now(),id:lake.id,wx:fs.wx,L:lightAt(Date.now())};
+  const L=spotLt.L,key=[lake.id,LEVEL?LEVEL.drop:0,L.tw.toFixed(2),L.night,L.day.toFixed(2),iceDays()].join('|'); let e=spotTab[sp.id];
+  if(!e||e.key!==key||e.brk!==fs.brk){ const {W,H,d}=grid,f=scorer(sp,L),n=W*H,st=Math.max(1,Math.floor(n/12000)),a=[];
+    for(let k=0;k<n;k+=st)if(!isNaN(d[k]))a.push(f(k)); a.sort((x,y)=>x-y);
+    const at=(x,y)=>{let s=0,c=0;for(let j=y-q;j<=y+q;j+=q)for(let i=x-q;i<=x+q;i+=q){if(i<0||j<0||i>=W||j>=H||isNaN(d[j*W+i]))continue;s+=f(j*W+i);c++;}return c?s/c:0;}; // average over ~70 ft: GPS is not exact
+    const q=Math.max(1,Math.round(11/(lake.grid.px*Math.cos(lake.center.lat*Math.PI/180))));
+    e=spotTab[sp.id]={key,brk:fs.brk,rate:(x,y)=>pctRank(at(x,y),a)}; }
+  return e.rate;}
+function walkCheck(ax,ay,bx,by,acc){ // thinnest estimated ice on the straight line, or null if any of it fails
+  const {W,H,d}=grid,pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180),hz=hazDist(),gap=(SPOT.hazM+acc)*1.1+pxm,n=Math.max(1,Math.ceil(Math.hypot(bx-ax,by-ay)*5)); let min=99;
+  for(let i=0;i<=n;i++){const gx=ax+(bx-ax)*i/n,gy=ay+(by-ay)*i/n,x=Math.floor(gx),y=Math.floor(gy); if(x<0||y<0||x>=W||y>=H)return null;
+    const k=y*W+x; if(isNaN(d[k])||(grid.ex&&grid.ex[k])||(grid.u&&grid.u[k])||hz[k]<gap)return null;
+    const ice=window.iceAtIdx(k); if(ice==null||!(ice>=SPOT.ice))return null; min=Math.min(min,ice);
+    for(const m of lms)if(m.type==='dam'&&Math.hypot(m.gx-gx,m.gy-gy)*pxm<SPOT.damM+acc)return null;}
+  return min;}
+function findSpot(at,sp,acc){ const {W,H,d}=grid,pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180),rate=spotRater(sp),cx=Math.floor(at.gx),cy=Math.floor(at.gy),
+    here=rate(cx,cy),r=Math.ceil(SPOT.maxM/pxm),q=Math.max(1,Math.round(8/pxm)),c=[];
+  if(walkCheck(at.gx,at.gy,at.gx,at.gy,acc)==null)return{state:'here',here};
+  for(let y=Math.max(0,cy-r);y<=Math.min(H-1,cy+r);y+=q)for(let x=Math.max(0,cx-r);x<=Math.min(W-1,cx+r);x+=q){
+    const m=Math.hypot(x+.5-at.gx,y+.5-at.gy)*pxm; if(m>SPOT.maxM||m<15||!(d[y*W+x]>=2.5))continue;
+    const p=rate(x,y); if(p<.65||p<here+.15)continue; c.push({x:x+.5,y:y+.5,p,v:p-.3*m/SPOT.maxM});} // a longer walk has to be worth it
+  c.sort((a,b)=>b.v-a.v);
+  for(const t of c)if(walkCheck(at.gx,at.gy,t.x,t.y,acc)!=null)return{state:'go',here,...t};
+  return{state:c.length?'blocked':'none',here};}
+const canTarget=s=>!(s.bait&&s.bait.noTarget)&&regFor(lake.id,s.id,localDate())?.open!==false;
+function spotHTML(at){
+  if(!grid||!fs.brk||fs.brkLake!==lake.id||!FISHDB){spot=null;return'';}
+  const all=fishList(); if(!all.length){spot=null;return'';}
+  const cx=Math.floor(at.gx),cy=Math.floor(at.gy),dry=grid.ex&&grid.ex[cy*grid.W+cx];
+  const sp=all.find(s=>s.id===fs.sp&&canTarget(s))||all.find(canTarget);
+  const rows=dry?[]:all.map(s=>({s,p:spotRater(s)(cx,cy)})).sort((a,b)=>b.p-a.p);
+  const short={lmb:'Largemouth',smb:'Smallmouth',pike:'Pike',perch:'Perch',crappie:'Crappie'};
+  let out=rows.length?`<div class="more" style="margin-top:4px"><span class="sub">Fish here, possibly ${store.get('spotOn',true)?'(tap to target)':''}</span><div class="fchips">${rows.filter(r=>canTarget(r.s)).map(({s,p})=>`<button data-fish="${s.id}" class="${sp&&s.id===sp.id?'on ':''}${p<.4?'lo':''}">${short[s.id]||s.name} <b>${spotWord(p)}</b></button>`).join('')}</div></div>`:'';
+  if(!sp){spot=null;return out;}
+  const on=store.get('spotOn',true);
+  out+=`<div class="more"><button id="spotTog" role="switch" aria-checked="${on}" class="${on?'':'off'}">Better spot nearby: ${on?'On':'Off'}</button></div>`;
+  if(!on){spot=null;return out;}
+  const nm=sp.name.toLowerCase(), box=h=>out+`<div class="spot">${h}</div>`, pxm=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180);
+  if(!window.iceAtIdx||!ICE_ON[lake.id]||window.iceAtIdx(cy*grid.W+cx)==null){spot=null;return box(`<b>Better spot nearby</b><br><span class="sub">Needs an ice estimate first. Open the Ice tab once with signal, or enter the freeze date there.</span>`);}
+  const wxAge=(Date.now()-(store.get('wx_'+lake.id,null)?.t||0))/864e5; // an old forecast can miss a thaw, so don't send anyone across ice on it
+  if(wxAge>SPOT.wxDays){spot=null;return box(`<b>Better spot nearby is paused</b><br><span class="sub">The saved weather is ${Math.floor(wxAge)} days old, so the ice estimate could be missing a thaw. Open this lake once with signal to update it.</span>`);}
+  if(!(me.acc<=25)){spot=null;return box(`<b>Better spot nearby</b><br><span class="sub">Waiting for GPS to settle.</span>`);}
+  const acc=me.acc, key=lake.id+'|'+sp.id+'|'+(LEVEL?LEVEL.drop:0), old=spot&&spot.key===key&&spot.ice===window.iceAtIdx?spot:null;
+  // hold on to one target while walking, but recheck the ice and hazards on the line from here every time
+  let s=old; const dist=t=>Math.hypot(t.x-at.gx,t.y-at.gy)*pxm, find=()=>({...findSpot(at,sp,acc),key,ice:window.iceAtIdx,t:Date.now(),x0:at.gx,y0:at.gy});
+  if(!s)s=find();
+  else if(s.state==='go'){ if((s.there?dist(s)>40:Date.now()-s.t>10*60000)||walkCheck(at.gx,at.gy,s.x,s.y,acc)==null)s=find(); }
+  else if(Date.now()-s.t>20000||Math.hypot(s.x0-at.gx,s.y0-at.gy)*pxm>10)s=find();
+  if(s.state==='go'&&dist(s)<=Math.max(8,Math.min(acc,15)))s.there=true;
+  spot=s;
+  if(s.state==='here')return box(`<b>No spot suggested from here</b><br><span class="sub">Estimated ice is under ${SPOT.ice}", or you're near current, a dam, or water that wasn't surveyed. The app won't point you across that.</span>`);
+  if(s.state==='blocked')return box(`<b>No better ${nm} spot it can point you to</b><br><span class="sub">There are better ones within 1,000 ft, but the straight walk crosses land, thin-ice areas or unsurveyed water.</span>`);
+  if(s.state==='none')return box(`<b>${s.here>=.65?`Already a good ${nm} spot`:`No better ${nm} spot nearby`}</b><br><span class="sub">Nothing clearly better within 1,000 ft right now.</span>`);
+  const k=Math.floor(s.y)*grid.W+Math.floor(s.x), dn=dropNear(s.x,s.y), what=dn&&dn.hi-dn.lo>=4?`on a drop-off (${dn.lo.toFixed(0)}–${dn.hi.toFixed(0)} ft)`:'on a flat';
+  if(s.there)return box(`<b>⭐ You're at the ${nm} spot</b><br><span class="sub">About ${fmtFt(grid.d[k])} ft, ${what}. Drill to check the ice, then let your flasher decide.</span>`);
+  const slow=activity(sp,spotLt.L).v<.28?` The ${nm} bite is usually slow at this hour.`:'';
+  const ice=walkCheck(at.gx,at.gy,s.x,s.y,acc), ft=Math.max(10,Math.round(dist(s)*3.281/10)*10);
+  return box(`<b>⭐ Better for ${nm}: ${ft} ft ${bearing8(at.gx,at.gy,s.x,s.y)}</b><div class="more">${fmtFt(grid.d[k])} ft deep, ${what}. Odds go from ${spotWord(s.here)} to <b>${spotWord(s.p)}</b>.${slow}<br><span class="warn">Thinnest ice estimate on the way: ${Math.floor(ice)}". Drill and check as you go; it can't see springs or cracks.</span></div>`);}
+function drawSpot(x,ox,oy,s){ if(!spot||spot.state!=='go'||!me||!me.at||me.at.out||!spot.key.startsWith(lake.id+'|'))return;
+  const ax=ox+me.at.gx*s,ay=oy+me.at.gy*s,bx=ox+spot.x*s,by=oy+spot.y*s; x.save();
+  if(!spot.there){x.lineCap='round';x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.strokeStyle='rgba(8,18,26,.8)';x.lineWidth=5;x.stroke();x.strokeStyle='#ffd23f';x.lineWidth=2.5;x.setLineDash([3,6]);x.stroke();x.setLineDash([]);}
+  x.beginPath();for(let i=0;i<10;i++){const r=i%2?5:11,a=-Math.PI/2+i*Math.PI/5;x.lineTo(bx+r*Math.cos(a),by+r*Math.sin(a));}x.closePath();
+  x.fillStyle='#ffd23f';x.strokeStyle='#08121a';x.lineWidth=2;x.stroke();x.fill();x.restore();}
+
 let lastLakeCheck=0;
-$('#here').onclick=e=>{if(e.target.tagName==='BUTTON')return;const h=$('#here');h.classList.toggle('min');store.set('hereMin',h.classList.contains('min'));};
+$('#here').onclick=e=>{if(e.target.closest('button'))return;const h=$('#here');h.classList.toggle('min');store.set('hereMin',h.classList.contains('min'));};
 if(store.get('hereMin',false))$('#here').classList.add('min');
 function updateMe(){
   if(me&&lake){const[X,Y]=toMerc(me.lat,me.lon);me.at=depthAtMerc(X,Y);}
   const el=$('#here'), c3=$('#me3d'); if(c3)c3.style.display='none';
+  if(!me||!me.at||me.at.out||me.at.depth==null)spot=null;
   if(!me||!me.at){el.style.display='none'; draw3D(); drawMap(); drawFish(); return;}
   el.style.display='block'; const at=me.at, acc=Math.round(me.acc);
   const accTxt=acc>25?`<span class="warn">GPS ±${acc} m, wait for it to settle</span>`:`GPS ±${acc} m`;
@@ -613,9 +697,11 @@ function updateMe(){
       <div class="more"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
       ${levelLine()?`<div class="sub">${levelLine()}</div>`:''}<button id="fixDepth" style="padding:4px 10px;margin:4px 0 0">Depth wrong? Fix it</button>
       ${ice!=null?`<div>Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}
-      </div>${hazardHTML(at)}<div class="more">
+      </div>${hazardHTML(at)}${spotHTML(at)}<div class="more">
       ${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}</div>`;
   }
+  el.querySelectorAll('[data-fish]').forEach(b=>b.onclick=()=>{fs.sp=b.dataset.fish;fs.key='';fs.tap=null;$('#fTap').textContent='Tap the map to rate a spot';renderFish();updateMe();});
+  const tg=$('#spotTog'); if(tg)tg.onclick=()=>{store.set('spotOn',!store.get('spotOn',true));updateMe();};
   const fd=$('#fixDepth'); if(fd)fd.onclick=()=>{document.querySelector('nav button[data-v="vinfo"]').click(); $('#levelCard').scrollIntoView({block:'center'}); $('#wlMeas').focus();};
   draw3D(); drawMap(); drawFish();
 }
@@ -726,15 +812,18 @@ const ICE_BANDS=[{max:2,c:'120,20,30',t:'under 2" stay off'},{max:4,c:'220,70,40
 let ICEDIST=null; // per-lake: distance (m) to the nearest caution zone
 function cautionDist(){
   if(ICEDIST&&ICEDIST.id===lake.id)return ICEDIST.d;
+  const d=distTo(i=>caution&&caution[i]); ICEDIST={id:lake.id,d}; return d;
+}
+function distTo(hit){ // distance (m) from every map cell to the nearest cell where hit(i) is true
   const W=grid.W,H=grid.H,d=new Float32Array(W*H),INF=1e9,px=lake.grid.px*Math.cos(lake.center.lat*Math.PI/180);
-  for(let i=0;i<W*H;i++)d[i]=caution&&caution[i]?0:INF;
+  for(let i=0;i<W*H;i++)d[i]=hit(i)?0:INF;
   const a=1,b=1.4142;
   for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;let v=d[k];
     if(x>0)v=Math.min(v,d[k-1]+a); if(y>0){v=Math.min(v,d[k-W]+a); if(x>0)v=Math.min(v,d[k-W-1]+b); if(x<W-1)v=Math.min(v,d[k-W+1]+b);} d[k]=v;}
   for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const k=y*W+x;let v=d[k];
     if(x<W-1)v=Math.min(v,d[k+1]+a); if(y<H-1){v=Math.min(v,d[k+W]+a); if(x<W-1)v=Math.min(v,d[k+W+1]+b); if(x>0)v=Math.min(v,d[k+W-1]+b);} d[k]=v;}
   for(let i=0;i<W*H;i++)d[i]*=px;
-  ICEDIST={id:lake.id,d}; return d;
+  return d;
 }
 function setupIceMap(D,iceStart,mean,th,C,Cr){
   const cv=$('#iceMap'),sl=$('#iceDay'); if(!cv||!grid)return;
@@ -859,28 +948,30 @@ function fishPrep(){ // per-lake derived grids: drop-off strength (slope) smooth
     for(let i=0;i<W;i++){let s=0;for(let j=-r;j<H;j++){if(j+r<H)s+=t[(j+r)*W+i];if(j-r-1>=0)s-=t[(j-r-1)*W+i];if(j>=0)o[j*W+i]=s/((2*r+1)**2);}}return o;};
   const b=blur(sl,3);const vals=[];for(let k=0;k<W*H;k+=7)if(!isNaN(d[k]))vals.push(b[k]);vals.sort((x,y)=>x-y);
   const p95=vals[Math.floor(vals.length*.95)]||1;for(let k=0;k<W*H;k++)b[k]=Math.min(1,b[k]/p95);
-  fs.brk=b; fs.score=new Float32Array(W*H); fs.key='';
+  fs.brk=b; fs.brkLake=lake.id; fs.score=new Float32Array(W*H); fs.key='';
 }
 function bandV(v,lo,hi,soft){if(v<lo)return Math.exp(-(((lo-v)/soft)**2));if(v>hi)return Math.exp(-(((v-hi)/soft)**2));return 1;}
 function resolveBand(b){const wm=FISHDB?.lakes?.[lake.id]?.weedMaxFt||9,mx=grid.max;
   const r=x=>typeof x==='string'?wm+parseFloat(x.slice(1)):x;let lo=r(b.lo),hi=r(b.hi);
   if(b.rel){lo=Math.min(Math.max(lo,mx*b.rel),mx-4);hi=99;}  // "deep" means deep for this lake
   return{lo:Math.max(1,lo),hi};}
-function fishScore(sp,Lt){
-  const key=sp.id+'|'+(Lt.tw+Lt.night).toFixed(2)+'|'+iceDays();if(fs.key===key)return fs.score;fs.key=key;
-  const{W,H,d}=grid,S=fs.score,brk=fs.brk,low=Math.min(1,Lt.tw+Lt.night),A=resolveBand(sp.low),B=resolveBand(sp.day),id=iceDays()||0,mx=grid.max;
-  let top=0;
-  for(let k=0;k<W*H;k++){const v=d[k];if(isNaN(v)){S[k]=0;continue;}
+function scorer(sp,Lt){ // raw habitat score for one map cell; shared by the fish map and the location panel
+  const d=grid.d,brk=fs.brk,low=Math.min(1,Lt.tw+Lt.night),A=resolveBand(sp.low),B=resolveBand(sp.day),id=iceDays()||0,mx=grid.max;
+  return k=>{const v=d[k];if(isNaN(v))return 0;
     const f=(b,p)=>bandV(v,b.lo,b.hi,3)*(.35+p.brk*brk[k]+p.flat*(1-brk[k]));
     let s=low*f(A,sp.low)+(1-low)*f(B,sp.day);
     if(id>60&&v>mx*.8)s*=.6;                  // late-winter low oxygen in the deepest holes of shallow flowages
     if(v<2.5)s*=.3;                            // too shallow under the ice
-    S[k]=s;if(s>top)top=s;}
+    return s;};}
+function fishScore(sp,Lt){
+  const key=sp.id+'|'+(Lt.tw+Lt.night).toFixed(2)+'|'+iceDays();if(fs.key===key)return fs.score;fs.key=key;
+  const{W,H,d}=grid,S=fs.score,f=scorer(sp,Lt); let top=0;
+  for(let k=0;k<W*H;k++){const v=S[k]=f(k);if(v>top)top=v;}
   if(top>0)for(let k=0;k<W*H;k++)S[k]/=top;
   // percentile table for tap ratings
   const smp=[];for(let k=0;k<W*H;k+=5)if(!isNaN(d[k]))smp.push(S[k]);smp.sort((a,b)=>a-b);fs.smp=smp;
   return S;}
-function pctRank(v){const a=fs.smp;if(!a||!a.length)return 0;let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<v)lo=m+1;else hi=m;}return lo/a.length;}
+function pctRank(v,a=fs.smp){if(!a||!a.length)return 0;let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<v)lo=m+1;else hi=m;}return lo/a.length;}
 function heatColor(t){const st=[[0,[40,90,200]],[.5,[255,200,40]],[1,[255,60,40]]];for(let i=0;i<2;i++){const[a,ca]=st[i],[b,cb]=st[i+1];if(t<=b){const u=(t-a)/(b-a);return ca.map((c,z)=>c+(cb[z]-c)*u);}}return st[2][1];}
 function buildFishImg(sp,Lt){const{W,H,d}=grid,S=fishScore(sp,Lt);
   if(!fs.off){fs.off=document.createElement('canvas');}fs.off.width=W;fs.off.height=H;const x=fs.off.getContext('2d'),im=x.createImageData(W,H);
@@ -907,6 +998,7 @@ function drawFish(){const cv=$('#fmap'),st=fs.st;if(!fs.off||!grid)return;const 
   if(mp.cimg)x.drawImage(mp.cimg,st.ox,st.oy,grid.W*st.s,grid.H*st.s);
   drawChannel(x,st.ox,st.oy,st.s); drawLM(x,st.ox,st.oy,st.s);
   if(fs.tap){x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(st.ox+fs.tap[0]*st.s,st.oy+fs.tap[1]*st.s,7,0,7);x.stroke();}
+  drawSpot(x,st.ox,st.oy,st.s);
   if(me&&me.at&&!me.at.out){const px=st.ox+me.at.gx*st.s,py=st.oy+me.at.gy*st.s;x.fillStyle='#2f8cff';x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(px,py,7,0,7);x.fill();x.stroke();}
   x.fillStyle='rgba(10,24,36,.85)';x.fillRect(8,8,128,40);const g=x.createLinearGradient(14,0,128,0);g.addColorStop(0,'rgb(40,90,200)');g.addColorStop(.5,'rgb(255,200,40)');g.addColorStop(1,'rgb(255,60,40)');
   x.fillStyle=g;x.fillRect(14,30,116,8);x.fillStyle='#fff';x.font='11px -apple-system,sans-serif';x.fillText('less likely   →   more likely',14,24);}
@@ -930,7 +1022,7 @@ async function buildFish(){
   if(!FISHDB){try{FISHDB=await (await fetch('fish.json')).json();}catch(e){FISHDB={lakes:{}};}}
   fishPrep(); fs.tap=null; const list=fishList(); if(!list.find(s=>s.id===fs.sp)&&list[0])fs.sp=list[0].id;
   if(!fs.init){fs.init=1;attachPanZoom($('#fmap'),fs.st,drawFish,tapFish);}
-  fitFish(); await fishWeather(); renderFish();
+  fitFish(); await fishWeather(); await regsDB(); renderFish(); if(me)updateMe();
 }
 function renderFish(){
   if(!grid||!fs.brk)return;const t=fishTime(),Lt=lightAt(t),list=fishList(),sp=SPECIES.find(s=>s.id===fs.sp);if(!sp)return;
