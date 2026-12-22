@@ -13,7 +13,7 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 - **Where am I**: tap 📍 Me and a panel on every tab shows the depth under you, whether you're on a drop-off, getting deeper or shallower as you walk, the estimated ice at your spot, caution zones, and how far you are from the nearest landing. If you're on a different lake it offers to switch. Tap the panel to shrink it.
 - **Water level**: on the dam-controlled flowages run by Wisconsin Valley Improvement Co. (Nokomis, Rice River, Bridge, Deer, Spirit, Willow and the Minocqua chain) every depth is shifted to the current water level. The app asks the operator's live feed and falls back to the weekly report saved in `levels.json`. On any lake, a depth measured in a drilled hole can set the correction (About tab).
 - **Proximity warnings**: with 📍 Me on, the panel warns (and Android phones buzz) when you're within about 200 ft of the old river channel or a caution zone, when you're on one, and within about 400 ft of a dam. Rough GPS widens the warning distance.
-- **River channel**: on the 6 river flowages the old river channel is drawn as a pink dashed line on the depth, fish and ice maps and colored pink on the 3D bottom (a "River channel" switch on every view hides it everywhere; it always comes back on when you change lakes or reopen the app, and the thin-ice warnings stay on either way). Tapping on it or standing on it says so.
+- **River channel**: on the 6 river flowages the old river channel is drawn as a pink dashed line on the depth, fish and ice maps and as a pink dashed line lying on top of the water in 3D, with a faint curtain down to the bottom (a "River channel" switch on every view hides it everywhere; it always comes back on when you change lakes or reopen the app, and the thin-ice warnings stay on either way). Tapping on it or standing on it says so.
 - **River flow**: on the 6 river flowages the Ice tab shows live flow from the USGS gauges (Wisconsin River at Merrill; Spirit River at Spirit Falls when not ice-affected) against the normal range for the date. Above-normal flow shades the channel and current areas thinner.
 - **Ice map**: estimated ice thickness across the whole lake, colored by safety band, with a slider to step day by day from freeze-up into the 7-day forecast. Deep water starts later, current and dam areas grow slower.
 - **Fish**: the fish the DNR lists for each lake, and a live map of where each species is most likely to be right now (depth, drop-offs vs flats, sun height, cloud, pressure trend, days of ice). Drag the time slider to see them move through the day. A habitat model to pick where to drill first, not a fish finder.
@@ -28,7 +28,7 @@ A phone web app for iPhone and Android (add it to your Home Screen from Safari o
 | Lake Nokomis | 1974, 5 sheets (retraced Dec 21 2026) | 2,274 / 2,286 | 33 / 31 ft |
 | Lake Mohawksin | 1969, 3 sheets | 1,515 / 1,686* | 25 / 23 ft |
 | Spirit River Flowage | 1982, 6 sheets, first 4 used (retraced Dec 21 2026) | 1,220 / 1,221 | 25 / 25 ft |
-| Bridge Lake | 1971, 1 sheet (retraced Dec 21 2026) | 419 / 424 | 15 / 15 ft |
+| Bridge Lake | 1971, 1 sheet (retraced Dec 21 2026, false holes in the south bay removed) | 419 / 424 | 15 / 15 ft |
 | Crystal Lake | 1974, 1 sheet | 105 / 106 | 22 / 22 ft |
 | Halfmoon Lake | 1972, 1 sheet | 102 / 104 | 14 / 14 ft |
 | Lake Clara | 1939, 1 sheet | 84 / 84 | 37 / 37 ft |
