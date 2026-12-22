@@ -60,7 +60,11 @@ button.act{font:inherit;background:var(--accent);color:#04121c;border:0;border-r
 #installBar .x{background:#23445c;color:var(--ink)}
 
 #here{position:fixed;left:10px;right:96px;top:calc(env(safe-area-inset-top) + 58px);z-index:6;background:rgba(10,24,36,.94);border:1px solid #2b5a7a;border-radius:14px;padding:8px 12px;display:none;font-size:13px;line-height:1.35;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-#here.min .more{display:none} #here.min .d{font-size:22px}
+#here.min .more,#here.min .spot{display:none} #here.min .d{font-size:18px}
+/* tucked away: a small tab with just the depth (and any thin-ice or dam warning) */
+#here.min{right:auto;max-width:calc(100% - 106px);padding:7px 12px;border-radius:999px;cursor:pointer} #here.min.haz{border-radius:14px}
+#here .mini{display:none} #here.min .mini{display:inline}
+#here #hereHide{margin:0 0 4px;padding:6px 12px;font-size:13px;background:#23445c;color:var(--ink)}
 #here .d{font-size:28px;font-weight:700;color:#fff;line-height:1.1}
 #here .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 #here .sub{color:var(--muted)} #here .warn{color:var(--warn)}
@@ -671,7 +675,9 @@ function drawSpot(x,ox,oy,s){ if(!spot||spot.state!=='go'||!me||!me.at||me.at.ou
   x.fillStyle='#ffd23f';x.strokeStyle='#08121a';x.lineWidth=2;x.stroke();x.fill();x.restore();}
 
 let lastLakeCheck=0;
-$('#here').onclick=e=>{if(e.target.closest('button'))return;const h=$('#here');h.classList.toggle('min');store.set('hereMin',h.classList.contains('min'));};
+$('#here').onclick=e=>{const b=e.target.closest('button');if(b&&b.id!=='hereHide')return;const h=$('#here');h.classList.toggle('min');store.set('hereMin',h.classList.contains('min'));};
+// typing a depth, ice thickness or date: tuck the panel away so it never covers the box being filled in
+document.addEventListener('focusin',e=>{if(e.target.matches('input[type=number],input[type=date]'))$('#here').classList.add('min');});
 if(store.get('hereMin',false))$('#here').classList.add('min');
 function updateMe(){
   if(me&&lake){const[X,Y]=toMerc(me.lat,me.lon);me.at=depthAtMerc(X,Y);}
@@ -680,7 +686,7 @@ function updateMe(){
   if(!me||!me.at){el.style.display='none'; draw3D(); drawMap(); drawFish(); return;}
   el.style.display='block'; const at=me.at, acc=Math.round(me.acc);
   const accTxt=acc>25?`<span class="warn">GPS ±${acc} m, wait for it to settle</span>`:`GPS ±${acc} m`;
-  if(at.out||at.depth==null){
+  if(at.out||at.depth==null){ el.classList.add('haz');
     el.innerHTML=`<div class="row"><div><b>${at.out?'Not on '+lake.name:'On land or an unmapped spot'}</b></div><div class="sub">${accTxt}</div></div><div id="hereSwitch" class="sub">${at.out?'Checking which lake you\'re on…':levelLine()}</div>`;
     if(at.out&&Date.now()-lastLakeCheck>15000){lastLakeCheck=Date.now();
       findLakeAt(me.lat,me.lon).then(m=>{const h=$('#hereSwitch');if(!h)return;
@@ -693,16 +699,18 @@ function updateMe(){
     const dn=dropNear(at.gx,at.gy), nl=nearestLanding(at.gx,at.gy);
     const drop=dn&&dn.hi-dn.lo>=4?`Drop-off: ${dn.lo.toFixed(0)}–${dn.hi.toFixed(0)} ft within 100 ft`:'Flat bottom here';
     const ice=window.iceAtIdx?window.iceAtIdx(Math.floor(at.gy)*grid.W+Math.floor(at.gx)):null;
-    el.innerHTML=`<div class="row">${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))?`<div><b>${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))}</b></div>`:`<div class="d">${at.unsurveyed?'~':''}${fmtFt(at.depth)} ft</div>`}<div class="sub" style="text-align:right">under you${trend}<span class="more"><br>${accTxt}</span></div></div>
+    const haz=hazardHTML(at), spotBox=spotHTML(at); el.classList.toggle('haz',!!haz);
+    const mini=spot&&spot.state==='go'?(spot.there?' · ⭐ here':` · ⭐ ${Math.max(10,Math.round(Math.hypot(spot.x-at.gx,spot.y-at.gy)*lake.grid.px*Math.cos(lake.center.lat*Math.PI/180)*3.281/10)*10)} ft ${bearing8(at.gx,at.gy,spot.x,spot.y)}`):'';
+    el.innerHTML=`<div class="row">${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))?`<div><b>${dryMsg(Math.floor(at.gy)*grid.W+Math.floor(at.gx))}</b></div>`:`<div class="d">${at.unsurveyed?'~':''}${fmtFt(at.depth)} ft</div>`}<div class="sub" style="text-align:right"><span class="more"><button id="hereHide" aria-label="Hide this panel">Hide ▴</button><br></span>under you<span class="more">${trend}<br>${accTxt}</span><span class="mini">${me.acc>25?' · <span class="warn">GPS rough</span>':''}${mini} ▾</span></div></div>
       <div class="more"><div>${drop}${at.unsurveyed?' · <span class="sub">rough guess here</span>':''}</div>
       ${levelLine()?`<div class="sub">${levelLine()}</div>`:''}<button id="fixDepth" style="padding:4px 10px;margin:4px 0 0">Depth wrong? Fix it</button>
       ${ice!=null?`<div>Est. ice here: <b>${ice<0.5?'0':ice.toFixed(0)}"</b> <span class="sub">(low end, drill to check)</span></div>`:''}
-      </div>${hazardHTML(at)}${spotHTML(at)}<div class="more">
+      </div>${haz}${spotBox}<div class="more">
       ${nl?`<div class="sub">${fmtMi(nl.d)} ${bearing8(nl.m.gx,nl.m.gy,at.gx,at.gy)} of ${nl.m.name}</div>`:''}</div>`;
   }
   el.querySelectorAll('[data-fish]').forEach(b=>b.onclick=()=>{fs.sp=b.dataset.fish;fs.key='';fs.tap=null;$('#fTap').textContent='Tap the map to rate a spot';renderFish();updateMe();});
   const tg=$('#spotTog'); if(tg)tg.onclick=()=>{store.set('spotOn',!store.get('spotOn',true));updateMe();};
-  const fd=$('#fixDepth'); if(fd)fd.onclick=()=>{document.querySelector('nav button[data-v="vinfo"]').click(); $('#levelCard').scrollIntoView({block:'center'}); $('#wlMeas').focus();};
+  const fd=$('#fixDepth'); if(fd)fd.onclick=()=>{el.classList.add('min'); document.querySelector('nav button[data-v="vinfo"]').click(); $('#levelCard').scrollIntoView({block:'center'}); $('#wlMeas').focus();};
   draw3D(); drawMap(); drawFish();
 }
 

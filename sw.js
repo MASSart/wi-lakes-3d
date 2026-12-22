@@ -4,7 +4,7 @@
 //  2. An update only takes over once every file is downloaded and checked. Until then the old, complete copy keeps working.
 //  3. Files are stored by fingerprint, so an update downloads only what changed and picks up where a dropped one left off.
 const FILES = {
-"index.html":"88a943ad08fd1a6f",
+"index.html":"c7ff4ebe70470200",
 "manifest.webmanifest":"c3e65e50dedc33a8",
 "icon-180.png":"138ba92b94702c3e",
 "icon-192.png":"51189c0b3f7070f9",
